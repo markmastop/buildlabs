@@ -3,19 +3,21 @@
 RC-model van het Nederlandse poolexpeditieschip **Ortelius** van Oceanwide
 Expeditions (thuishaven Vlissingen), op schaal 1:100.
 
-**Status: printprototype v6.** Romp en opbouw komen uit v5; v6 voegt de
-motorsteun en aandrijving toe. De holle romp bestaat uit
+**Status v7.** Printprototype met een tweedelige stalstandaard. Romp en
+opbouw komen uit v5, motorsteun en aandrijving uit v6. De holle romp bestaat uit
 vier delen; de vooropbouw is afneembaar. Er zijn losse bovenbouwdelen,
 relingen, trappen, ruimtelijke masten, radarinstallatie, dekinrichting,
 RC-montageplaten, twee helikopters met inzetruiten en proefstukken.
 
 **Versies:** één doorlopende reeks. v1–v3 zijn de vormstudie (browsermodel),
 v4 is het eerste CAD- en printprototype, v5 het detailherstel en v6 de
-motorsteun en aandrijving. Tot november 2026 heetten v4–v6 p1–p3.
+motorsteun en aandrijving. v7 voegt de stalstandaard toe. Tot november 2026
+heetten v4–v6 p1–p3.
 
 - [Bekijk de daadwerkelijke CAD-onderdelen](cad/index.html), ook uit elkaar.
 - [Open de CAD-assemblage (STEP)](cad/step/ortelius-v5-assemblage.step).
 - [Begin met de bouw- en printvolgorde](print/BOUWHANDLEIDING.md) en de [onderdelenlijst](print/onderdelen.csv).
+- [Stalstandaard v7](cad/standaard/README.md) met twee STL-bestanden, STEP en plaatsingsinstructies.
 - Parametrische bron: [`cad/build.py`](cad/build.py) en [`cad/parameters.json`](cad/parameters.json).
 
 Dit is een gedetailleerd constructieprototype. Digitale geometrie- en slicercontrole

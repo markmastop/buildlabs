@@ -1,5 +1,8 @@
 # Printbestanden — Ortelius v5
 
+Voor het stallen van het complete schip zijn twee printbare zadels beschikbaar.
+Zie de [stalstandaard v7](../cad/standaard/README.md) voor STL, STEP en plaatsing.
+
 Gedetailleerd constructieprototype op 1:100 voor de Bambu Lab P2S, in millimeters.
 **Begin met de pasproef; dit pakket is nog niet fysiek geprint of gevaren.**
 
