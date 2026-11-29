@@ -2,6 +2,8 @@
 
 Deze map gaat ervan uit dat rompdeel 1 (de achtersteven) al geprint is. De bestanden zijn kopieën uit het bestaande printpakket en de v6-aandrijving. Print elk gekozen onderdeel één keer.
 
+Open de [montagevisual van de v6-motorpasproef](motorpasproef-v6.png) voor het zijaanzicht van de aandrijving, de positie van de motorsteun op beide lijmvoeten en de oriëntatie van de uitlijnmal.
+
 ## Volledige mechanische pasproef
 
 | Printbestand | Waarvoor |
