@@ -152,19 +152,39 @@ Dit is een statische modelpassing, geen bewijs van de werkelijke hangarmaten.
 
 ## RC-techniek en doorvoeren
 
-De geprinte delen zijn **houders**, geen functionele motoren, accu's,
-regelaars, schroefassen of boegschroef. De motorplaat heeft verstelbare
-sleuven voor een eigen metalen motorbeugel. De accubak heeft ruimte voor
-de eerder getoonde 140 × 48 × 28 mm accu en klittenband. Servo- en
-regelaarplaten zijn voorlopige adapters; controleer je daadwerkelijke hardware.
+![Bovenaanzicht van de vier rompdelen met de RC-onderdelen en zijaanzicht van motor, servo, stuurstang en schroefas](../beelden/rc-inbouw-v6.png)
 
-De romp is bewust **dicht bij as en roerkoker**. Kies eerst de
-stevenbuis, metalen as, koppeling, roerkoker en lagers, pas daarna
-de gaten en montages aan in de CAD-bron. Lijm kokers waterdicht in, zorg voor
-bereikbare afdichtingen en controleer de uitlijning met de echte motorbeugel.
-De boegschroef (Raboesch 108-03, buis 19/22 mm) heeft wel al gaten: zie hieronder. De roerbladbron heeft een gat voor een metalen Ø4 mm as
-met circa 0,2 mm diameterspeling. Gebruik voor het functionele roersysteem
-handelslagers, hevel en afdichting; druk geen as of lager uit PETG.
+### Inbouw eerst droog passen
+
+1. **Rompdelen 1 en 2.** Zet ze droog tegen elkaar met `02_lasstrook_1`.
+   Pas de roerservo op `52_servoplaat` naast de as in rompdeel 1. Leg de
+   stuurstang naar de roerhevel en controleer de volledige uitslag. Plaats
+   het achterdek los en controleer of je via het serviceluik bij de servo en
+   de stang komt.
+2. **Motor en koppeling.** Zet de Krick MAX Power 600 op de v6-steun en
+   de twee lijmvoeten in rompdeel 2. De motoras wijst naar de achtersteven.
+   De steun hoort bij de [v6-pasproef](../pasproef-achtersteven/README.md).
+   Gebruik de [motorpasproefvisual](../pasproef-achtersteven/motorpasproef-v6.png)
+   om de as uit te lijnen en leg de afneembare opbouw erop om de toegang
+   tot de koppeling te controleren.
+3. **Accu, regelaars en ontvanger.** Plaats de accubak laag op de middenlijn
+   en zet de accu met klittenband vast. Pas de motorregelaar voor de motor
+   en kies een bereikbare plek voor zekering en schakelaar. De visual zet
+   de ontvanger naast de ballastbakken. Pas de werkelijke stekkers, kabels
+   en houders en controleer of je de accu kunt uitnemen. Bepaal de
+   ballastpositie en het gewicht bij de drijfproef.
+4. **Optionele boegschroef.** De tunnel zit in rompdeel 4. De voorgestelde
+   plek voor de tweede regelaar is in rompdeel 3, vlak achter de tunnel.
+
+De motorpositie volgt het v6-CAD-model. De overige houders en posities zijn
+pasvoorstellen. De accubak heeft 154 × 62 mm binnenruimte. De v5-printset
+bevat ook de generieke motorplaat `51_motorplaat_verstelbaar`. Voor de
+Krick-motor toont de visual de afzonderlijke v6-steun.
+
+De romp is dicht bij as en roerkoker. Pas de echte stevenbuis, schroefas,
+koppeling en roerkoker vóór je boort. Lijm de vaste doorvoeren waterdicht in
+en houd de afdichtingen bereikbaar. Het roerblad heeft een boring van
+Ø4,2 mm voor de metalen roeras van Ø4 mm.
 
 ### Boegschroef
 
@@ -183,9 +203,11 @@ handelslagers, hevel en afdichting; druk geen as of lager uit PETG.
 
 Maten in mm vanaf de spiegel (x) en de kiellijn (z):
 
-1. **Schroefas.** Boor midden in het einde van de scheg, op x=44 en z≈21.
-   Boor schuin omhoog met helling 0,103 (5,9°) in de richting van de motor (x≈250, z≈42).
-   Lijm de stevenbuis pas in als de as recht op de motor ligt.
+1. **Schroefas.** Het v6-model laat de as vanaf de schroef schuin omhoog
+   lopen onder 5,88°, met het motorvlak op ongeveer x=288. Controleer met
+   de werkelijke schroef, borging en stevenbuis waar de doorvoer de scheg
+   kruist en hoeveel wanddikte overblijft. De [v6-montagehandleiding](../cad/aandrijving/README.md)
+   beschrijft de messing doorvoerbus en het uitlijnen vóór het vastlijmen.
 2. **Schroefmal.** Schuif `57_schroefmal_40` op de as, op de plaats van de schroef (naaf op x=36).
    Draai de mal rond. Er moet overal ongeveer 4 mm ruimte zijn tot de romp.
    De mal mag niet onder de kiellijn uitsteken.
