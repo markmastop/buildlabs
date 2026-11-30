@@ -3,10 +3,9 @@
 ## Actuele opdracht en status
 
 De gebruiker heeft de vormstudie bekeken en vraagt nu CAD- en printbestanden.
-**Printprototype v7 is beschikbaar.** Romp en opbouw komen uit v5, de
-aandrijving uit v6. v7 voegt twee apart printbare zadels toe om het schip
-neer te zetten. Zie [de stalstandaard](cad/standaard/README.md) voor STL,
-STEP en plaatsing.
+**Printprototype v8 is beschikbaar.** Gebruik [rompdeel 1 en servoplaat v8](print/v8/README.md)
+voor de RC-inbouw in de achtersteven. De overige rompdelen en opbouw komen
+uit v5, de aandrijving uit v6 en de [stalstandaard](cad/standaard/README.md) uit v7.
 
 Begin met [de CAD-weergave](cad/index.html) en
 [de bouw-/printvolgorde](print/BOUWHANDLEIDING.md). Print eerst de kleine

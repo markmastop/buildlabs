@@ -3,18 +3,20 @@
 RC-model van het Nederlandse poolexpeditieschip **Ortelius** van Oceanwide
 Expeditions (thuishaven Vlissingen), op schaal 1:100.
 
-**Status v7.** Printprototype met een tweedelige stalstandaard. Romp en
-opbouw komen uit v5, motorsteun en aandrijving uit v6. De holle romp bestaat uit
+**Status v8.** Printprototype met doorvoeren en servobevestiging in rompdeel 1.
+Rompdelen 2–4 en opbouw komen uit v5, aandrijving uit v6 en stalstandaard uit v7. De holle romp bestaat uit
 vier delen; de vooropbouw is afneembaar. Er zijn losse bovenbouwdelen,
 relingen, trappen, ruimtelijke masten, radarinstallatie, dekinrichting,
 RC-montageplaten, twee helikopters met inzetruiten en proefstukken.
 
 **Versies:** één doorlopende reeks. v1–v3 zijn de vormstudie (browsermodel),
 v4 is het eerste CAD- en printprototype, v5 het detailherstel en v6 de
-motorsteun en aandrijving. v7 voegt de stalstandaard toe. Tot november 2026
-heetten v4–v6 p1–p3.
+motorsteun en aandrijving. v7 voegt de stalstandaard toe. v8 voegt de
+as- en roerdoorvoeren en de servobevestiging toe aan het achterste rompdeel.
+Tot november 2026 heetten v4–v6 p1–p3.
 
-- [Bekijk de daadwerkelijke CAD-onderdelen](cad/index.html), ook uit elkaar.
+- [Rompdeel 1 en servoplaat v8](print/v8/README.md) met 3MF, STL, STEP en montage-instructies.
+- [Bekijk de CAD-onderdelen v5](cad/index.html), ook uit elkaar.
 - [Open de CAD-assemblage (STEP)](cad/step/ortelius-v5-assemblage.step).
 - [Begin met de bouw- en printvolgorde](print/BOUWHANDLEIDING.md) en de [onderdelenlijst](print/onderdelen.csv).
 - [Stalstandaard v7](cad/standaard/README.md) met twee STL-bestanden, STEP en plaatsingsinstructies.
@@ -125,7 +127,7 @@ helikopterdek en hangar toegevoegd in 2007.
 ## Volgende stappen
 
 1. Begin met de drie pasproefstukken en een helikopterhelft.
-2. Kies de werkelijke RC-hardware en pas houders, as-/roerkoker en boegschroefdoorvoeren aan.
+2. Pas de doorvoerbus, roerkoker en servo droog in rompdeel 1 v8. Controleer de stuurstang, schroef en borgmoer voordat je lijmt.
 3. Print en monteer de romp en bovenbouw volgens de bouwbeschrijving.
 4. Weeg de complete uitrusting en doe pas-, lek-, drijf- en vaartests.
 

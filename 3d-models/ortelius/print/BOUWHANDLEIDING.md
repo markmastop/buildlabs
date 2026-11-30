@@ -1,4 +1,4 @@
-# Ortelius v5 — bouw- en printvolgorde
+# Ortelius — bouw- en printvolgorde
 
 Dit is een **gedetailleerd printbaar constructieprototype** op schaal 1:100 voor
 het P2S-bouwvolume van 256 × 256 × 256 mm. De vorm volgt de browserstudie v3,
@@ -6,6 +6,8 @@ met constructieve vereenvoudigingen voor FDM. Er is nog geen fysieke
 pasproef, lekproef of vaartest uitgevoerd. Print eerst de kleine proefstukken.
 
 ## Wat je opent
+
+- [Rompdeel 1 en servoplaat v8](v8/README.md): gebruik deze bestanden voor de achtersteven met RC-doorvoeren. De basisbestanden hieronder komen uit v5.
 
 - [`../cad/index.html`](../cad/index.html): de daadwerkelijke CAD-onderdelen, gemonteerd of uit elkaar.
 - [`../cad/step/ortelius-v5-assemblage.step`](../cad/step/ortelius-v5-assemblage.step): benoemde CAD-assemblage in millimeters.
@@ -152,12 +154,18 @@ Dit is een statische modelpassing, geen bewijs van de werkelijke hangarmaten.
 
 ## RC-techniek en doorvoeren
 
+Gebruik bij een nieuwe print [rompdeel 1 en de servoplaat v8](v8/README.md)
+in plaats van `01_romp_1` en `52_servoplaat` uit de basisset v5. De
+schroefas- en roerkokerdoorvoeren zitten dan al in de print. Zie de
+v8-montage-instructies voor de passing, verlijming en servobevestiging.
+De boorinstructies hieronder gelden voor het dichte rompdeel 1 uit v5.
+
 ![Bovenaanzicht van de vier rompdelen met de RC-onderdelen en zijaanzicht van motor, servo, stuurstang en schroefas](../beelden/rc-inbouw-v6.png)
 
 ### Inbouw eerst droog passen
 
 1. **Rompdelen 1 en 2.** Zet ze droog tegen elkaar met `02_lasstrook_1`.
-   Pas de roerservo op `52_servoplaat` naast de as in rompdeel 1. Leg de
+   Pas de roerservo op de losse plaat naast de as in rompdeel 1. Leg de
    stuurstang naar de roerhevel en controleer de volledige uitslag. Plaats
    het achterdek los en controleer of je via het serviceluik bij de servo en
    de stang komt.
@@ -181,7 +189,7 @@ pasvoorstellen. De accubak heeft 154 × 62 mm binnenruimte. De v5-printset
 bevat ook de generieke motorplaat `51_motorplaat_verstelbaar`. Voor de
 Krick-motor toont de visual de afzonderlijke v6-steun.
 
-De romp is dicht bij as en roerkoker. Pas de echte stevenbuis, schroefas,
+Rompdeel 1 uit v5 is dicht bij as en roerkoker. Pas de echte stevenbuis, schroefas,
 koppeling en roerkoker vóór je boort. Lijm de vaste doorvoeren waterdicht in
 en houd de afdichtingen bereikbaar. Het roerblad heeft een boring van
 Ø4,2 mm voor de metalen roeras van Ø4 mm.

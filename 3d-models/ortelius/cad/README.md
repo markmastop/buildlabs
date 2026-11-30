@@ -12,6 +12,7 @@ verstaging en kettingen blijven modelbouwwerk met draad.
 - [`index.html`](index.html): zelfstandige Three.js-viewer van de echte CAD-geometrie.
 - [`step/ortelius-v5-assemblage.step`](step/ortelius-v5-assemblage.step): complete, benoemde STEP-assemblage.
 - `step/`: bewerkbaar STEP per printonderdeel, in dezelfde printstand als het STL.
+- [Rompdeel 1 en servoplaat v8](../print/v8/README.md) met CAD-bron en STEP.
 - [Motorsteun en aandrijving v6](aandrijving/README.md): afzonderlijke Fusion-assemblage en pasdelen voor de eerste montage.
 - [`build.py`](build.py): geometrie, deling, export en viewer-generatie.
 - [`details.py`](details.py): echte relingen, trappen, masten, cockpitruiten en dekuitrusting.
@@ -64,8 +65,9 @@ profielbestanden staan in `../print/profielen/`.
 - Dekken: 3 mm; accommodatie: 1,6 mm. Alle georiënteerde printdelen ≤246 mm.
 - Achterste serviceluik; voorste hoofddekpanelen vormen met lijmstrips één
   afneembare drager voor de bovenbouw, met optionele M3-borging.
-- RC-platen zijn generiek. As-, roerkoker- en boegschroefgaten zijn nog dicht;
-  werkelijke hardware bepaalt de uiteindelijke doorvoeren en bevestigingen.
+- De basisassemblage v5 is bij schroefas en roerkoker nog dicht. De
+  [v8-achtersteven](../print/v8/README.md) heeft deze doorvoeren al.
+  De boegschroefdoorvoer zit in rompdeel 4 van de basisset.
 
 Zie [`../print/BOUWHANDLEIDING.md`](../print/BOUWHANDLEIDING.md) voor printstand,
 aantallen, montage, tolerantieproeven en fysieke vervolgcontroles.

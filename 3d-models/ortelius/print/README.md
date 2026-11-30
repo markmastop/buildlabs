@@ -1,4 +1,7 @@
-# Printbestanden — Ortelius v5
+# Printbestanden — Ortelius
+
+Gebruik [rompdeel 1 en servoplaat v8](v8/README.md) voor de achtersteven met
+RC-doorvoeren. De bestanden en controles hieronder horen bij de basisset v5.
 
 Voor het stallen van het complete schip zijn twee printbare zadels beschikbaar.
 Zie de [stalstandaard v7](../cad/standaard/README.md) voor STL, STEP en plaatsing.
@@ -25,8 +28,7 @@ zijn circa 241.6 mm lang; geometrie ≤246 mm in alle assen. Slicerhulpgeometrie
 krimp, hechting en ondersteuningen moeten ook bij jouw instellingen passen.
 Print in PETG op Textured PEI Plate (op gladde PEI eerst lijmstift als scheidingslaag).
 
-De romp blijft bij as en roerkoker dicht totdat je de echte hardware hebt
-gekozen. De gaten voor de boegschroef zitten al in `01_romp_4`; test de maat
+Bij de basisset v5 is rompdeel 1 bij as en roerkoker nog dicht. De gaten voor de boegschroef zitten al in `01_romp_4`; test de maat
 eerst met `55_boegschroef_pasring`. Ramen, dekmarkeringen,
 relingen en kleine aankleding vragen schilder- en modelbouwwerk. Geen
 geprinte motoren, accu's, elektronica, assen of lagers inbouwen als functionele
