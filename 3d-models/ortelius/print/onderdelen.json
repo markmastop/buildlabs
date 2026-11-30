@@ -1,5 +1,5 @@
 {
-  "revision": "v5",
+  "revision": "v8",
   "units": "mm",
   "scale": 100,
   "printer": "Bambu Lab P2S 256³; modelmarge 5 mm per zijde",
@@ -14,10 +14,10 @@
         172.0,
         227.5
       ],
-      "volume_cm3": 280.5401,
-      "asa_solid_mass_g": 300.18,
-      "petg_solid_mass_g": 356.29,
-      "note": "Snijvlak op bed; buitenste overhangen controleren. Epoxy en glasband aan binnenzijde.",
+      "volume_cm3": 324.8438,
+      "asa_solid_mass_g": 347.58,
+      "petg_solid_mass_g": 412.55,
+      "note": "V8: zitting Ø12,2 voor asbus, roerboring Ø5,4 en ribben voor de servoplaat.",
       "rotation": [
         [
           0,
@@ -29,7 +29,7 @@
       "bed_translation": [
         9.999998445687765e-08,
         86.0000001,
-        227.50000010000005
+        227.50000010000002
       ],
       "assembly_translations": [
         [
@@ -2524,18 +2524,18 @@
       "group": "RC",
       "color": "#242b30",
       "print_mm": [
-        56.0,
-        36.0,
-        3.0
+        62.0,
+        42.0,
+        3.5
       ],
-      "volume_cm3": 3.4168,
-      "asa_solid_mass_g": 3.66,
-      "petg_solid_mass_g": 4.34,
-      "note": "Proefmaat 41 × 21 mm opening, M3-hartafstand 48 mm; aanpassen aan werkelijke servo.",
+      "volume_cm3": 5.89,
+      "asa_solid_mass_g": 6.3,
+      "petg_solid_mass_g": 7.48,
+      "note": "V8: opening 42 × 21,5 mm voor S0150 MG; twee M3-gaten voor de rompribben. Boor de servogaten in de losse plaat op maat.",
       "rotation": null,
       "bed_translation": [
-        -122.0,
-        -17.0,
+        -119.0,
+        -14.0,
         -58.0
       ],
       "assembly_translations": [
@@ -7467,13 +7467,13 @@
   "unique_parts": 216,
   "print_quantity": 358,
   "maximum_part_dimension_mm": 241.639,
-  "solid_ASA_mass_g": 3413.7,
+  "solid_ASA_mass_g": 3463.8,
   "material": "PETG",
-  "solid_PETG_mass_g": 4051.6,
+  "solid_PETG_mass_g": 4111.0,
   "limitations": [
     "Fotogebaseerde onderwatervorm",
     "Geen fysieke pas-/water-/vaartest",
-    "RC-hardware niet gekozen; doorvoeren niet geboord",
+    "Fysieke passing van de hardware in de as- en roerkokerdoorvoeren nog te testen",
     "Slicerprofielen en ondersteuning apart controleren"
   ],
   "details": {

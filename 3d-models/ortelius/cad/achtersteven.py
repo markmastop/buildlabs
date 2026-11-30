@@ -1,15 +1,12 @@
-"""Maak Ortelius v8-rompdeel 1 en de losse servoplaat, in millimeters."""
+"""Geometrie voor de v8-achtersteven en servoplaat, in millimeters."""
 import json
 from pathlib import Path
 
 import cadquery as cq
-import trimesh
 
-from aandrijving.build import P, PARTS, block, in_ship, normalize_step, on_axis, ship_part, upright
-from export_3mf import write_3mf
+from aandrijving.build import P, block, in_ship, on_axis, upright
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / 'print/v8'
 PARAMETERS = json.loads((HERE / 'parameters.json').read_text())
 SERVO_X, SERVO_Y, PLATE_Z = PARAMETERS['stern']['servo_plate']
 MOUNT_Y = (SERVO_Y - 16, SERVO_Y + 16)
@@ -45,32 +42,7 @@ def servo_plate():
     return plate.clean()
 
 
-def export(name, shape, rotation=None):
-    assert shape.isValid() and len(shape.Solids()) == 1, name
-    if rotation:
-        axis, angle = rotation
-        shape = shape.rotate((0, 0, 0), axis, angle)
-    bounds = shape.BoundingBox()
-    flat = shape.translate((-bounds.xmin, -bounds.ymin, -bounds.zmin))
-    path = OUT / f'ortelius-v8-{name}'
-    step = path.with_suffix('.step')
-    cq.exporters.export(flat, str(step))
-    normalize_step(step)
-    reloaded = cq.importers.importStep(str(step)).val()
-    assert reloaded.isValid() and len(reloaded.Solids()) == 1, name
-    assert abs(reloaded.Volume() / shape.Volume() - 1) < 0.001, name
-    stl = path.with_suffix('.stl')
-    cq.exporters.export(flat, str(stl), tolerance=.025, angularTolerance=.10)
-    mesh = trimesh.load_mesh(stl)
-    assert mesh.is_volume and len(mesh.split()) == 1, name
-    assert max(mesh.extents) < PARAMETERS['max_print_size'] + .001, name
-    assert abs(mesh.volume / shape.Volume() - 1) < .005, name
-    write_3mf(mesh, path.with_suffix('.3mf'), path.name)
-    print(f'{name}: {mesh.extents.round(2)} mm, geldig STEP en gesloten printmesh', flush=True)
-
-
-def main():
-    original = ship_part('01_romp_1')
+def fit_stern(original, joint, rear_deck, hatch):
     sleeve = P['doorvoerbus']
     sleeve_start, sleeve_length = sleeve['begin_u'], sleeve['lengte']
     sleeve_bore = in_ship(on_axis(sleeve_start - 10, sleeve_length + 10.5, 12.2))
@@ -96,8 +68,8 @@ def main():
         assert original.intersect(hole).Volume() > 1
         assert hull.intersect(hole).Volume() < .001
 
-    for name in ('02_lasstrook_1', '03_werkdek_achter', '03_serviceluik_achter'):
-        assert added.intersect(ship_part(name)).Volume() < .001, name
+    for obstacle in (joint, rear_deck, hatch):
+        assert added.intersect(obstacle).Volume() < .001
     tube = P['stevenbuis']
     assert added.intersect(in_ship(on_axis(tube['begin_u'], tube['lengte'], tube['diameter']))).Volume() < .001
 
@@ -109,12 +81,5 @@ def main():
     assert plate.intersect(hull).Volume() < .001
     assert all(plate.distance(rail) < .001 for rail in rails)
     extraction = block(119, 181, 14, 56, PLATE_Z, 110)
-    assert extraction.intersect(ship_part('03_werkdek_achter')).Volume() < .001
-
-    OUT.mkdir(exist_ok=True)
-    export('rompdeel-1', hull, PARTS['01_romp_1']['rotation'])
-    export('servoplaat', plate)
-
-
-if __name__ == '__main__':
-    main()
+    assert extraction.intersect(rear_deck).Volume() < .001
+    return hull, plate

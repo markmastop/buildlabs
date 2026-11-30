@@ -2,14 +2,15 @@
 python cad/slice_check.py [deelnaam ...]; standaard alle unieke onderdelen.
 """
 from pathlib import Path
-import json,subprocess,tempfile,sys,hashlib
+import json,subprocess,tempfile,sys,hashlib,plistlib
 R=Path(__file__).resolve().parents[1]
 APP=Path('/Applications/BambuStudio.app/Contents')
 BIN=APP/'MacOS/BambuStudio';PROFILES=APP/'Resources/profiles/BBL'
 D=json.loads((R/'print/onderdelen.json').read_text())
 previous_path=R/'print/slicercontrole.json'
 previous=json.loads(previous_path.read_text()) if previous_path.exists() else {}
-checks=[];tmp=Path(tempfile.mkdtemp(prefix='ortelius-v5-slice-'))
+checks=[];tmp=Path(tempfile.mkdtemp(prefix=f"ortelius-{D['revision']}-slice-"))
+version=plistlib.loads((APP/'Info.plist').read_bytes())['CFBundleShortVersionString']
 # De CLI lost inherits/include niet vanzelf op: maak tijdelijke volledige profielen.
 lookup={p.stem:p for p in PROFILES.rglob('*.json')}
 def resolve(path):
@@ -54,7 +55,7 @@ for q in D['parts']:
  assert grams>0,(name,'filamentprofiel ontbreekt')
  checks.append(dict(part=name,profile=profile,status='PASS',warning=plate.get('warning_message',''),wall_loops=result['wall_loops'],layer_height_mm=round(result['layer_height'],2),estimated_grams=round(grams,2),estimated_seconds=round(plate['total_predication']),source_3mf_sha256=hashlib.sha256((R/'print/3mf'/(name+'.3mf')).read_bytes()).hexdigest()))
  print(name,'SLICE OK',checks[-1]['estimated_grams'],'g',flush=True)
- report=dict(revision=D['revision'],slicer='Bambu Studio 02.09.01.70 macOS CLI',printer=machine['printer_model'],nozzle_mm=.4,bed_mm=[256,256,256],filament=filament['name'],status='RUNNING',scope='Alle unieke onderdelen, 1 exemplaar per plaat' if not selected else 'Geselecteerde onderdelen',checks=checks,temporary_gcode_directory=str(tmp),limitations='Proefslicing, geen fysieke proef. Ondersteuning en hechting visueel beoordelen vóór productie.')
+ report=dict(revision=D['revision'],slicer=f'Bambu Studio {version} macOS CLI',printer=machine['printer_model'],nozzle_mm=.4,bed_mm=[256,256,256],filament=filament['name'],status='RUNNING',scope='Alle unieke onderdelen, 1 exemplaar per plaat' if not selected else 'Geselecteerde onderdelen',checks=checks,temporary_gcode_directory=str(tmp),limitations='Proefslicing, geen fysieke proef. Ondersteuning en hechting visueel beoordelen vóór productie.')
  (R/'print/slicercontrole.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 # Reeds geslaagde controles alleen hergebruiken als geometrie én alle
 # opgeloste printer-/proces-/filamentinstellingen exact overeenkomen.
@@ -77,7 +78,7 @@ report['status']='PASS'
 
 report['expected_unique_parts']=len(D['parts'])
 quantities={q['name']:q['quantity'] for q in D['parts']}
-report['complete_print_list_estimate_g']=round(sum(q['estimated_grams']*quantities[q['part']] for q in checks),1)
-report['complete_print_list_estimate_hours']=round(sum(q['estimated_seconds']*quantities[q['part']] for q in checks)/3600,1)
+report['checked_parts_estimate_g']=round(sum(q['estimated_grams']*quantities[q['part']] for q in checks),1)
+report['checked_parts_estimate_hours']=round(sum(q['estimated_seconds']*quantities[q['part']] for q in checks)/3600,1)
 (R/'print/slicercontrole.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print('SLICER PASS',len(checks),'onderdelen',flush=True)

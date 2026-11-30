@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "revision": "v5",
+  "revision": "v8",
   "unique_parts": 216,
   "assembly_solids": 327,
   "checks": [
@@ -10,7 +10,7 @@
       "STL_closed": true,
       "one_component": true,
       "P2S_margin_mm": 14.25,
-      "STEP_STL_volume_delta": 0.000159,
+      "STEP_STL_volume_delta": 0.00032,
       "geometry_3MF_matches_STL": true
     },
     {
@@ -702,8 +702,8 @@
       "STEP_valid": true,
       "STL_closed": true,
       "one_component": true,
-      "P2S_margin_mm": 100.0,
-      "STEP_STL_volume_delta": 6e-06,
+      "P2S_margin_mm": 97.0,
+      "STEP_STL_volume_delta": 4e-06,
       "geometry_3MF_matches_STL": true
     },
     {

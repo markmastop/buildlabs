@@ -1,7 +1,4 @@
-# Printbestanden — Ortelius
-
-Gebruik [rompdeel 1 en servoplaat v8](v8/README.md) voor de achtersteven met
-RC-doorvoeren. De bestanden en controles hieronder horen bij de basisset v5.
+# Printbestanden — Ortelius v8
 
 Voor het stallen van het complete schip zijn twee printbare zadels beschikbaar.
 Zie de [stalstandaard v7](../cad/standaard/README.md) voor STL, STEP en plaatsing.
@@ -28,8 +25,34 @@ zijn circa 241.6 mm lang; geometrie ≤246 mm in alle assen. Slicerhulpgeometrie
 krimp, hechting en ondersteuningen moeten ook bij jouw instellingen passen.
 Print in PETG op Textured PEI Plate (op gladde PEI eerst lijmstift als scheidingslaag).
 
-Bij de basisset v5 is rompdeel 1 bij as en roerkoker nog dicht. De gaten voor de boegschroef zitten al in `01_romp_4`; test de maat
+De gaten voor de boegschroef zitten in `01_romp_4`; test de maat
 eerst met `55_boegschroef_pasring`. Ramen, dekmarkeringen,
 relingen en kleine aankleding vragen schilder- en modelbouwwerk. Geen
 geprinte motoren, accu's, elektronica, assen of lagers inbouwen als functionele
 onderdelen; de geprinte RC-delen zijn montagevoorzieningen.
+
+## Achtersteven
+
+| Onderdeel | Printmaten | Bambu Studio | Alternatief | CAD in printstand |
+| --- | --- | --- | --- | --- |
+| Rompdeel 1 v8 | 107 × 172 × 227,5 | [3MF](3mf/01_romp_1.3mf) | [STL](stl/01_romp_1.stl) | [STEP](../cad/step/01_romp_1.step) |
+| Servoplaat v8 | 62 × 42 × 3,5 | [3MF](3mf/52_servoplaat.3mf) | [STL](stl/52_servoplaat.stl) | [STEP](../cad/step/52_servoplaat.step) |
+
+Deze twee onderdelen zitten op hun gebruikelijke plek in de hoofdprintset.
+De motorsteun blijft onderdeel van de [v6-aandrijving](../cad/aandrijving/README.md).
+Zie de [montagestappen](BOUWHANDLEIDING.md#schroefas-roer-en-servo-in-het-achterschip)
+voor doorvoerbus, roerkoker en servobevestiging.
+
+De aansluiting en rompgeometrie komen uit de v5-STEP. De aslijn en
+busmaat volgen het [v6-pasmodel](../cad/aandrijving/maten.json). De roerkoker
+volgt de [onderdelenlijst](../ONDERDELEN.md). De plaatopening is gebaseerd
+op de huisafmetingen in de [Robbe-productgegevens](https://www.robbe.com/de/RC-Elektronik/Servos-Zubehoer/Servos-Digital-High-Voltage/Robbe-Modellsport-ROVOR-SERVO-FS-0150-MG-BB-HV/S0150)
+en de [Robbe-catalogus](https://www.robbe.com/media/04/00/f2/1588087430/9775357_DE_Robbe_Katalog_2020.pdf).
+
+Digitaal gecontroleerd zijn de naad, as- en roerkokerdoorvoer, vrije
+ruimte rond het servohuis, en de verticale uitneemruimte via het serviceluik.
+De twee STEP-bestanden zijn heringelezen en de printmeshes vormen gesloten
+volumes. Beide 3MF-bestanden zijn met Bambu Studio voor de P2S en PETG
+geproefsliced. Voor rompdeel 1 is de schatting circa 14 uur 35 minuten en
+452 g, inclusief steunmateriaal. Passing met werkelijk beslag, volledige
+roeruitslag en lekdichtheid moeten nog fysiek worden getest.

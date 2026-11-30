@@ -15,9 +15,9 @@ motorsteun en aandrijving. v7 voegt de stalstandaard toe. v8 voegt de
 as- en roerdoorvoeren en de servobevestiging toe aan het achterste rompdeel.
 Tot november 2026 heetten v4–v6 p1–p3.
 
-- [Rompdeel 1 en servoplaat v8](print/v8/README.md) met 3MF, STL, STEP en montage-instructies.
-- [Bekijk de CAD-onderdelen v5](cad/index.html), ook uit elkaar.
-- [Open de CAD-assemblage (STEP)](cad/step/ortelius-v5-assemblage.step).
+- [Rompdeel 1 en servoplaat v8](print/README.md#achtersteven) met 3MF, STL, STEP en montage-instructies.
+- [Bekijk de CAD-onderdelen v8](cad/index.html), ook uit elkaar.
+- [Open de CAD-assemblage (STEP)](cad/step/ortelius-v8-assemblage.step).
 - [Begin met de bouw- en printvolgorde](print/BOUWHANDLEIDING.md) en de [onderdelenlijst](print/onderdelen.csv).
 - [Stalstandaard v7](cad/standaard/README.md) met twee STL-bestanden, STEP en plaatsingsinstructies.
 - Parametrische bron: [`cad/build.py`](cad/build.py) en [`cad/parameters.json`](cad/parameters.json).

@@ -1,5 +1,5 @@
 onderdeel,aantal,groep,X_mm,Y_mm,Z_mm,volledig_solide_ASA_g,volledig_solide_PETG_g,opmerking
-01_romp_1,1,romp,107.0,172.0,227.5,300.18,356.29,Snijvlak op bed; buitenste overhangen controleren. Epoxy en glasband aan binnenzijde.
+01_romp_1,1,romp,107.0,172.0,227.5,347.58,412.55,"V8: zitting Ø12,2 voor asbus, roerboring Ø5,4 en ribben voor de servoplaat."
 01_romp_2,1,romp,139.0,172.0,227.5,352.33,418.18,Snijvlak op bed; buitenste overhangen controleren. Epoxy en glasband aan binnenzijde.
 01_romp_3,1,romp,139.0,172.0,227.5,340.07,403.64,Snijvlak op bed; buitenste overhangen controleren. Epoxy en glasband aan binnenzijde.
 01_romp_4,1,romp,139.0,155.653,217.5,258.12,306.37,Snijvlak op bed; buitenste overhangen controleren. Epoxy en glasband aan binnenzijde.
@@ -76,7 +76,7 @@ onderdeel,aantal,groep,X_mm,Y_mm,Z_mm,volledig_solide_ASA_g,volledig_solide_PETG
 45_reling_100mm,2,bovenbouw,101.4,12.2,1.2,1.12,1.33,Twee reservestroken; de juiste relingen staan als eigen delen in de CAD-assemblage.
 50_accubak_2S,1,RC,160.0,68.0,12.0,46.31,54.97,"Binnenruimte 154 × 62 mm; klittenband door sleuven, montagevoet op maat uitvullen."
 51_motorplaat_verstelbaar,1,RC,116.0,78.0,4.0,36.4,43.2,"Voor metalen motorbeugel; M3-sleuven. Motortype, ashoogte en uitlijning eerst vastleggen."
-52_servoplaat,1,RC,56.0,36.0,3.0,3.66,4.34,"Proefmaat 41 × 21 mm opening, M3-hartafstand 48 mm; aanpassen aan werkelijke servo."
+52_servoplaat,1,RC,62.0,42.0,3.5,6.3,7.48,"V8: opening 42 × 21,5 mm voor S0150 MG; twee M3-gaten voor de rompribben. Boor de servogaten in de losse plaat op maat."
 53_elektronicaplaat,3,RC,65.0,42.0,3.0,25.98,30.84,Voor regelaar/ontvanger met klittenband; neutrale M3-plaat.
 54_ballastbak,2,RC,55.0,45.0,12.0,22.9,27.18,
 55_boegschroef_pasring,1,RC,34.0,34.0,4.0,3.26,3.87,Proefstuk met hetzelfde gat als de romp (Ø22.4). Schuif de echte boegschroefbuis erdoor vóór je 01_romp_4 print.

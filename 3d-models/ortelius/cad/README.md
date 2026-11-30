@@ -1,4 +1,4 @@
-# Bewerkbare CAD — Ortelius v5
+# Bewerkbare CAD — Ortelius v8
 
 De parametrische bron is [`build.py`](build.py), met hoofdparameters in
 [`parameters.json`](parameters.json). Eenheden zijn **millimeters**, schaal
@@ -10,11 +10,12 @@ verstaging en kettingen blijven modelbouwwerk met draad.
 ## Bestanden
 
 - [`index.html`](index.html): zelfstandige Three.js-viewer van de echte CAD-geometrie.
-- [`step/ortelius-v5-assemblage.step`](step/ortelius-v5-assemblage.step): complete, benoemde STEP-assemblage.
+- [`step/ortelius-v8-assemblage.step`](step/ortelius-v8-assemblage.step): complete, benoemde STEP-assemblage.
 - `step/`: bewerkbaar STEP per printonderdeel, in dezelfde printstand als het STL.
-- [Rompdeel 1 en servoplaat v8](../print/v8/README.md) met CAD-bron en STEP.
+- [Rompdeel 1 en servoplaat v8](../print/README.md#achtersteven) met CAD-bron en STEP.
 - [Motorsteun en aandrijving v6](aandrijving/README.md): afzonderlijke Fusion-assemblage en pasdelen voor de eerste montage.
 - [`build.py`](build.py): geometrie, deling, export en viewer-generatie.
+- [`achtersteven.py`](achtersteven.py): doorvoeren, servoribben en servoplaat.
 - [`details.py`](details.py): echte relingen, trappen, masten, cockpitruiten en dekuitrusting.
 - [`DETAILS.md`](DETAILS.md): vergelijking met de vormstudie en bewuste printaanpassingen.
 - [`VERGELIJKING.md`](VERGELIJKING.md): silhouetvergelijking CAD tegen vormstudie, met de aanpassingen van 09-11.
@@ -65,9 +66,8 @@ profielbestanden staan in `../print/profielen/`.
 - Dekken: 3 mm; accommodatie: 1,6 mm. Alle georiënteerde printdelen ≤246 mm.
 - Achterste serviceluik; voorste hoofddekpanelen vormen met lijmstrips één
   afneembare drager voor de bovenbouw, met optionele M3-borging.
-- De basisassemblage v5 is bij schroefas en roerkoker nog dicht. De
-  [v8-achtersteven](../print/v8/README.md) heeft deze doorvoeren al.
-  De boegschroefdoorvoer zit in rompdeel 4 van de basisset.
+- Rompdeel 1 heeft een as- en roerkokerdoorvoer en ribben voor de losse
+  servoplaat. De boegschroefdoorvoer zit in rompdeel 4.
 
 Zie [`../print/BOUWHANDLEIDING.md`](../print/BOUWHANDLEIDING.md) voor printstand,
 aantallen, montage, tolerantieproeven en fysieke vervolgcontroles.

@@ -3,7 +3,7 @@
 ## Actuele opdracht en status
 
 De gebruiker heeft de vormstudie bekeken en vraagt nu CAD- en printbestanden.
-**Printprototype v8 is beschikbaar.** Gebruik [rompdeel 1 en servoplaat v8](print/v8/README.md)
+**Printprototype v8 is beschikbaar.** De hoofdprintset bevat [rompdeel 1 en de servoplaat](print/README.md#achtersteven)
 voor de RC-inbouw in de achtersteven. De overige rompdelen en opbouw komen
 uit v5, de aandrijving uit v6 en de [stalstandaard](cad/standaard/README.md) uit v7.
 

@@ -9,8 +9,6 @@ import trimesh
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 P = json.loads((HERE / 'maten.json').read_text())
-MANIFEST = json.loads((PROJECT / 'print/onderdelen.json').read_text())
-PARTS = {part['name']: part for part in MANIFEST['parts']}
 PROP = json.loads((PROJECT / 'cad/parameters.json').read_text())['stern']['propeller']
 AXIS_ORIGIN = (PROP['hub_x'], 0, PROP['hub_z'])
 ANGLE = math.degrees(math.atan(PROP['shaft_slope']))
@@ -36,7 +34,8 @@ def upright(u, y, w, diameter, height):
 
 
 def ship_part(name):
-    record = PARTS[name]
+    manifest = json.loads((PROJECT / 'print/onderdelen.json').read_text())
+    record = next(part for part in manifest['parts'] if part['name'] == name)
     shape = cq.importers.importStep(str(PROJECT / 'cad/step' / f'{name}.step')).val()
     shape = shape.translate(tuple(-v for v in record['bed_translation']))
     if record['rotation']:
@@ -203,7 +202,6 @@ def main():
         assert .05 < foot.distance(motor_hull) < .5, 'lijmspleet'
     for name, part in [('motor', motor_body), ('koppeling', coupling_ref), ('motoras', motor_shaft)]:
         assert part.intersect(bracket_world).Volume() < .02, (name, 'motorsteun')
-    assert sleeve_ref.intersect(aft_hull).Volume() > 1, 'de doorvoerbus kruist de beoogde boorlocatie'
     for part in (tube_ref, hub, nut, sweep):
         assert sleeve_ref.intersect(part).Volume() < .02, 'doorvoerbus raakt asbeslag'
     bore = in_ship(on_axis(sleeve['begin_u']-10, sleeve['lengte']+10.5, sleeve['diameter']+.2))
@@ -221,7 +219,7 @@ def main():
 
     assembly = cq.Assembly(name='Ortelius v6 - aandrijving')
     parts = [
-        ('REFERENTIE rompdeel 1 met virtuele boring', bored_hull, '#163b70', .30),
+        ('REFERENTIE rompdeel 1 met doorvoer', bored_hull, '#163b70', .30),
         ('REFERENTIE rompdeel 2', motor_hull, '#163b70', .30),
         ('REFERENTIE lasstrook 1', hull_joint, '#64758b', .45),
         ('REFERENTIE vast achterdek', rear_deck, '#477d60', .28),

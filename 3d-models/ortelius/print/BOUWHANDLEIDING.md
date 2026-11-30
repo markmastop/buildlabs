@@ -7,10 +7,10 @@ pasproef, lekproef of vaartest uitgevoerd. Print eerst de kleine proefstukken.
 
 ## Wat je opent
 
-- [Rompdeel 1 en servoplaat v8](v8/README.md): gebruik deze bestanden voor de achtersteven met RC-doorvoeren. De basisbestanden hieronder komen uit v5.
+- [Rompdeel 1 en servoplaat](README.md#achtersteven): geïntegreerd in de v8-printset.
 
 - [`../cad/index.html`](../cad/index.html): de daadwerkelijke CAD-onderdelen, gemonteerd of uit elkaar.
-- [`../cad/step/ortelius-v5-assemblage.step`](../cad/step/ortelius-v5-assemblage.step): benoemde CAD-assemblage in millimeters.
+- [`../cad/step/ortelius-v8-assemblage.step`](../cad/step/ortelius-v8-assemblage.step): benoemde CAD-assemblage in millimeters.
 - `stl/`: één bestand per uniek onderdeel, al georiënteerd met de onderkant op Z = 0.
 - `3mf/`: dezelfde geometrie, expliciete millimetereenheid, op het midden van een 256 mm plaat geplaatst. **Geen machineprofiel of G-code.**
 - [`onderdelen.csv`](onderdelen.csv): aantallen, printmaten en aanwijzingen per onderdeel.
@@ -20,9 +20,8 @@ pasproef, lekproef of vaartest uitgevoerd. Print eerst de kleine proefstukken.
 
 De twee JSON-bestanden in `profielen/` zijn eigen procesinstellingen die
 erven van het officiële P2S-profiel in Bambu Studio; ze regelen geen
-filamenttemperatuur of printerhardware. De slicercontrole gebruikt tijdelijke,
-volledig opgeloste officiële printer- en ASA-profielen met Textured PEI Plate.
-Die controle is gedaan vóór de overstap naar PETG; herhaal haar met een PETG-profiel.
+filamenttemperatuur of printerhardware. De actuele slicercontrole gebruikt volledig opgeloste P2S- en PETG-profielen
+met Textured PEI Plate voor rompdeel 1 en de servoplaat.
 
 ![De CAD-onderdelen uit elkaar](../beelden/cad-v5-exploded.jpg)
 
@@ -71,7 +70,7 @@ helidekmarkeringen als losse gele cirkel en witte H inlijmen. De romp heeft
 geen extra snede op de waterlijn: de rode onderzijde in de viewer is de
 bedoelde schilderafwerking.
 
-De actuele slicerschatting voor massa en tijd staat in
+De slicerschatting voor de gecontroleerde onderdelen staat in
 [`slicercontrole.json`](slicercontrole.json), inclusief steunen en brims.
 De lijst bevat meer details dan v4; groepeer kleine delen per kleur in de
 slicer om platen en opstarttijd te besparen.
@@ -154,12 +153,6 @@ Dit is een statische modelpassing, geen bewijs van de werkelijke hangarmaten.
 
 ## RC-techniek en doorvoeren
 
-Gebruik bij een nieuwe print [rompdeel 1 en de servoplaat v8](v8/README.md)
-in plaats van `01_romp_1` en `52_servoplaat` uit de basisset v5. De
-schroefas- en roerkokerdoorvoeren zitten dan al in de print. Zie de
-v8-montage-instructies voor de passing, verlijming en servobevestiging.
-De boorinstructies hieronder gelden voor het dichte rompdeel 1 uit v5.
-
 ![Bovenaanzicht van de vier rompdelen met de RC-onderdelen en zijaanzicht van motor, servo, stuurstang en schroefas](../beelden/rc-inbouw-v6.png)
 
 ### Inbouw eerst droog passen
@@ -184,15 +177,9 @@ De boorinstructies hieronder gelden voor het dichte rompdeel 1 uit v5.
 4. **Optionele boegschroef.** De tunnel zit in rompdeel 4. De voorgestelde
    plek voor de tweede regelaar is in rompdeel 3, vlak achter de tunnel.
 
-De motorpositie volgt het v6-CAD-model. De overige houders en posities zijn
-pasvoorstellen. De accubak heeft 154 × 62 mm binnenruimte. De v5-printset
-bevat ook de generieke motorplaat `51_motorplaat_verstelbaar`. Voor de
-Krick-motor toont de visual de afzonderlijke v6-steun.
-
-Rompdeel 1 uit v5 is dicht bij as en roerkoker. Pas de echte stevenbuis, schroefas,
-koppeling en roerkoker vóór je boort. Lijm de vaste doorvoeren waterdicht in
-en houd de afdichtingen bereikbaar. Het roerblad heeft een boring van
-Ø4,2 mm voor de metalen roeras van Ø4 mm.
+De accubak heeft 154 × 62 mm binnenruimte. Voor de Krick-motor gebruik je
+de afzonderlijke v6-steun uit de visual. Onderdeel `51_motorplaat_verstelbaar`
+is de generieke motorplaat voor andere beugels.
 
 ### Boegschroef
 
@@ -207,26 +194,34 @@ en houd de afdichtingen bereikbaar. Het roerblad heeft een boring van
 3. Zaag de buis aan beide kanten gelijk met de romp (hij wordt ca. 8–10 cm)
    en vul de naad buiten met plamuur.
 
-### Schroefas en roer in het achterschip
+### Schroefas, roer en servo in het achterschip
 
-Maten in mm vanaf de spiegel (x) en de kiellijn (z):
+1. **Schroefas.** De geprinte zitting van Ø12,2 volgt de v6-aslijn van 5,88°.
+   Pas de messing doorvoerbus van Ø12 × 12,5 met de Raboesch 301-24
+   stevenbuis van Ø6. De bus vraagt aan de schroefzijde ruimte voor naaf en
+   borgmoer. Zie de [v6-aandrijving](../cad/aandrijving/README.md) voor
+   boring, verzinking en uitlijnmal. Pas de hele aandrijving droog voordat
+   je verlijmt. De Krick MAX Power 600 staat op de verstelbare v6-steun in
+   rompdeel 2.
+2. **Roer.** De verticale boring van Ø5,4 zit 23 mm vóór de spiegel op de
+   hartlijn. Lijm de messing roerkoker (Ø5 buiten, Ø4,1 binnen) waterdicht
+   in de kraag. Pas de lengte zo dat de koker boven de waterlijn uitkomt en
+   de Ø4 roeras en hevel vrij bewegen. Houd de binnenkant van de koker lijmvrij.
+3. **Servo.** De plaat heeft een opening van 42 × 21,5 voor het huis van de
+   Robbe S0150 MG. Leg de servo in de plaat, teken de werkelijke gaten in de
+   montageoren af en boor de **losse** plaat op maat. Zet de plaat via de
+   twee Ø3,4 gaten met M3 vast op de ribben. De ribben hebben blinde
+   Ø2,6 × 8 voorgaten. Tap ze op M3 en gebruik schroeven die maximaal 7 mm
+   onder de plaat uitsteken, bijvoorbeeld M3 × 10 zonder ring.
+4. Pas de stuurstang en draai de schroef met de hand tijdens de volledige
+   roeruitslag. Controleer met het achterdek en serviceluik op hun plaats
+   of je bij de servo en armborgingen kunt. Test de doorvoeren op lekkage
+   vóór de accu aan boord gaat.
 
-1. **Schroefas.** Het v6-model laat de as vanaf de schroef schuin omhoog
-   lopen onder 5,88°, met het motorvlak op ongeveer x=288. Controleer met
-   de werkelijke schroef, borging en stevenbuis waar de doorvoer de scheg
-   kruist en hoeveel wanddikte overblijft. De [v6-montagehandleiding](../cad/aandrijving/README.md)
-   beschrijft de messing doorvoerbus en het uitlijnen vóór het vastlijmen.
-2. **Schroefmal.** Schuif `57_schroefmal_40` op de as, op de plaats van de schroef (naaf op x=36).
-   Draai de mal rond. Er moet overal ongeveer 4 mm ruimte zijn tot de romp.
-   De mal mag niet onder de kiellijn uitsteken.
-3. **Roerkoker.** Boor verticaal op x=23, midden in het schip, door de toonbank (z≈46).
-   Laat de koker doorlopen tot ruim boven de waterlijn (z 54), zodat er geen afdichting nodig is.
-4. **Roer.** Print `56_roerblad` staand. Lijm de metalen Ø4-as erin met epoxy.
-   De voorrand wijst naar de schroef. Houd 3 mm vrij tussen de onderkant van het roer en de kiellijn.
-5. **Servo.** De servoplaat staat op x=150. Leg een stang van de servoarm naar de hevel op de roeras.
-
-De digitale controle toetst de houders tegen de romp. Bevestigingsschroeven,
-kabels, motorbeugel, koelruimte en bereikbaarheid vragen daarna een inbouwproef.
+Print het roerblad `56_roerblad` staand. Verlijm de Ø4 mm roeras in de
+Ø4,2 mm boring en richt de voorrand naar de schroef. Houd circa 3 mm vrij
+tussen de onderkant van het roer en de kiellijn. Met `57_schroefmal_40`
+controleer je vooraf de schroefruimte rond de as.
 
 ## Gewicht, water en proefvaren
 

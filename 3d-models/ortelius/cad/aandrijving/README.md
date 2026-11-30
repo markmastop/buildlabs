@@ -45,7 +45,8 @@ maatvoorstel voor een messing doorvoerbus van Ø12 × 12,5 mm met een
 laat de naaf en borgmoer draaien. De bus en de stevenbuis moeten
 waterdicht op elkaar en op de scheg worden aangesloten. Controleer de
 werkelijke naaf, moer en resterende schegdikte vóór de bus wordt gemaakt
-en de romp wordt geboord.
+en de bus wordt verlijmd. De actuele [achtersteven v8](../../print/README.md#achtersteven)
+heeft de zitting voor de bus al in de print.
 
 ## Printdelen en montage
 
@@ -72,7 +73,7 @@ en de romp wordt geboord.
 5. Verwijder de uitlijnmal, monteer de echte koppeling en draai de schroef
    met de hand rond bij alle roerstanden. De boring in de referentieromp
    laat de voorlopige positie zien. Controleer het echte beslag en de vrije ruimte vóór het
-   boren of vastlijmen. Doe daarna een lekproef en een proef onder belasting.
+   vastlijmen. Doe daarna een lekproef en een proef onder belasting.
 
 Genereer de STEP- en STL-bestanden opnieuw met
 `python ortelius/cad/aandrijving/build.py` vanuit de 3D-modelmap. Dit gebruikt

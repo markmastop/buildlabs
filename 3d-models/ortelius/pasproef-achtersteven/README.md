@@ -24,7 +24,7 @@ De [roervergelijking](roervergelijking.png) toont het huidige roer naast een ont
 | Printbestand | Wanneer |
 | --- | --- |
 | [03_serviceluik_achter.3mf](03_serviceluik_achter.3mf) | Als je meteen de passing van het luik wilt controleren. |
-| [52_servoplaat.3mf](52_servoplaat.3mf) | Als je ook servo en stuurstang wilt passen. Controleer de plaatmaat tegen je servo. |
+| [52_servoplaat.3mf](../print/3mf/52_servoplaat.3mf) | Als je ook servo en stuurstang wilt passen. Controleer de plaatmaat tegen je servo. |
 | [57_schroefmal_40.3mf](57_schroefmal_40.3mf) | Als je de schroefruimte alvast wilt bekijken zonder de echte Ø40 mm-schroef. |
 
 Zet de rompdelen droog tegen elkaar met de lasstrook. Pas de stevenbuis en lijn de motoras uit met de mal. Vervang de mal door de echte koppeling en draai de echte schroef met de hand langs het roer bij verschillende roerstanden. Controleer de maten van de geleverde onderdelen voordat je boort of lijmt.

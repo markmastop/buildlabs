@@ -1,4 +1,4 @@
-"""Ortelius v5: parametrische CAD, millimeters, X naar boeg / Y bakboord / Z boven.
+"""Ortelius v8: parametrische CAD, millimeters, X naar boeg / Y bakboord / Z boven.
 python cad/build.py; bestanden worden uitsluitend in dit project geschreven.
 Vormbron: ../index.html v3. Constructiekeuzes staan in parameters.json.
 """
@@ -7,6 +7,7 @@ import json, math, csv
 import cadquery as cq
 import numpy as np
 import trimesh
+from achtersteven import fit_stern
 from export_3mf import write_3mf
 from details import masts, davits_cranes, enrich, helicopter_windows
 R=Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ P=json.loads((R/'cad/parameters.json').read_text())
 W=P['hull_wall'];T=P['deck_wall'];H=P['house_wall'];G=P['fit_clearance']
 STEP=R/'cad/step';STL=R/'print/stl';MF=R/'print/3mf'
 for d in [STEP,STL,MF]:d.mkdir(parents=True,exist_ok=True)
-records=[];objects={};assembly=cq.Assembly(name='Ortelius_p2')
+records=[];objects={};assembly=cq.Assembly(name='Ortelius_v8')
 NAVY='#163b70';WHITE='#eeeeea';GREEN='#477d60';BLACK='#242b30';ORANGE='#ed741e';YELLOW='#efce27'
 
 def wp(s):return s if isinstance(s,cq.Workplane) else cq.Workplane(obj=s)
@@ -164,15 +165,11 @@ def hull_part(i,a,b):
  s=clip(hull,a,b)
  if a<BT['x']<b:s=s.union(clip(bt_collar,a,b)).cut(bt_cyl(BT['hole_diameter']))
  return s
-for i,(a,b) in enumerate(zip(P['hull_cuts'],P['hull_cuts'][1:])):
- add(f'01_romp_{i+1}',hull_part(i,a,b),NAVY,group='romp',rotate=((0,1,0),90 if i<3 else -90),note='Snijvlak op bed; buitenste overhangen controleren. Epoxy en glasband aan binnenzijde.')
+# Maak eerst de aangrenzende pasdelen zodat de achtersteven daarop gecontroleerd wordt.
 # Losse interne lasstroken volgen de binnenvorm; 0,25 mm lijmspeling.
 splice_outer=hull_solid(low_z,W+G).translate((0,0,W+G))
 splice_inner=hull_solid(low_z,W+G+P['splice_wall']).translate((0,0,W+G+P['splice_wall']))
 splice=splice_outer.cut(splice_inner).intersect(box(1100,400,103.75,450,0,0))
-for i,x in enumerate(P['hull_cuts'][1:-1]):
- s=clip(splice,x-P['splice_length']/2,x+P['splice_length']/2)
- add(f'02_lasstrook_{i+1}',s,WHITE,group='romp',rotate=((0,1,0),90),note='24 mm breed; half in ieder rompdeel. Epoxylijmspeling 0,25 mm, niet klemmen.')
 # Achterste vloer: 240 mm met aparte naden. Dekvoorstukken vallen binnen de rompwand.
 aft_pts=plan(2,240,82,17,3)
 aftdeck=poly(aft_pts,104,3).cut(box(150,126,6,145,0,103))
@@ -183,6 +180,18 @@ for x in [85,205]:
  for y in [-60,60]:
   drill=cq.Workplane('XY').center(x,y).circle(1.6).extrude(9).translate((0,0,100))
   aftdeck=aftdeck.cut(drill);lid=lid.cut(drill)
+joints = [
+ clip(splice,x-P['splice_length']/2,x+P['splice_length']/2)
+ for x in P['hull_cuts'][1:-1]
+]
+cuts = P['hull_cuts']
+stern, servotray = fit_stern(hull_part(0,cuts[0],cuts[1]).val(), joints[0].val(), aftdeck.val(), lid.val())
+for i,(a,b) in enumerate(zip(cuts,cuts[1:])):
+ shape = stern if i==0 else hull_part(i,a,b)
+ note = 'V8: zitting Ø12,2 voor asbus, roerboring Ø5,4 en ribben voor de servoplaat.' if i==0 else 'Snijvlak op bed; buitenste overhangen controleren. Epoxy en glasband aan binnenzijde.'
+ add(f'01_romp_{i+1}',shape,NAVY,group='romp',rotate=((0,1,0),90 if i<3 else -90),note=note)
+for i,joint in enumerate(joints,1):
+ add(f'02_lasstrook_{i}',joint,WHITE,group='romp',rotate=((0,1,0),90),note='24 mm breed; half in ieder rompdeel. Epoxylijmspeling 0,25 mm, niet klemmen.')
 add('03_werkdek_achter',aftdeck,GREEN,group='dek',note='Vast verlijmen; servo-/as-serviceluik met onderliggende oplegring.')
 add('03_serviceluik_achter',lid,GREEN,group='dek',note='Afneembaar: 4 × M3 met eigen moeren; dunne afdichtingsband op oplegring.')
 fore_deck=prism(offset(wire(contour(139,True),136),W+G),3)
@@ -311,11 +320,7 @@ add('50_accubak_2S',tray,BLACK,group='RC',note='Binnenruimte 154 × 62 mm; klitt
 motorplate=box(116,78,4,300,0,16)
 for y in [-26,26]:motorplate=motorplate.cut(box(80,3.4,8,300,y,14))
 add('51_motorplaat_verstelbaar',motorplate,BLACK,group='RC',note='Voor metalen motorbeugel; M3-sleuven. Motortype, ashoogte en uitlijning eerst vastleggen.')
-# Verder naar voren en hoger dan in v5: de smallere afloop laat bij x=110 te weinig breedte.
-SV=ST['servo_plate'];sx,sy,sz=SV
-servotray=box(56,36,3,sx,sy,sz).cut(box(41,21,6,sx,sy,sz-1))
-for x in [sx-24,sx+24]:servotray=servotray.cut(cq.Workplane('XY').center(x,sy).circle(1.6).extrude(7).translate((0,0,sz-2)))
-add('52_servoplaat',servotray,BLACK,group='RC',note='Proefmaat 41 × 21 mm opening, M3-hartafstand 48 mm; aanpassen aan werkelijke servo.')
+add('52_servoplaat',servotray,BLACK,group='RC',note='V8: opening 42 × 21,5 mm voor S0150 MG; twee M3-gaten voor de rompribben. Boor de servogaten in de losse plaat op maat.')
 plate=box(65,42,3)
 for x in [-24,24]:
  for y in [-14,14]:plate=plate.cut(cq.Workplane('XY').center(x,y).circle(1.6).extrude(5))
@@ -389,16 +394,16 @@ enrich(globals())
 for y in [-69,69]:
  for k in range(3):assembly.add(blade.translate(cq.Vector(196.05,y,139.4+k*1.2)),name='opgeborgen_rotor_'+str(y)+'_'+str(k),color=cq.Color(BLACK))
 # Uitvoer, rapport, massa en modeldata voor de losse CAD-viewer.
-assembly.export(str(STEP/'ortelius-v5-assemblage.step'))
+assembly.export(str(STEP/'ortelius-v8-assemblage.step'))
 # Verouderde eigen exports horen niet tussen de actuele printdelen. V4 blijft in Git/het eerdere ZIP.
 expected={q['name'] for q in records}
 for folder,ext in [(STEP,'.step'),(STL,'.stl'),(MF,'.3mf')]:
  for f in folder.glob('*'+ext):
-  if f.stem not in expected and f.name!='ortelius-v5-assemblage.step':f.unlink()
+  if f.stem not in expected and f.name!='ortelius-v8-assemblage.step':f.unlink()
 # OCCT schrijft spaties aan regeleinden; normaliseer de tekstexports voor Git.
 for f in STEP.glob('*.step'):
  f.write_text('\n'.join(line.rstrip() for line in f.read_text().splitlines())+'\n')
-report=dict(revision='v5',units='mm',scale=100,printer='Bambu Lab P2S 256³; modelmarge 5 mm per zijde',parts=records,unique_parts=len(records),print_quantity=sum(q['quantity'] for q in records),maximum_part_dimension_mm=max(max(q['print_mm']) for q in records),solid_ASA_mass_g=round(sum(q['asa_solid_mass_g'] for q in records),1),material='PETG',solid_PETG_mass_g=round(sum(q['petg_solid_mass_g'] for q in records),1),limitations=['Fotogebaseerde onderwatervorm','Geen fysieke pas-/water-/vaartest','RC-hardware niet gekozen; doorvoeren niet geboord','Slicerprofielen en ondersteuning apart controleren'])
+report=dict(revision='v8',units='mm',scale=100,printer='Bambu Lab P2S 256³; modelmarge 5 mm per zijde',parts=records,unique_parts=len(records),print_quantity=sum(q['quantity'] for q in records),maximum_part_dimension_mm=max(max(q['print_mm']) for q in records),solid_ASA_mass_g=round(sum(q['asa_solid_mass_g'] for q in records),1),material='PETG',solid_PETG_mass_g=round(sum(q['petg_solid_mass_g'] for q in records),1),limitations=['Fotogebaseerde onderwatervorm','Geen fysieke pas-/water-/vaartest','Fysieke passing van de hardware in de as- en roerkokerdoorvoeren nog te testen','Slicerprofielen en ondersteuning apart controleren'])
 report['details']=detail_report
 outer_now=clip(aft_outer,0,227.5).union(clip(outer,227.5,900))
 def buoy(z):
