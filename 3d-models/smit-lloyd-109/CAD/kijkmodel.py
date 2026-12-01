@@ -105,32 +105,31 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v18', 'v19'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v19', 'v20'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v17=variants.v17.map(p=>('ref' in p)?variants.v18[p.ref]:p);",
-         "variants.v18=variants.v18.map(p=>('ref' in p)?variants.v19[p.ref]:p);"),
-        ('data-variant="v18" aria-pressed="true">V18</button>', 'data-variant="v19" aria-pressed="true">V19</button>'),
-        ('data-variant="v17" aria-pressed="false">Vergelijk v17</button>', 'data-variant="v18" aria-pressed="false">Vergelijk v18</button>'),
-        # V19: het logo is van de schoorstenen gehaald, dus ook de logo-kijkstand vervalt.
-        ('<button type="button" class="btn" data-view="logo">Logo bekijken</button>', ''),
-        (re.compile(r"'Vorige versie v1[78] · [^']*'"),
-         "'Vorige versie v18 · met SMIT-logo op de schoorstenen'"),
-        (re.compile(r"'V1[78] · [^']*'"),
-         "'V18 · met SMIT-logo op de schoorstenen'"),
-        (re.compile(r"'(?:Onderdekhuis volgt de echte opbouw|Schoorstenen zonder logo)[^·']*· voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-         "'Schoorstenen zonder logo · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-        ("variant='v18'", "variant='v19'"),
-        ("variant==='v18'", "variant==='v19'"),
-        ('Volledige opbouw v18', 'Volledige opbouw v19'),
-        ('Smit-Lloyd 109 volledig model v18', 'Smit-Lloyd 109 volledig model v19'),
-        ('Smit Lloyd 109 Volledig V18', 'Smit Lloyd 109 Volledig V19'),
-        ('sl109-volledig-v18', 'sl109-volledig-v19'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v1[89]\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v19. De schoorstenen hebben geen logo meer en een gladde zijwand. '
+        ("variants.v18=variants.v18.map(p=>('ref' in p)?variants.v19[p.ref]:p);",
+         "variants.v19=variants.v19.map(p=>('ref' in p)?variants.v20[p.ref]:p);"),
+        ('data-variant="v19" aria-pressed="true">V19</button>', 'data-variant="v20" aria-pressed="true">V20</button>'),
+        ('data-variant="v18" aria-pressed="false">Vergelijk v18</button>', 'data-variant="v19" aria-pressed="false">Vergelijk v19</button>'),
+        (re.compile(r"'Vorige versie v1[89] · [^']*'"),
+         "'Vorige versie v19 · rechte schoorsteenkap, rechthoekige vlotnis'"),
+        (re.compile(r"'V1[89] · [^']*'"),
+         "'V19 · rechte schoorsteenkap, rechthoekige vlotnis'"),
+        (re.compile(r"'(?:Schoorstenen zonder logo|Gebogen schoorsteenkap)[^·']*· voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+         "'Gebogen schoorsteenkap, schuine vlotnis · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+        ("variant='v19'", "variant='v20'"),
+        ("variant==='v19'", "variant==='v20'"),
+        ('Volledige opbouw v19', 'Volledige opbouw v20'),
+        ('Smit-Lloyd 109 volledig model v19', 'Smit-Lloyd 109 volledig model v20'),
+        ('Smit Lloyd 109 Volledig V19', 'Smit Lloyd 109 Volledig V20'),
+        ('sl109-volledig-v19', 'sl109-volledig-v20'),
+        (re.compile(r'aria-label="Volledige draaibare opbouw (?:v19|v20)\.[^"]*"'),
+         'aria-label="Volledige draaibare opbouw v20. De schoorstenen hebben een gebogen kap met een bult aan de '
+         'voorkant en een naad eronder, zonder logo. De nis voor het reddingsvlot heeft schuine einden. '
          'Het onderdekhuis volgt de echte opbouw: vlak blok aan de brede arm, rechte U-bodem, armuiteinden die '
          'binnen schuin naar buiten lopen, armuiteinden R8 en voorblokken R6. Trap met getrapte kast, twee '
          'achterkasten en de deur met patrijspoort staan erop. Stuurhutwand 55 mm hoog, voetlengte 90 mm, '
-         'breedte 136 mm. Vergelijk met v18. Stuurhutmaten en detailvormen zijn proefmaten uit fotoverhoudingen."'),
+         'breedte 136 mm. Vergelijk met v19. Stuurhutmaten en detailvormen zijn proefmaten uit fotoverhoudingen."'),
     ]
 
 
@@ -146,7 +145,7 @@ def update_source(src, blob, previous):
             body = body.replace(old, new)
         assert n >= 1, ('tekst niet gevonden', str(old)[:60])
     rest = body.replace('p.v16', '')
-    assert not re.search(r'[vV]1[67]', rest), 'oude versie in tekst'
+    assert not re.search(r'[vV]1[678]', rest), 'oude versie in tekst'
     return body.replace('\0BLOB\0', blob)
 
 

@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v19. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v20. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -162,15 +162,19 @@ def side_surface_y(xx):
 def recessed_cutter(cfg,sign):
     xx=cfg['x'];w=cfg['width'];z0=cfg['bottom'];z1=z0+cfg['height']
     dep=cfg['depth_y'];bevel=cfg['return_run'];x0=xx-w/2;x1=xx+w/2
+    # V20: optional shear in side view (liferaft opening): the top edge shifts by
+    # top_shift_x relative to the bottom, so both ends slant in parallel.
+    k=cfg.get('top_shift_x',0)/cfg['height']
+    def sh(pt):return (pt[0]+k*(pt[2]-z0),pt[1],pt[2])
     stations={x0,x0+bevel,x1-bevel,x1}
     stations.update(x for x,y in nose_points(M['front_width']) if y>=0 and x0<x<x1)
     stations=sorted(stations);rings=[]
     for x in stations:
         fraction=max(0,min(1,(x-x0)/bevel,(x1-x)/bevel))
         y=side_surface_y(x);depth=dep*fraction;rise=bevel*fraction
-        rings.append([(x,sign*120,z0),(x,sign*120,z1),
+        rings.append([sh(q) for q in [(x,sign*120,z0),(x,sign*120,z1),
                       (x,sign*y,z1),(x,sign*(y-depth),z1-rise),
-                      (x,sign*(y-depth),z0+rise),(x,sign*y,z0)])
+                      (x,sign*(y-depth),z0+rise),(x,sign*y,z0)]])
     faces=[]
     def triangle(a,b,c):
         va,vb,vc=map(cq.Vector,[a,b,c])
@@ -198,9 +202,10 @@ for side in ['A','B']:
     for cfg in SIDE[side]['upper_recesses']:
         deep=cfg['depth_y']+cfg['backing_y']
         band=aswp(upper_outer).cut(upper_outer.translate(cq.Vector(0,-sign*deep,0)))
-        region=box(cfg['width']+2*W,70,cfg['height']+2*W,cfg['x'],sign*90,cfg['bottom']-W)
+        shift=abs(cfg.get('top_shift_x',0))
+        region=box(cfg['width']+2*W+2*shift,70,cfg['height']+2*W,cfg['x'],sign*90,cfg['bottom']-W)
         upper=upper.union(band.intersect(region)).cut(recessed_cutter(cfg,sign))
-add('06_verhoogd_voordekhuis',upper,base=True,note='V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen.')
+add('06_verhoogd_voordekhuis',upper,base=True,note='V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen.')
 forelid=aswp(upper_outer).intersect(box(500,500,T,190,0,FZ-T))
 add('07_voordak_163mm',forelid,base=True,flip=True,note='Vlakke bovenzijde op bed. Lengte bovenzijde 163 mm, breedte 180 mm; gemeten dakhoogte 86 mm.')
 
@@ -284,14 +289,30 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
     assert rb<bw/2 and rt<tw/2
     def loft_offset(delta):
         return aswp(cq.Solid.makeLoft([rwire(bl+2*delta,bw+2*delta,rb+delta,x,y,z),rwire(tl+2*delta,tw+2*delta,rt+delta,x,y,z+h)],ruled=True))
-    def top_height(xx):return z+h-U['funnel_top_drop']*(xx-(x-tl/2))/tl
-    cut_top=cq.Workplane('XZ').polyline([(x-150,z-2),(x+150,z-2),(x+150,top_height(x+150)),(x-150,top_height(x-150))]).close().extrude(250,both=True)
+    # V20: curved cap in side view. Control points (u from fore 0 to aft 1, drop below
+    # the funnel top) are rounded with Chaikin steps: a hump near the front and a
+    # hollow line falling aft. Highest point stays at the old top height.
+    prof=[tuple(q) for q in U['funnel_cap_profile']]
+    for _ in range(U['funnel_cap_smoothing']):
+        nxt=[prof[0]]
+        for (ua,da),(ub,db) in zip(prof,prof[1:]):
+            nxt+=[(.75*ua+.25*ub,.75*da+.25*db),(.25*ua+.75*ub,.25*da+.75*db)]
+        prof=nxt+[prof[-1]]
+    x_fore=x-tl/2
+    top_pts=[(x_fore+u*tl,z+h-dd) for u,dd in prof]
+    top_pts=[(x-150,top_pts[0][1])]+top_pts+[(x+150,top_pts[-1][1])]
+    cut_top=cq.Workplane('XZ').polyline([(x+150,z-2),(x-150,z-2)]+top_pts).close().extrude(250,both=True)
     out=loft_offset(0).intersect(cut_top).intersect(inside_deck(fm))
     hole=aswp(cq.Solid.makeLoft([rwire(bl-2*fw,bw-2*fw,rb-fw,x,y,z-1),rwire(tl-2*fw,tw-2*fw,rt-fw,x,y,z+h+1)],ruled=True)).intersect(inside_deck(fm+fw))
     funnel=out.cut(hole)
     rim_band=cut_top.cut(cut_top.translate((0,0,-U['funnel_top_rim_height'])))
     rim=loft_offset(U['funnel_top_rim_relief']).intersect(rim_band).intersect(inside_deck(fm-U['funnel_top_rim_relief'])).cut(hole)
     funnel=funnel.union(rim)
+    # V20: shallow seam below the cap, parallel to the cap line, as a paint edge.
+    cd=U['funnel_cap_seam_depth'];cz=U['funnel_cap_seam_below'];cw=U['funnel_cap_seam_width']
+    seam_band=cut_top.translate((0,0,-cz)).cut(cut_top.translate((0,0,-cz-cw)))
+    inset=loft_offset(-cd).intersect(inside_deck(fm+cd))
+    funnel=funnel.cut(out.cut(inset).intersect(seam_band))
     # V19: no logo relief any more; the funnel side is a plain wall.
     expanded_base=loft_offset(U['funnel_grille_base_relief']).intersect(inside_deck(fm-U['funnel_grille_base_relief']))
     expanded_ribs=loft_offset(U['funnel_grille_rib_relief']).intersect(inside_deck(fm-U['funnel_grille_rib_relief']))
@@ -312,7 +333,7 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
         ribs=on_plane(rails,plane).intersect(expanded_ribs)
         funnel=funnel.union(backing).union(ribs)
     funnel=funnel.cut(hole)
-    add('15_schoorsteen_roosters_'+label,funnel,note='V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed.')
+    add('15_schoorsteen_roosters_'+label,funnel,note='V20: gebogen kap met bult voor en holle lijn naar achteren, naad 14 mm onder de kap. V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed.')
     flange_radius=(bw+2)/2-U['funnel_flange_radius_margin']
     flange=rounded(bl+4,bw+2,U['funnel_flange_height'],x,y,Z,flange_radius).intersect(inside_deck(fm))
     flange=flange.cut(rounded(bl-2*fw,bw-2*fw,U['funnel_flange_height']+2,x,y,Z-1,rb-fw).intersect(inside_deck(fm+fw)))

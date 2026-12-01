@@ -47,7 +47,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 1e-07
+      "STEP_STL_volume_difference_fraction": 0.00011097
     },
     {
       "part": "07_voordak_163mm",
@@ -110,7 +110,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 0.00143524
+      "STEP_STL_volume_difference_fraction": 0.00035783
     },
     {
       "part": "14_schoorsteenvoet_L",
@@ -124,7 +124,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 0.00197175
+      "STEP_STL_volume_difference_fraction": 0.0015164
     },
     {
       "part": "14_schoorsteenvoet_R",
@@ -138,7 +138,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 4.86e-06
+      "STEP_STL_volume_difference_fraction": 1.698e-05
     },
     {
       "part": "20_rooster_bovenhuis_1",

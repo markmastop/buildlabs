@@ -1,8 +1,17 @@
-SMIT-LLOYD 109 — V19 / PRINTBAAR FOTOPROTOTYPE
+SMIT-LLOYD 109 — V20 / PRINTBAAR FOTOPROTOTYPE
+
+V20 — GEBOGEN SCHOORSTEENKAP EN SCHUINE VLOTNIS
+- Schoorstenen 15: de bovenkant is een gebogen kap met een bult vlak achter de
+  voorrand en een holle lijn die naar achteren 8 mm zakt. Een naad van 0,8 mm
+  breed en 0,4 mm diep, 14 mm onder de kaplijn, is de grens voor het zwarte
+  schilderwerk van de kap.
+- Verhoogd voordekhuis 06: de achterste nis aan beide zijden (reddingsvlot) is
+  een parallellogram; de bovenrand ligt 5 mm verder naar voren dan de onderrand.
+Kapvorm en nisschuinte zijn foto-inschattingen.
 
 V19 — SCHOORSTENEN ZONDER LOGO
 Het SMIT-logo is van beide schoorstenen gehaald; de zijwand is glad. De delen
-heten nu 15_schoorsteen_roosters_L/R. Al het andere is gelijk aan v18.
+heten nu 15_schoorsteen_roosters_L/R.
 
 SINDS V18 — ONDERDEKHUIS VOLGT DE ECHTE OPBOUW
 Referentiefoto's van de echte opbouw (images/referentie/IMG_0297..0299) bepalen
@@ -24,7 +33,7 @@ de vorm van het onderdekhuis. De gemeten maten uit v17 blijven gelden.
   achteraan binnen een vlak facet met dezelfde wand; binnenrooster op dat facet.
 Inkeping, schuine armuiteinden en stralen zijn foto-inschattingen, niet gemeten.
 De dekmal in pasmal/ volgt dezelfde voetafdruk.
-De kijkversie biedt V19 / Vergelijk v18 vanuit dezelfde kijkrichting.
+De kijkversie biedt V20 / Vergelijk v19 vanuit dezelfde kijkrichting.
 
 STUURHUT (SINDS V17)
 De goedgekeurde proefmaten zijn in CAD verwerkt:
@@ -62,7 +71,7 @@ De huidige totaalmaten staan in controle.json: dit model heeft geen hoofdmast.
 Het bovenwerk wordt niet zomaar herschaald om een onbevestigde schatting te halen.
 
 BESTANDEN
-31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v19_assemblage.step
+31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v20_assemblage.step
 met 27 gemonteerde solids. onderdelen.csv geeft aantallen, afmetingen en printstand.
 Print 22 en 23 elk viermaal: 35 noodzakelijke prints inclusief deze lijmstrips;
 met pasproef 00 en optionele vloer 21 in totaal 37 prints.
@@ -87,7 +96,8 @@ PRINTVOLGORDE / ORIENTATIE
 5. 11 dak met lichtkap: vlakke onderzijde op bed. Kap boven open tot deksel erop zit.
    12 los deksel: vlakke onderzijde op bed. 13 L/R dichte voorverschansing: onderrand op bed.
 6. 14 schoorsteenvoeten en 15 schoorstenen: onderzijde op bed, rechtop.
-   De onderste roosters zijn integraal meegeprint. Buizen boven open.
+   De onderste roosters en de kapnaad zijn integraal meegeprint. Buizen boven open.
+   Controleer in de slicer de gebogen bovenrand; die print zonder steun.
    Het vlakke facet achteraan aan de binnenkant hoort zo: het volgt de armrand.
 7. 16 dwarsverbinding: vlakke onderzijde op bed. 17/18/19 achtertrap en kasten:
    onderzijde op bed. De gladde schuine trap staat naast de kast met twee panelen.
@@ -131,4 +141,4 @@ Controleer de laagweergave voor een volledige print; begin met de pasproef.
 
 Referentiefoto's zijn meegeleverd voor de eigen vergelijking. Oudere
 VERSCHILLEN-bestanden beschrijven de geschiedenis; dit document en de actuele
-parameters beschrijven v19. Niet alle vroegere details zijn nog aanwezig.
+parameters beschrijven v20. Niet alle vroegere details zijn nog aanwezig.

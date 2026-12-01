@@ -22,12 +22,12 @@
       -91.50000000000003,
       97.5,
       -6.0,
-      196.00000010000008
+      195.7968751
     ],
     "assembly_size": [
       410.00000000000006,
       189.00000000000003,
-      202.00000010000008
+      201.7968751
     ],
     "frame_position_status": "PROVISIONAL X=160; slide fit to actual hull before gluing",
     "status": "Geometry checked; no physical fit or print/slicer layer validation yet",
@@ -610,7 +610,8 @@
             "bottom": 65,
             "depth_y": 8,
             "return_run": 2.5,
-            "backing_y": 2
+            "backing_y": 2,
+            "top_shift_x": -5
           }
         ]
       },
@@ -663,7 +664,8 @@
             "bottom": 65,
             "depth_y": 8,
             "return_run": 2.5,
-            "backing_y": 2
+            "backing_y": 2,
+            "top_shift_x": -5
           }
         ]
       },
@@ -728,7 +730,7 @@
           "top_width": 22,
           "base_radius": 12,
           "top_radius": 10,
-          "top_drop": 6,
+          "top_drop": 8,
           "grille_height": 42,
           "grille_bottom": 4
         },
@@ -756,7 +758,7 @@
           "top_width": 24,
           "base_radius": 12,
           "top_radius": 10,
-          "top_drop": 6,
+          "top_drop": 8,
           "grille_height": 42,
           "grille_bottom": 4
         }
@@ -940,12 +942,12 @@
         180.0,
         23.6
       ],
-      "volume_cm3": 44.1755,
+      "volume_cm3": 47.3755,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen."
+      "note": "V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen."
     },
     {
       "part": "07_voordak_163mm",
@@ -1073,14 +1075,14 @@
       "print_mm": [
         80.475,
         32.0,
-        134.0
+        133.797
       ],
-      "volume_cm3": 41.0006,
+      "volume_cm3": 40.7474,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
+      "note": "V20: gebogen kap met bult voor en holle lijn naar achteren, naad 14 mm onder de kap. V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
     },
     {
       "part": "14_schoorsteenvoet_L",
@@ -1103,14 +1105,14 @@
       "print_mm": [
         80.475,
         34.0,
-        134.0
+        133.797
       ],
-      "volume_cm3": 42.0535,
+      "volume_cm3": 41.7679,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
+      "note": "V20: gebogen kap met bult voor en holle lijn naar achteren, naad 14 mm onder de kap. V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
     },
     {
       "part": "14_schoorsteenvoet_R",
