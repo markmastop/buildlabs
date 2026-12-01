@@ -1,5 +1,6 @@
 from pathlib import Path
 import json,hashlib,zipfile
+import math
 import numpy as np
 import cadquery as cq
 import trimesh
@@ -112,20 +113,30 @@ for suffix in ['L','R']:
  assert support>.99,(suffix,support)
  foot_support.append(dict(side=suffix,deck_support_fraction=round(support,8)))
 # Confirm that all new side windows are physical openings after STEP readback.
+nose_radius=c['fore_nose_depth'];nose_segments=c['fore_nose_segments'];half_width=p['measured']['front_width']/2
+nose_points=[
+ (nose_radius*(1-math.cos(angle)),half_width*math.sin(angle))
+ for angle in (math.pi*i/nose_segments for i in range(nose_segments//2+1))
+]
+def outer_wall_y(x):
+ if x<nose_radius:
+  return next(ya+(yb-ya)*(x-xa)/(xb-xa) for (xa,ya),(xb,yb) in zip(nose_points,nose_points[1:]) if xa<=x<=xb)
+ return half_width-max(0,x-163)*2.5/107
+
 side_report=[]
 for label in ['A','B']:
  cfg=p['sides'][label];sign=cfg['internal_sign']
  assert len(cfg['lower_windows'])==(6 if label=='A' else 4) and len(cfg['upper_recesses'])==2
  assert sum(w['x']<190 for w in cfg['lower_windows'])==(4 if label=='A' else 2)
  for win in cfg['lower_windows']:
-  xx=win['x'];outer_y=90 if xx<=163 else 90-(xx-163)*2.5/107
+  xx=win['x'];outer_y=outer_wall_y(xx)
   yy=-sign*(outer_y-.8);zz=win['bottom']+win['height']/2
   part=byname['02_onderdekhuis_voor' if xx<190 else '03_onderdekhuis_achter']
   probe=cq.Workplane('XY').sphere(.65).translate((xx,yy,zz)).val()
   assert part.intersect(probe).Volume()<.001,(label,xx,'lower aperture blocked')
   # Material must remain in the adjacent vertical frame.
   frame_x=xx+win['width']/2+1.2
-  frame_y=90 if frame_x<=163 else 90-(frame_x-163)*2.5/107
+  frame_y=outer_wall_y(frame_x)
   probe=cq.Workplane('XY').sphere(.35).translate((frame_x,-sign*(frame_y-.8),zz)).val()
   assert part.intersect(probe).Volume()>.05,(label,xx,'missing side frame')
  for win in cfg['upper_recesses']:
@@ -151,8 +162,8 @@ for label in ['A','B']:
    pr=cq.Workplane('XY').sphere(.18).translate((xx,-sign*(yy-3),zz)).val()
    assert solid.intersect(pr).Volume()>.02,(label,xx,'missing sloped return')
  side_report.append(dict(side=label,lower_openings=len(cfg['lower_windows']),closed_upper_recesses=2,backing_present_at_three_stations_per_recess=True,before_joint=sum(w['x']<190 for w in cfg['lower_windows']),after_joint=2))
-assert [q['x'] for q in p['sides']['A']['lower_windows']]==[48,112,135,176,202,240]
-assert [q['x'] for q in p['sides']['B']['lower_windows']]==[48,95,202,240]
+assert [q['x'] for q in p['sides']['A']['lower_windows']]==[23,112,135,176,202,240]
+assert [q['x'] for q in p['sides']['B']['lower_windows']]==[48,162,202,240]
 assert p['sides']['A']['upper_recesses']==p['sides']['B']['upper_recesses']
 # Front groove must continue vertically through top and bottom, with an intact
 # backing at every height; the old horizontal under-arch fails these probes.
@@ -245,8 +256,10 @@ for yy in [20,40,60]:
 # stay closed; the old symmetrical opposite wall must remain present.
 n=p['anchor_niche'];house=byname['02_onderdekhuis_voor'];deck=byname['04_achterdek_voor'];allparts=list(byname.values())
 assert n['side']=='B' and n['export_side_y']==1
-for xx in [124,150,165]:
- oy=90 if xx<=163 else 90-(xx-163)*2.5/107
+assert (n['x_front'],n['x_rear'])==(86,154)
+for fraction in [.15,.5,.75]:
+ xx=n['x_front']+fraction*(n['x_rear']-n['x_front'])
+ oy=outer_wall_y(xx)
  for zz in [10,30,50]:
   for yy,occupied in [(68,False),(78,False),(85,False),(65,True),(-oy+.8,True)]:
    pr=cq.Workplane('XY').sphere(.3).translate((xx,yy,zz)).val();vol=house.intersect(pr).Volume()
@@ -255,8 +268,19 @@ for xx in [124,150,165]:
  for yy in [68,78,85]:
   pr=cq.Workplane('XY').sphere(.3).translate((xx,yy,4)).val();assert house.intersect(pr).Volume()>.08
   pr=cq.Workplane('XY').sphere(.3).translate((xx,yy,58.8)).val();assert deck.intersect(pr).Volume()>.08
-for xx in [115,185]:
+for xx in [n['x_front']-1,n['x_rear']+1]:
  pr=cq.Workplane('XY').sphere(.3).translate((xx,75,30)).val();assert house.intersect(pr).Volume()>.08,'anchor side return missing'
+window=p['sides']['B']['lower_windows'][1]
+window_edge=window['x']-window['width']/2
+gap=window_edge-n['x_rear']
+assert (window['width'],window['height'],window['bottom'],gap)==(8,15,33,4)
+# The full middle rectangle of the rounded aperture clears the shell.
+opening=cq.Workplane('XY').box(window['width']-.2,8,window['height']-1.4,centered=(True,True,False)).translate((window['x'],89,window['bottom']+.7)).val()
+assert all(part.intersect(opening).Volume()<.001 for part in allparts),'window by anchor niche blocked'
+# The four-millimetre strip between recess and aperture is intact at both edges.
+for xx in [n['x_rear']+.35,window_edge-.35]:
+ strip=cq.Workplane('XY').box(.5,.8,window['height']-.2,centered=(True,True,False)).translate((xx,89,window['bottom']+.1)).val()
+ assert abs(house.intersect(strip).Volume()-strip.Volume())<.001,'wall strip beside anchor niche missing'
 assert house.intersect(byname['01_pasframe']).Volume()<.001
 assert d['validation']['anchor_niche']['frame_flange_clearance']==1
 assert abs(byname['01_pasframe'].BoundingBox().zmin+6)<.001
@@ -302,6 +326,7 @@ rep['checks']['added_wall_height_below_unchanged_glass_heights']=True
 rep['checks']['small_recess_depth_doubled_to_8_mm']=True
 rep['checks']['anchor_nominal_depth_doubled_to_24_mm']=True
 rep['anchor_niche']=d['validation']['anchor_niche']
+rep['anchor_niche']['adjacent_opening']=dict(x=window['x'],width=window['width'],height=window['height'],wall_between_mm=gap,open_after_step_readback=True)
 rep['v18_shape']=shape_report
 (R/'STEP_hercontrole.json').write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n')
 files=[p for p in sorted(R.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.name!='SHA256SUMS.txt' and not p.name.endswith('printpakket.zip') and p.name!='.DS_Store']

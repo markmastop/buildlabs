@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v21. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v22. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -81,8 +81,7 @@ outer=wire_solid(outline,Z)
 inner=wire_solid(offset_wire(outline,W),Z+2).translate((0,0,-1))
 shell=outer.cut(inner).intersect(box(500,500,Z-T,190,0,0))
 
-# Photo-derived lower window stations: four ahead of the module joint and two aft.
-# A/B have separate parameter lists even though the user confirms the same layout.
+# Photo-derived lower window stations. Side B makes room for the anchor recess.
 for side in ['A','B']:
     sign=SIDE[side]['internal_sign']
     for win in SIDE[side]['lower_windows']:
@@ -117,7 +116,7 @@ ni=(nb-nw+120)/2
 blank=box(nx1-nx0+2*nw,120-(nb-nw),Z-T-(N['sill_top']-N['sill_thickness']),(nx0+nx1)/2,ns*ni,N['sill_top']-N['sill_thickness']).intersect(outer)
 void=box(nx1-nx0,120-nb,Z-T-N['sill_top']+1,(nx0+nx1)/2,ns*(nb+120)/2,N['sill_top'])
 shell=shell.union(blank).cut(void)
-add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V17: zijde A vier voorste ramen; zijde B twee voorste ramen en gesloten ankernis. Rechtop printen; nisplafond is deel 04. Pasframevlakken blijven vrij.')
+add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V22: voorste raam op zijde A en ankernis op zijde B verder naar de boeg. Smalle opening achter de nis vrij. Rechtop printen; nisplafond is deel 04.')
 add('03_onderdekhuis_achter',clip(shell_baseline,SPLIT,L+1),base=True,note='V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen.')
 
 # Fitting ring, independent of the house. Its flange is inside the lower house (Z 0..2), insertion Z -6..0.

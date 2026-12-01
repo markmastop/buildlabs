@@ -551,7 +551,7 @@
         "internal_sign": 1,
         "lower_windows": [
           {
-            "x": 48,
+            "x": 23,
             "width": 10,
             "height": 15,
             "bottom": 33,
@@ -626,7 +626,7 @@
             "corner_radius": 0.6
           },
           {
-            "x": 95,
+            "x": 162,
             "width": 8,
             "height": 15,
             "bottom": 33,
@@ -691,14 +691,14 @@
     "anchor_niche": {
       "side": "B",
       "export_side_y": 1,
-      "x_front": 116,
-      "x_rear": 184,
+      "x_front": 86,
+      "x_rear": 154,
       "back_y": 66,
       "backing": 2,
       "sill_top": 5,
       "sill_thickness": 2,
       "ceiling_z": 60,
-      "description": "V16: uitsluitend zijde B, nominale diepte verdubbeld van circa 12 naar 24 mm. Rug op Y66; breedte en hoogtes ongewijzigd. Kleinere afwijking door buitenwandtapsheid blijft foto-inschatting.",
+      "description": "V22: 30 mm naar de boeg aan zijde B, direct voor de smalle opening op X162. Nominale diepte 24 mm, rug op Y66.",
       "nominal_depth": 24,
       "cavity_top": 57.6,
       "backing_bottom": 3,
@@ -852,12 +852,12 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 68.985,
+      "volume_cm3": 68.0565,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V17: zijde A vier voorste ramen; zijde B twee voorste ramen en gesloten ankernis. Rechtop printen; nisplafond is deel 04. Pasframevlakken blijven vrij."
+      "note": "V22: voorste raam op zijde A en ankernis op zijde B verder naar de boeg. Smalle opening achter de nis vrij. Rechtop printen; nisplafond is deel 04."
     },
     {
       "part": "03_onderdekhuis_achter",
@@ -912,7 +912,7 @@
         180.0,
         2.4
       ],
-      "volume_cm3": 10.0815,
+      "volume_cm3": 10.3695,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,

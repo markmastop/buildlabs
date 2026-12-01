@@ -1,9 +1,9 @@
 onderdeel,aantal,X_mm,Y_mm,Z_mm,volume_cm3,printstand,in_assemblage,opmerking
-02_onderdekhuis_voor,1,190.0,180.0,57.6,68.985,onderzijde op bed,True,V17: zijde A vier voorste ramen; zijde B twee voorste ramen en gesloten ankernis. Rechtop printen; nisplafond is deel 04. Pasframevlakken blijven vrij.
+02_onderdekhuis_voor,1,190.0,180.0,57.6,68.0565,onderzijde op bed,True,V22: voorste raam op zijde A en ankernis op zijde B verder naar de boeg. Smalle opening achter de nis vrij. Rechtop printen; nisplafond is deel 04.
 03_onderdekhuis_achter,1,195.0,189.0,57.6,95.8439,onderzijde op bed,True,"V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen."
 00_pasproef,1,212.0,160.0,8.0,14.8557,bovenzijde op bed,False,Eerst volledig passen in 205 x 153 mm opening. Niet forceren; controleer ook hoekradius en dekdikte.
 01_pasframe,1,212.0,160.0,8.0,19.3101,bovenzijde op bed,True,Los droogpassen; definitieve lengtepositie op echte romp bepalen vóór verlijmen. Flens intern op Z 0..2.
-04_achterdek_voor,1,190.0,180.0,2.4,10.0815,onderzijde op bed,True,V17: vlak printen. Ring rond hoger voordek plus plafond ankernis aan zijde B. Eerst zijraambeglazing plaatsen; nieuwe nis droogpassen.
+04_achterdek_voor,1,190.0,180.0,2.4,10.3695,onderzijde op bed,True,V17: vlak printen. Ring rond hoger voordek plus plafond ankernis aan zijde B. Eerst zijraambeglazing plaatsen; nieuwe nis droogpassen.
 05_achterdek_achter,1,195.0,189.0,2.4,53.4592,onderzijde op bed,True,Vlak printen. Meetbasis op Z=60 mm; U blijft open zoals origineel.
 06_verhoogd_voordekhuis,1,183.0,180.0,23.6,47.3755,onderzijde op bed,True,"V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen."
 07_voordak_163mm,1,164.846,180.0,2.4,67.5679,bovenzijde op bed,True,"Vlakke bovenzijde op bed. Lengte bovenzijde 163 mm, breedte 180 mm; gemeten dakhoogte 86 mm."

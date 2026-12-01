@@ -1,5 +1,5 @@
 ACTIEVE VERSIE: V21
-V21 maakt de ramen in het onderdekhuis smal en hoog; v20 gaf de schoorstenen een gebogen kap met naad en de vlotnis schuine einden; v19 haalde het SMIT-logo weg; verder gelijk aan v18, dat de vorm van het onderdekhuis aan de echte opbouw aanpaste. Oudere vermeldingen zijn geschiedenis.
+V22 verplaatst het voorste raam aan zijde A en de ankernis aan zijde B naar de boeg. V21 maakt de ramen in het onderdekhuis smal en hoog; v20 gaf de schoorstenen een gebogen kap met naad en de vlotnis schuine einden; v19 haalde het SMIT-logo weg; verder gelijk aan v18, dat de vorm van het onderdekhuis aan de echte opbouw aanpaste. Oudere vermeldingen zijn geschiedenis.
 
 - 180 mm is de gemeten breedte van het afgeronde voordek; de achterste verbredingen kunnen daarbuiten vallen.
 - Bakboord/stuurboord nog niet toegewezen: L/R altijd zoals de eerste bovenfoto.
@@ -103,3 +103,4 @@ V21 maakt de ramen in het onderdekhuis smal en hoog; v20 gaf de schoorstenen een
 - v20: naad 0,8 mm breed en 0,4 mm diep, 14 mm onder en evenwijdig aan de kaplijn, als grens voor het zwarte schilderwerk. Hoogte van de zwarte kap is een foto-inschatting.
 - v20: achterste nis aan beide zijden (reddingsvlot, foto 20.59.22) is een parallellogram: bovenrand 5 mm naar voren ten opzichte van de onderrand, voor- en achterkant evenwijdig schuin. Kleine afronding van de bovenste voorhoek op de foto is niet gemodelleerd. Voorste nis blijft rechthoekig.
 - v21: ramen in de onderste laag smaller, hoger en hoger in de wand, naar foto's 11.52.41 (zijde A) en 20.59.22 (zijde B): 8 x 15 mm, voorste raam 10 x 15 mm, onderkant Z33 (was 11 x 13 vanaf Z25). Posities ongewijzigd. Foto-inschatting; de foto van zijde B laat de ankernis circa 30 mm verder naar voren zien, dat is niet aangepast.
+- v22: voorste raam zijde A van X48 naar X23. Ankernis zijde B van X116–184 naar X86–154. De smalle opening op X95 valt daardoor in de nis en verhuist naar X162, met 4 mm wand tussen de openingen. Raammaten ongewijzigd. Posities geschat uit de foto’s van 20:57 en 20:59.

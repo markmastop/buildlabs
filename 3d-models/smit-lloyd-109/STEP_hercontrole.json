@@ -5,7 +5,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 6e-08
+      "STEP_STL_volume_difference_fraction": 1.1e-07
     },
     {
       "part": "03_onderdekhuis_achter",
@@ -300,18 +300,25 @@
   "anchor_niche": {
     "side": "B",
     "export_side_y": 1,
-    "x_front": 116,
-    "x_rear": 184,
+    "x_front": 86,
+    "x_rear": 154,
     "back_y": 66,
     "backing": 2,
     "sill_top": 5,
     "sill_thickness": 2,
     "ceiling_z": 60,
-    "description": "V16: uitsluitend zijde B, nominale diepte verdubbeld van circa 12 naar 24 mm. Rug op Y66; breedte en hoogtes ongewijzigd. Kleinere afwijking door buitenwandtapsheid blijft foto-inschatting.",
+    "description": "V22: 30 mm naar de boeg aan zijde B, direct voor de smalle opening op X162. Nominale diepte 24 mm, rug op Y66.",
     "nominal_depth": 24,
     "cavity_top": 57.6,
     "backing_bottom": 3,
-    "frame_flange_clearance": 1
+    "frame_flange_clearance": 1,
+    "adjacent_opening": {
+      "x": 162,
+      "width": 8,
+      "height": 15,
+      "wall_between_mm": 4.0,
+      "open_after_step_readback": true
+    }
   },
   "v18_shape": {
     "flat_block_ahead_of_stair": true,

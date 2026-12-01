@@ -109,32 +109,28 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v20', 'v21'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v21', 'v22'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v19=variants.v19.map(p=>('ref' in p)?variants.v20[p.ref]:p);",
-         "variants.v20=variants.v20.map(p=>('ref' in p)?variants.v21[p.ref]:p);"),
-        ('data-variant="v20" aria-pressed="true">V20</button>', 'data-variant="v21" aria-pressed="true">V21</button>'),
-        ('data-variant="v19" aria-pressed="false">Vergelijk v19</button>', 'data-variant="v20" aria-pressed="false">Vergelijk v20</button>'),
-        (re.compile(r"'Vorige versie v(?:19|20) · [^']*'"),
-         "'Vorige versie v20 · lage, brede ramen in het onderdekhuis'"),
-        (re.compile(r"'V(?:19|20) · [^']*'"),
-         "'V20 · lage, brede ramen in het onderdekhuis'"),
-        (re.compile(r"'(?:Gebogen schoorsteenkap|Smalle hoge ramen)[^·']*· voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-         "'Smalle hoge ramen, gebogen schoorsteenkap, schuine vlotnis · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-        ("variant='v20'", "variant='v21'"),
-        ("variant==='v20'", "variant==='v21'"),
-        ('Volledige opbouw v20', 'Volledige opbouw v21'),
-        ('Smit-Lloyd 109 volledig model v20', 'Smit-Lloyd 109 volledig model v21'),
-        ('Smit Lloyd 109 Volledig V20', 'Smit Lloyd 109 Volledig V21'),
-        ('sl109-volledig-v20', 'sl109-volledig-v21'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v2[01]\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v21. De ramen in het onderdekhuis zijn smal en hoog en zitten hoger '
-         'in de wand. De schoorstenen hebben een gebogen kap met een bult aan de voorkant en een naad eronder, '
-         'zonder logo. De nis voor het reddingsvlot heeft schuine einden. Het onderdekhuis volgt de echte opbouw: '
-         'vlak blok aan de brede arm, rechte U-bodem, armuiteinden die binnen schuin naar buiten lopen, armuiteinden '
-         'R8 en voorblokken R6. Trap met getrapte kast, twee achterkasten en de deur met patrijspoort staan erop. '
-         'Stuurhutwand 55 mm hoog, voetlengte 90 mm, breedte 136 mm. Vergelijk met v20. Stuurhutmaten en '
-         'detailvormen zijn proefmaten uit fotoverhoudingen."'),
+        ("variants.v20=variants.v20.map(p=>('ref' in p)?variants.v21[p.ref]:p);",
+         "variants.v21=variants.v21.map(p=>('ref' in p)?variants.v22[p.ref]:p);"),
+        ('data-variant="v21" aria-pressed="true">V21</button>', 'data-variant="v22" aria-pressed="true">V22</button>'),
+        ('data-variant="v20" aria-pressed="false">Vergelijk v20</button>', 'data-variant="v21" aria-pressed="false">Vergelijk v21</button>'),
+        ("'Vorige versie v20 · lage, brede ramen in het onderdekhuis'",
+         "'Vorige versie v21 · oude positie van voorraam en ankernis'"),
+        ("'V20 · lage, brede ramen in het onderdekhuis'",
+         "'V21 · oude positie van voorraam en ankernis'"),
+        ("'Smalle hoge ramen, gebogen schoorsteenkap, schuine vlotnis · voorbeeldromp uitsluitend visueel, niet opgemeten'",
+         "'Voorraam A en ankernis B dichter bij de boeg · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+        ("variant='v21'", "variant='v22'"),
+        ("variant==='v21'", "variant==='v22'"),
+        ('Volledige opbouw v21', 'Volledige opbouw v22'),
+        ('Smit-Lloyd 109 volledig model v21', 'Smit-Lloyd 109 volledig model v22'),
+        ('Smit Lloyd 109 Volledig V21', 'Smit Lloyd 109 Volledig V22'),
+        ('sl109-volledig-v21', 'sl109-volledig-v22'),
+        ('Volledige draaibare opbouw v21. De ramen in het onderdekhuis zijn smal en hoog en zitten hoger in de wand.',
+         'Volledige draaibare opbouw v22. Het voorste raam op zijde A en de ankernis op zijde B staan dichter bij de boeg. '
+         'De smalle opening direct achter de ankernis is vrij.'),
+        ('Vergelijk met v20.', 'Vergelijk met v21.'),
     ]
 
 
