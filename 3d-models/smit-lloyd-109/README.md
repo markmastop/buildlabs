@@ -4,11 +4,15 @@ Printbare bovenbouw voor een RC-model van de Smit-Lloyd 109, gereconstrueerd
 uit foto's en eigen metingen. De opbouw past met een los pasframe in de
 dekopening van een bestaande romp en blijft afneembaar.
 
-Status: versie 20, printbaar prototype. Geometrie digitaal gecontroleerd
+Status: versie 21, printbaar prototype. Geometrie digitaal gecontroleerd
 (gesloten meshes, STEP opnieuw ingelezen, botsingen, symmetrie); nog geen
 fysieke pasproef of laagcontrole in Bambu Studio.
 
-V20 maakt de opbouw meer gelijk aan de foto's in `images/details/`:
+V21 maakt de ramen in het onderdekhuis smal en hoog, zoals op de foto's van
+beide zijden: 8 × 15 mm (voorste raam 10 × 15 mm), onderkant op 33 mm in
+plaats van 25 mm. De posities blijven gelijk.
+
+V20 maakte de opbouw meer gelijk aan de foto's in `images/details/`:
 
 - De schoorstenen hebben een gebogen kap: een bult vlak achter de voorrand en
   een holle lijn die naar achteren 8 mm zakt. Een naad van 0,4 mm diep, 14 mm
@@ -39,7 +43,7 @@ blijven gelden:
 ## Openen
 
 - [`index.html`](index.html): overzicht met 3D-model, maten, downloads en checklist.
-- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v20, vergelijken met v19).
+- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v21, vergelijken met v20).
 - [`HANDLEIDING.txt`](HANDLEIDING.txt): printen en montage, stap voor stap.
 
 ## Maten
@@ -57,13 +61,13 @@ Details: [`meetmaten.csv`](meetmaten.csv), [`AANNAMES.txt`](AANNAMES.txt),
 |---|---|
 | `CAD/` | Bewerkbare bron: `build.py` met `parameters.json` en `metingen.json`; `voetafdruk.py` (omtrek onderdekhuis, ook voor de dekmal), `validate.py` (controles), `maataanzichten.py` en `kijkmodel.py` (tekeningen en kijkmodellen) |
 | `inputs/` | Nodig om de CAD opnieuw te bouwen (v4-bron) |
-| `STEP/` | 30 losse delen + `SL109_v20_assemblage.step` |
+| `STEP/` | 30 losse delen + `SL109_v21_assemblage.step` |
 | `STL/` | 30 printbestanden; `onderdelen.csv` geeft aantal, maat en printstand |
 | `pasmal/` | Pasproeven voor dekopening, buitenmaat en stuurhuthoogte |
 | `referentie_*/` | Foto's per detail, gebruikt bij de reconstructie |
 | `SHA256SUMS.txt` | Controlesommen van het oorspronkelijke printpakket |
 
-Het volledige printpakket (`Smit-Lloyd-109_v20_printpakket.zip`)
+Het volledige printpakket (`Smit-Lloyd-109_v21_printpakket.zip`)
 bevat dezelfde STL- en STEP-bestanden en blijft buiten Git; verspreid het via
 GitHub Releases als dat nodig is.
 
@@ -76,7 +80,7 @@ GitHub Releases als dat nodig is.
 
 ## Maatcontrole
 
-[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v20.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v20.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
+[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v21.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v21.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
 
 ## Visuele voorbeeldromp
 
@@ -92,4 +96,6 @@ Met Python, CadQuery 2.8, trimesh en numpy (`CAD/requirements.txt`), vanuit deze
 2. `python pasmal/maak_pasmal.py`: dekmal uit dezelfde voetafdruk.
 3. `python CAD/maataanzichten.py`: boven- en zijaanzicht in `beelden/`.
 4. `python CAD/kijkmodel.py`: kijkmodellen in `kaart.html`, `bekijken.html` en `index.html`.
+   Geef bij kleine wijzigingen de onderdeelnamen mee (`python CAD/kijkmodel.py 02_onderdekhuis_voor`),
+   anders herkent het script ze niet als gewijzigd.
 5. `python CAD/validate.py`: hercontrole, `SHA256SUMS.txt` en het printpakket.

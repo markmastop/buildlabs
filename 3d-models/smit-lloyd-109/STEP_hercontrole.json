@@ -12,7 +12,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 3.3e-07
+      "STEP_STL_volume_difference_fraction": 3.2e-07
     },
     {
       "part": "00_pasproef",

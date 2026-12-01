@@ -1,5 +1,5 @@
 {
-  "version": "v20",
+  "version": "v21",
   "status": "Vorm van het onderdekhuis volgt de echte opbouw (vlak blok, rechte U, inkeping, schuine armuiteinden, rondere hoeken); trap, kasten en deur uit v17 staan er weer op",
   "measured": {
     "length": 385,
@@ -253,7 +253,8 @@
     "v19: het SMIT-logo is op verzoek van de gebruiker van beide schoorstenen verwijderd; de zijwand is glad. Delen 15 heten nu 15_schoorsteen_roosters_L/R. Overige geometrie ongewijzigd ten opzichte van v18.",
     "v20: schoorsteenkap in zijaanzicht gebogen, naar foto's 11.52.42 en 11.52.44: bult op een kwart van de kaplengte vanaf voren (hoogste punt gelijk aan v19), 3,5 mm lager aan de voorrand en een holle lijn die naar achteren 8 mm zakt (was recht, 6 mm). Afgerond met drie Chaikin-stappen. Foto-inschatting.",
     "v20: naad 0,8 mm breed en 0,4 mm diep, 14 mm onder en evenwijdig aan de kaplijn, als grens voor het zwarte schilderwerk. Hoogte van de zwarte kap is een foto-inschatting.",
-    "v20: achterste nis aan beide zijden (reddingsvlot, foto 20.59.22) is een parallellogram: bovenrand 5 mm naar voren ten opzichte van de onderrand, voor- en achterkant evenwijdig schuin. Kleine afronding van de bovenste voorhoek op de foto is niet gemodelleerd. Voorste nis blijft rechthoekig."
+    "v20: achterste nis aan beide zijden (reddingsvlot, foto 20.59.22) is een parallellogram: bovenrand 5 mm naar voren ten opzichte van de onderrand, voor- en achterkant evenwijdig schuin. Kleine afronding van de bovenste voorhoek op de foto is niet gemodelleerd. Voorste nis blijft rechthoekig.",
+    "v21: ramen in de onderste laag smaller, hoger en hoger in de wand, naar foto's 11.52.41 (zijde A) en 20.59.22 (zijde B): 8 x 15 mm, voorste raam 10 x 15 mm, onderkant Z33 (was 11 x 13 vanaf Z25). Posities ongewijzigd. Foto-inschatting; de foto van zijde B laat de ankernis circa 30 mm verder naar voren zien, dat is niet aangepast."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
@@ -317,44 +318,44 @@
       "lower_windows": [
         {
           "x": 48,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 10,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         },
         {
           "x": 112,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 8,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         },
         {
           "x": 135,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 8,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         },
         {
           "x": 176,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 8,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         },
         {
           "x": 202,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 8,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         },
         {
           "x": 240,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 8,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         }
       ],
@@ -385,30 +386,30 @@
       "lower_windows": [
         {
           "x": 48,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 10,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         },
         {
           "x": 95,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 8,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         },
         {
           "x": 202,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 8,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         },
         {
           "x": 240,
-          "width": 11,
-          "height": 13,
-          "bottom": 25,
+          "width": 8,
+          "height": 15,
+          "bottom": 33,
           "corner_radius": 0.6
         }
       ],

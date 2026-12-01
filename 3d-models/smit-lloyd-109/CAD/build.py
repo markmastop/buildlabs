@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v20. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v21. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """

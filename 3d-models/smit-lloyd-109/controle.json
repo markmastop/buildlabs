@@ -552,44 +552,44 @@
         "lower_windows": [
           {
             "x": 48,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 10,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           },
           {
             "x": 112,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           },
           {
             "x": 135,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           },
           {
             "x": 176,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           },
           {
             "x": 202,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           },
           {
             "x": 240,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           }
         ],
@@ -620,30 +620,30 @@
         "lower_windows": [
           {
             "x": 48,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 10,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           },
           {
             "x": 95,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           },
           {
             "x": 202,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           },
           {
             "x": 240,
-            "width": 11,
-            "height": 13,
-            "bottom": 25,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
             "corner_radius": 0.6
           }
         ],
@@ -852,7 +852,7 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 68.8289,
+      "volume_cm3": 68.985,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
@@ -867,7 +867,7 @@
         189.0,
         57.6
       ],
-      "volume_cm3": 95.6599,
+      "volume_cm3": 95.8439,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
