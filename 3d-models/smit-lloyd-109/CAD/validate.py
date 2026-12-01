@@ -4,6 +4,7 @@ import numpy as np
 import cadquery as cq
 import trimesh
 R=Path(__file__).resolve().parents[1]
+VERSION=json.loads((R/'CAD/parameters.json').read_text())['version']
 d=json.loads((R/'controle.json').read_text());rechecks=[]
 for r in d['parts']:
  name=r['part']
@@ -21,7 +22,7 @@ for r in d['parts']:
  if name=='09_klein_blok_links_25x15x30':assert np.allclose(m.extents[1:],[25,30],atol=.01)
  rechecks.append(dict(part=name,STL_closed=True,STL_one_component=True,STEP_readback_valid=True,STEP_STL_volume_difference_fraction=round(delta,8)))
 assembled=[r for r in d['parts'] if r['assembled']]
-sh=cq.importers.importStep(str(R/'STEP/SL109_v18_assemblage.step')).solids().vals()
+sh=cq.importers.importStep(str(R/f"STEP/SL109_{VERSION}_assemblage.step")).solids().vals()
 assert len(sh)==len(assembled)==27
 byname={r['part']:s for r,s in zip(assembled,sh)}
 for s in sh:assert s.isValid()
@@ -87,7 +88,7 @@ shape_report=dict(flat_block_ahead_of_stair=True,stair_cabinets_door_restored=Tr
 # Round funnel cross-section and flat widened connector are geometric checks.
 u=p['upper'];co=p['connector']
 for suffix,iy,bw in [('L',u['left_funnel_y'],u['left_funnel_width']),('R',u['right_funnel_y'],u['right_funnel_width'])]:
- s=byname['15_schoorsteen_logo_roosters_'+suffix]
+ s=byname['15_schoorsteen_roosters_'+suffix]
  # Point inside the old square-ish corner but outside the new R12 outer contour.
  probe=cq.Workplane('XY').sphere(.25).translate((u['funnel_center_x']+u['funnel_length']/2-2,-iy+bw/2-2,63)).val()
  assert s.intersect(probe).Volume()<.001,suffix
@@ -305,9 +306,9 @@ rep['v18_shape']=shape_report
 (R/'STEP_hercontrole.json').write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n')
 files=[p for p in sorted(R.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.name!='SHA256SUMS.txt' and not p.name.endswith('printpakket.zip') and p.name!='.DS_Store']
 (R/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(R))+'\n' for p in files))
-archive=R/'Smit-Lloyd-109_v18_printpakket.zip'
+archive=R/f"Smit-Lloyd-109_{VERSION}_printpakket.zip"
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
  for p in files + [R/'SHA256SUMS.txt']:
-  z.write(p,'smit_lloyd_109_v18/'+str(p.relative_to(R)))
+  z.write(p,f"smit_lloyd_109_{VERSION}/"+str(p.relative_to(R)))
 with zipfile.ZipFile(archive) as z:assert z.testzip() is None
 print('RECHECK PASSED',len(rechecks),'STL/STEP pairs;',len(sh),'assembly solids;',archive.stat().st_size,'ZIP bytes')

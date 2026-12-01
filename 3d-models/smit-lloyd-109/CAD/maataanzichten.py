@@ -153,7 +153,7 @@ def check_view(out, names, toward_viewer, axes):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'controle':
-        # python CAD/maataanzichten.py controle uit.svg 15_schoorsteen_logo_roosters_L vx,vy,vz as1,as2
+        # python CAD/maataanzichten.py controle uit.svg 15_schoorsteen_roosters_L vx,vy,vz as1,as2
         check_view(sys.argv[2], sys.argv[3].split(','), [float(v) for v in sys.argv[4].split(',')],
                    [int(v) for v in sys.argv[5].split(',')])
     else:

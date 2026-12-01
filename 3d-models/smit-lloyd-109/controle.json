@@ -1068,19 +1068,19 @@
       "note": "Vlakke onderrand op bed, tegen stuurhutdakplint lijmen. Breedte aangepast aan 180 mm dak."
     },
     {
-      "part": "15_schoorsteen_logo_roosters_L",
+      "part": "15_schoorsteen_roosters_L",
       "qty": 1,
       "print_mm": [
         80.475,
         32.0,
         134.0
       ],
-      "volume_cm3": 41.5628,
+      "volume_cm3": 41.0006,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V18: achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. SMIT en twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
+      "note": "V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
     },
     {
       "part": "14_schoorsteenvoet_L",
@@ -1098,19 +1098,19 @@
       "note": "V18: afgeronde voetplaat, 84 lang, achteraan binnen ingekort tot binnen de schuine armrand. Zelfde montagecentrum als v7. Vlak op bed; bovenkant voet op Z=62."
     },
     {
-      "part": "15_schoorsteen_logo_roosters_R",
+      "part": "15_schoorsteen_roosters_R",
       "qty": 1,
       "print_mm": [
         80.475,
         34.0,
         134.0
       ],
-      "volume_cm3": 42.6156,
+      "volume_cm3": 42.0535,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V18: achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. SMIT en twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
+      "note": "V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
     },
     {
       "part": "14_schoorsteenvoet_R",

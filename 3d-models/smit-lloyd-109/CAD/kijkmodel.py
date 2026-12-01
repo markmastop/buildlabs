@@ -105,31 +105,32 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v17', 'v18'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v18', 'v19'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v16=variants.v16.map(p=>('ref' in p)?variants.v17[p.ref]:p);",
-         "variants.v17=variants.v17.map(p=>('ref' in p)?variants.v18[p.ref]:p);"),
-        ('data-variant="v17" aria-pressed="true">V17</button>', 'data-variant="v18" aria-pressed="true">V18</button>'),
-        ('data-variant="v16" aria-pressed="false">Vergelijk v16</button>', 'data-variant="v17" aria-pressed="false">Vergelijk v17</button>'),
-        (re.compile(r"'Vorige versie v1[67] · [^']*'"),
-         "'Vorige versie v17 · schuine U-hoeken met deur, armuiteinden R5'"),
-        (re.compile(r"'V1[67] · [^']*'"),
-         "'V17 · schuine U-hoeken, deur in de hoek · hoeken R2/R5'"),
-        (re.compile(r"'(?:Stuurhutwand 55 mm · voet 90 mm|Onderdekhuis volgt de echte opbouw[^·']*) · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-         "'Onderdekhuis volgt de echte opbouw, met trap, kasten en deur · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-        ("variant='v17'", "variant='v18'"),
-        ("variant==='v17'", "variant==='v18'"),
-        ('Volledige opbouw v17', 'Volledige opbouw v18'),
-        ('Smit-Lloyd 109 volledig model v17', 'Smit-Lloyd 109 volledig model v18'),
-        ('Smit Lloyd 109 Volledig V17', 'Smit Lloyd 109 Volledig V18'),
-        ('sl109-volledig-v17', 'sl109-volledig-v18'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v1[78]\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v18. Het onderdekhuis volgt de echte opbouw: vlak blok aan '
-         'de brede arm, rechte U-bodem, armuiteinden die binnen schuin naar buiten lopen, armuiteinden R8 en '
-         'voorblokken R6. Trap met getrapte kast, twee achterkasten en de deur met patrijspoort staan erop. '
-         'De schoorstenen zijn achteraan binnen versmald langs de armrand. '
-         'Stuurhutwand 55 mm hoog, voetlengte 90 mm, breedte 136 mm. Vergelijk met v17. Stuurhutmaten en '
-         'detailvormen zijn proefmaten uit fotoverhoudingen."'),
+        ("variants.v17=variants.v17.map(p=>('ref' in p)?variants.v18[p.ref]:p);",
+         "variants.v18=variants.v18.map(p=>('ref' in p)?variants.v19[p.ref]:p);"),
+        ('data-variant="v18" aria-pressed="true">V18</button>', 'data-variant="v19" aria-pressed="true">V19</button>'),
+        ('data-variant="v17" aria-pressed="false">Vergelijk v17</button>', 'data-variant="v18" aria-pressed="false">Vergelijk v18</button>'),
+        # V19: het logo is van de schoorstenen gehaald, dus ook de logo-kijkstand vervalt.
+        ('<button type="button" class="btn" data-view="logo">Logo bekijken</button>', ''),
+        (re.compile(r"'Vorige versie v1[78] · [^']*'"),
+         "'Vorige versie v18 · met SMIT-logo op de schoorstenen'"),
+        (re.compile(r"'V1[78] · [^']*'"),
+         "'V18 · met SMIT-logo op de schoorstenen'"),
+        (re.compile(r"'(?:Onderdekhuis volgt de echte opbouw|Schoorstenen zonder logo)[^·']*· voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+         "'Schoorstenen zonder logo · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+        ("variant='v18'", "variant='v19'"),
+        ("variant==='v18'", "variant==='v19'"),
+        ('Volledige opbouw v18', 'Volledige opbouw v19'),
+        ('Smit-Lloyd 109 volledig model v18', 'Smit-Lloyd 109 volledig model v19'),
+        ('Smit Lloyd 109 Volledig V18', 'Smit Lloyd 109 Volledig V19'),
+        ('sl109-volledig-v18', 'sl109-volledig-v19'),
+        (re.compile(r'aria-label="Volledige draaibare opbouw v1[89]\.[^"]*"'),
+         'aria-label="Volledige draaibare opbouw v19. De schoorstenen hebben geen logo meer en een gladde zijwand. '
+         'Het onderdekhuis volgt de echte opbouw: vlak blok aan de brede arm, rechte U-bodem, armuiteinden die '
+         'binnen schuin naar buiten lopen, armuiteinden R8 en voorblokken R6. Trap met getrapte kast, twee '
+         'achterkasten en de deur met patrijspoort staan erop. Stuurhutwand 55 mm hoog, voetlengte 90 mm, '
+         'breedte 136 mm. Vergelijk met v18. Stuurhutmaten en detailvormen zijn proefmaten uit fotoverhoudingen."'),
     ]
 
 
@@ -145,7 +146,7 @@ def update_source(src, blob, previous):
             body = body.replace(old, new)
         assert n >= 1, ('tekst niet gevonden', str(old)[:60])
     rest = body.replace('p.v16', '')
-    assert 'v16' not in rest and 'V16' not in rest, 'oude versie in tekst'
+    assert not re.search(r'[vV]1[67]', rest), 'oude versie in tekst'
     return body.replace('\0BLOB\0', blob)
 
 

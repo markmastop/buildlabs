@@ -1,5 +1,5 @@
-ACTIEVE VERSIE: V18
-V18 past de vorm van het onderdekhuis aan de echte opbouw aan. Oudere vermeldingen zijn geschiedenis.
+ACTIEVE VERSIE: V19
+V19 haalt het SMIT-logo van de schoorstenen; verder gelijk aan v18, dat de vorm van het onderdekhuis aan de echte opbouw aanpaste. Oudere vermeldingen zijn geschiedenis.
 
 - 180 mm is de gemeten breedte van het afgeronde voordek; de achterste verbredingen kunnen daarbuiten vallen.
 - Bakboord/stuurboord nog niet toegewezen: L/R altijd zoals de eerste bovenfoto.
@@ -11,7 +11,7 @@ V18 past de vorm van het onderdekhuis aan de echte opbouw aan. Oudere vermelding
 - Achterste schuine wand van het hogere voordek loopt 20 mm terug over 26 mm hoogte, uit eerdere fotostudie.
 - Pasframe voorlopig op X=160 mm, Y=0; nog niet ten opzichte van de echte rompopening gemeten. Eerst droogpassen en pas daarna verlijmen.
 - Blokjes vóór de dekhuiswand: gemeten uitsteekmaten, breedtes en hoogtes; onderkant op Z=0 en onderlinge afstand zijn aannames.
-- Ramen, deuren, stuurhut, daklichtkap, schoorstenen, logoafmeting, roosters en achterkasten zijn fotodetails, niet maatvast bevestigd.
+- Ramen, deuren, stuurhut, daklichtkap, schoorstenen, roosters en achterkasten zijn fotodetails, niet maatvast bevestigd.
 - Geen mast meegeleverd; gat voor 3 mm messing mast blijft behouden.
 - Neusellips is met 96 rechte segmenten benaderd (koordeafwijking <0,05 mm) voor betrouwbare gesloten STEP-uitwisseling.
 - v6: achterfoto bepaalt links/rechts van deur en kasten. Dit is een andere kijkrichting dan de eerste bovenfoto. De gemeten uitlopers zijn niet omgedraaid.
@@ -98,3 +98,4 @@ V18 past de vorm van het onderdekhuis aan de echte opbouw aan. Oudere vermelding
 - v18: de binnenkant van beide armen loopt over de laatste 40 mm schuin naar buiten: smalle arm 10 mm, brede arm 7 mm. Afgeleid uit IMG_0297, niet gemeten.
 - v18: armuiteinden R8 (was R5) en staande hoeken van beide voorblokken R6 (was R2), door gebruiker gekozen na fotovergelijking. Bovenranden blijven scherp; die afronding is niet gemeten.
 - v18: schoorstenen en voetplaten blijven 0,5 mm binnen de schuine armranden, op verzoek van de gebruiker. Achteraan binnen ontstaat zo een vlak facet met dezelfde wanddikte; het binnenrooster staat op dat facet, midden op X=366 (was 362). Lengte, breedte en hoogte van de schoorstenen zijn verder ongewijzigd.
+- v19: het SMIT-logo is op verzoek van de gebruiker van beide schoorstenen verwijderd; de zijwand is glad. Delen 15 heten nu 15_schoorsteen_roosters_L/R. Overige geometrie ongewijzigd ten opzichte van v18.

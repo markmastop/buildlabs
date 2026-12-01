@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v18. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v19. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -6,7 +6,6 @@ from pathlib import Path
 import json,csv,math
 import cadquery as cq
 import trimesh
-from smit_logo import relief
 from bridge import make_bridge
 import voetafdruk
 ROOT=Path(__file__).resolve().parents[1]
@@ -293,8 +292,7 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
     rim_band=cut_top.cut(cut_top.translate((0,0,-U['funnel_top_rim_height'])))
     rim=loft_offset(U['funnel_top_rim_relief']).intersect(rim_band).intersect(inside_deck(fm-U['funnel_top_rim_relief'])).cut(hole)
     funnel=funnel.union(rim)
-    logo=relief(ROOT/'inputs/smitlogo.svg',sign,width=U['logo_width'],height_center=U['logo_center_z'],depth=U['logo_relief'],x_center=x,y_center=y,z_bottom=z,base_width=bw,top_width=tw,total_height=h)
-    funnel=funnel.union(logo)
+    # V19: no logo relief any more; the funnel side is a plain wall.
     expanded_base=loft_offset(U['funnel_grille_base_relief']).intersect(inside_deck(fm-U['funnel_grille_base_relief']))
     expanded_ribs=loft_offset(U['funnel_grille_rib_relief']).intersect(inside_deck(fm-U['funnel_grille_rib_relief']))
     gh=U['funnel_grille_height'];za=U['funnel_grille_bottom']+gh/2
@@ -314,7 +312,7 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
         ribs=on_plane(rails,plane).intersect(expanded_ribs)
         funnel=funnel.union(backing).union(ribs)
     funnel=funnel.cut(hole)
-    add('15_schoorsteen_logo_roosters_'+label,funnel,note='V18: achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. SMIT en twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed.')
+    add('15_schoorsteen_roosters_'+label,funnel,note='V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed.')
     flange_radius=(bw+2)/2-U['funnel_flange_radius_margin']
     flange=rounded(bl+4,bw+2,U['funnel_flange_height'],x,y,Z,flange_radius).intersect(inside_deck(fm))
     flange=flange.cut(rounded(bl-2*fw,bw-2*fw,U['funnel_flange_height']+2,x,y,Z-1,rb-fw).intersect(inside_deck(fm+fw)))
@@ -435,7 +433,7 @@ for i,(an,a,_,_) in enumerate(parts):
         volume=a.intersect(b).Volume()
         if volume>.05:validation['collisions'].append(dict(a=an,b=bn,volume_mm3=round(volume,5)))
 (ROOT/'controle.json').write_text(json.dumps(dict(validation=validation,parts=records),ensure_ascii=False,indent=2))
-cq.exporters.export(assembly,str(ROOT/'STEP/SL109_v18_assemblage.step'))
+cq.exporters.export(assembly,str(ROOT/f"STEP/SL109_{P['version']}_assemblage.step"))
 with (ROOT/'onderdelen.csv').open('w') as f:
     w=csv.writer(f);w.writerow(['onderdeel','aantal','X_mm','Y_mm','Z_mm','volume_cm3','printstand','in_assemblage','opmerking'])
     for r in records:w.writerow([r['part'],r['qty'],*r['print_mm'],r['volume_cm3'],r['orientation'],r['assembled'],r['note']])

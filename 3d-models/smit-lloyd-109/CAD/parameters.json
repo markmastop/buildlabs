@@ -1,5 +1,5 @@
 {
-  "version": "v18",
+  "version": "v19",
   "status": "Vorm van het onderdekhuis volgt de echte opbouw (vlak blok, rechte U, inkeping, schuine armuiteinden, rondere hoeken); trap, kasten en deur uit v17 staan er weer op",
   "measured": {
     "length": 385,
@@ -94,9 +94,6 @@
     "funnel_width_taper": 10,
     "funnel_wall": 1.8,
     "funnel_flange_height": 2,
-    "logo_width": 36,
-    "logo_relief": 0.75,
-    "logo_center_z": 137,
     "connector_z": 168,
     "mast_socket_diameter": 3.3,
     "funnel_base_radius": 12,
@@ -136,7 +133,7 @@
     "Achterste schuine wand van het hogere voordek loopt 20 mm terug over 26 mm hoogte, uit eerdere fotostudie.",
     "Pasframe voorlopig op X=160 mm, Y=0; nog niet ten opzichte van de echte rompopening gemeten. Eerst droogpassen en pas daarna verlijmen.",
     "Blokjes vóór de dekhuiswand: gemeten uitsteekmaten, breedtes en hoogtes; onderkant op Z=0 en onderlinge afstand zijn aannames.",
-    "Ramen, deuren, stuurhut, daklichtkap, schoorstenen, logoafmeting, roosters en achterkasten zijn fotodetails, niet maatvast bevestigd.",
+    "Ramen, deuren, stuurhut, daklichtkap, schoorstenen, roosters en achterkasten zijn fotodetails, niet maatvast bevestigd.",
     "Geen mast meegeleverd; gat voor 3 mm messing mast blijft behouden.",
     "Neusellips is met 96 rechte segmenten benaderd (koordeafwijking <0,05 mm) voor betrouwbare gesloten STEP-uitwisseling.",
     "v6: achterfoto bepaalt links/rechts van deur en kasten. Dit is een andere kijkrichting dan de eerste bovenfoto. De gemeten uitlopers zijn niet omgedraaid.",
@@ -222,7 +219,8 @@
     "v18: inkeping in de hoek tussen blok en arm: 12 mm lang en 15 mm breed, uitgespaard aan de armkant (Y 39,5..54,5, X 318..330). Het blok loopt aan de U-kant door tot de gemeten 60 mm vanaf de U-bodem. Hoeken R3. Maten afgeleid uit fotoverhoudingen, niet gemeten; vervangt de 3 mm tussenstap uit v6.",
     "v18: de binnenkant van beide armen loopt over de laatste 40 mm schuin naar buiten: smalle arm 10 mm, brede arm 7 mm. Afgeleid uit IMG_0297, niet gemeten.",
     "v18: armuiteinden R8 (was R5) en staande hoeken van beide voorblokken R6 (was R2), door gebruiker gekozen na fotovergelijking. Bovenranden blijven scherp; die afronding is niet gemeten.",
-    "v18: schoorstenen en voetplaten blijven 0,5 mm binnen de schuine armranden, op verzoek van de gebruiker. Achteraan binnen ontstaat zo een vlak facet met dezelfde wanddikte; het binnenrooster staat op dat facet, midden op X=366 (was 362). Lengte, breedte en hoogte van de schoorstenen zijn verder ongewijzigd."
+    "v18: schoorstenen en voetplaten blijven 0,5 mm binnen de schuine armranden, op verzoek van de gebruiker. Achteraan binnen ontstaat zo een vlak facet met dezelfde wanddikte; het binnenrooster staat op dat facet, midden op X=366 (was 362). Lengte, breedte en hoogte van de schoorstenen zijn verder ongewijzigd.",
+    "v19: het SMIT-logo is op verzoek van de gebruiker van beide schoorstenen verwijderd; de zijwand is glad. Delen 15 heten nu 15_schoorsteen_roosters_L/R. Overige geometrie ongewijzigd ten opzichte van v18."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
