@@ -626,7 +626,7 @@
         "internal_sign": -1,
         "lower_windows": [
           {
-            "x": 23,
+            "x": 13,
             "width": 10,
             "height": 15,
             "bottom": 33,
@@ -868,12 +868,12 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 67.4462,
+      "volume_cm3": 67.1242,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V23: raamrijen volgens de nieuwe zijfoto’s. Zijde B heeft een extra voorraam en een raam in de rug van de ankernis. Rechtop printen."
+      "note": "V24: voorste raam aan zijde B 10 mm naar de boeg. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen."
     },
     {
       "part": "03_onderdekhuis_achter",

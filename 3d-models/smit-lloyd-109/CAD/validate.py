@@ -173,7 +173,15 @@ for label in ['A','B']:
    assert solid.intersect(pr).Volume()>.02,(label,xx,'missing sloped return')
  side_report.append(dict(side=label,lower_openings=len(cfg['lower_windows']),closed_upper_recesses=2,backing_present_at_three_stations_per_recess=True,before_joint=sum(w['x']<190 for w in cfg['lower_windows']),after_joint=2))
 assert [q['x'] for q in p['sides']['A']['lower_windows']]==[23,74,121,145,183,196,236]
-assert [q['x'] for q in p['sides']['B']['lower_windows']]==[23,48,202,240]
+assert [q['x'] for q in p['sides']['B']['lower_windows']]==[13,48,202,240]
+# Read back the usable rectangle through the curved side B wall.
+fore_window=p['sides']['B']['lower_windows'][0]
+assert (fore_window['width'],fore_window['height'],fore_window['bottom'])==(10,15,33)
+fore_void=cq.Workplane('XY').box(9.8,40,13.6,centered=(True,True,False)).translate((fore_window['x'],72,33.7)).val()
+assert all(part.intersect(fore_void).Volume()<.001 for part in assembly_parts),'forward B window blocked'
+for x in (7.5,18.5):
+ probe=cq.Workplane('XY').sphere(.22).translate((x,outer_wall_y(x)-.8,40.5)).val()
+ assert byname['02_onderdekhuis_voor'].intersect(probe).Volume()>.03,'missing forward B window frame'
 assert p['sides']['A']['upper_recesses']==p['sides']['B']['upper_recesses']
 # Front groove must continue vertically through top and bottom, with an intact
 # backing at every height; the old horizontal under-arch fails these probes.
@@ -316,6 +324,7 @@ rep={'parts':rechecks,'assembly_solids':len(sh),'checks':{'no_unintended_volume_
 rep['funnel_foot_support']=foot_support
 rep['funnel_side_profiles']=funnel_side_profiles
 rep['side_window_readback']=side_report
+rep['checks']['forward_side_b_window_clear_through_curved_wall']=True
 rep['checks']['upper_recesses_closed_with_sloping_returns']=True
 rep['checks']['front_groove_full_height_and_closed_backing']=True
 rep['checks']['front_railing_gap_clear_between_both_cheeks']=True

@@ -1,4 +1,7 @@
-SMIT-LLOYD 109 — V23 / PRINTBAAR FOTOPROTOTYPE
+SMIT-LLOYD 109 — V24 / PRINTBAAR FOTOPROTOTYPE
+
+V24 — VOORSTE RAAM AAN ZIJDE B
+Het raampje staat op X13, 10 mm dichter bij de boeg. De maat blijft 10 x 15 mm.
 
 V23 — RAAMRIJEN EN SCHOORSTEENPROFIEL
 De onderste raampjes volgen de nieuwe foto’s. Aan zijde B is een voorraam
@@ -44,7 +47,7 @@ de vorm van het onderdekhuis. De gemeten maten uit v17 blijven gelden.
   achteraan binnen een vlak facet met dezelfde wand; binnenrooster op dat facet.
 Inkeping, schuine armuiteinden en stralen zijn foto-inschattingen, niet gemeten.
 De dekmal in pasmal/ volgt dezelfde voetafdruk.
-De kijkversie biedt V23 / Vergelijk v22 vanuit dezelfde kijkrichting.
+De kijkversie biedt V24 / Vergelijk v23 vanuit dezelfde kijkrichting.
 
 STUURHUT (SINDS V17)
 De goedgekeurde proefmaten zijn in CAD verwerkt:
@@ -82,7 +85,7 @@ De huidige totaalmaten staan in controle.json: dit model heeft geen hoofdmast.
 Het bovenwerk wordt niet zomaar herschaald om een onbevestigde schatting te halen.
 
 BESTANDEN
-31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v23_assemblage.step
+31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v24_assemblage.step
 met 27 gemonteerde solids. onderdelen.csv geeft aantallen, afmetingen en printstand.
 Print 22 en 23 elk viermaal: 35 noodzakelijke prints inclusief deze lijmstrips;
 met pasproef 00 en optionele vloer 21 in totaal 37 prints.
@@ -152,4 +155,4 @@ Controleer de laagweergave voor een volledige print; begin met de pasproef.
 
 Referentiefoto's zijn meegeleverd voor de eigen vergelijking. Oudere
 VERSCHILLEN-bestanden beschrijven de geschiedenis; dit document en de actuele
-parameters beschrijven v23. Niet alle vroegere details zijn nog aanwezig.
+parameters beschrijven v24. Niet alle vroegere details zijn nog aanwezig.

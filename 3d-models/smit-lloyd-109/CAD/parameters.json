@@ -1,6 +1,6 @@
 {
-  "version": "v23",
-  "status": "Printbaar fotoprototype met aangepaste onderste raamrijen, raam in de ankernis en gebogen schoorsteenprofielen",
+  "version": "v24",
+  "status": "Printbaar fotoprototype met het voorste raam op zijde B verder naar de boeg",
   "measured": {
     "length": 385,
     "front_width": 180,
@@ -257,7 +257,8 @@
     "v20: achterste nis aan beide zijden (reddingsvlot, foto 20.59.22) is een parallellogram: bovenrand 5 mm naar voren ten opzichte van de onderrand, voor- en achterkant evenwijdig schuin. Kleine afronding van de bovenste voorhoek op de foto is niet gemodelleerd. Voorste nis blijft rechthoekig.",
     "v21: ramen in de onderste laag smaller, hoger en hoger in de wand, naar foto's 11.52.41 (zijde A) en 20.59.22 (zijde B): 8 x 15 mm, voorste raam 10 x 15 mm, onderkant Z33 (was 11 x 13 vanaf Z25).",
     "v22: op basis van foto's 20.57.51 en 20.59.22 staat het voorste raam op A 25 mm verder naar de boeg (X23) en de ankernis op B 30 mm verder naar de boeg (X86–154). De smalle opening op B verhuist van X95 naar X162 naast de achterrand van de nis, met 4 mm scheiding. Posities zijn foto-inschattingen.",
-    "v23: rij raampjes aangepast aan de nieuwe zijfoto’s van 13.57.12 en 13.57.19. Extra voorraam op B en een raampje in de achterzijde van de nisrug. Beide schoorstenen verlopen sterker naar binnen aan de achterkant, met een hogere voorkant van de kap. Posities en profiel zijn foto-inschattingen."
+    "v23: rij raampjes aangepast aan de nieuwe zijfoto’s van 13.57.12 en 13.57.19. Extra voorraam op B en een raampje in de achterzijde van de nisrug. Beide schoorstenen verlopen sterker naar binnen aan de achterkant, met een hogere voorkant van de kap. Posities en profiel zijn foto-inschattingen.",
+    "v24: het voorste raam op zijde B staat op X13 (was X23), 10 mm dichter bij de boeg. De positie volgt de foto van 13.57.12 en de check aan de hand van de CAD-uitsnede. Raammaat 10 × 15 mm, onderkant Z33."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
@@ -395,7 +396,7 @@
       "internal_sign": -1,
       "lower_windows": [
         {
-          "x": 23,
+          "x": 13,
           "width": 10,
           "height": 15,
           "bottom": 33,

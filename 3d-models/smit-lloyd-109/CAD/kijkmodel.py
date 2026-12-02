@@ -109,25 +109,24 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v22', 'v23'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v23', 'v24'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v21=variants.v21.map(p=>('ref' in p)?variants.v22[p.ref]:p);",
-         "variants.v22=variants.v22.map(p=>('ref' in p)?variants.v23[p.ref]:p);"),
-        ('data-variant="v22" aria-pressed="true">V22</button>', 'data-variant="v23" aria-pressed="true">V23</button>'),
-        ('data-variant="v21" aria-pressed="false">Vergelijk v21</button>', 'data-variant="v22" aria-pressed="false">Vergelijk v22</button>'),
-        ("'Vorige versie v21 · oude positie van voorraam en ankernis'", "'Vorige versie v22 · eerdere raamindeling en schoorstenen'"),
-        ("'V21 · oude positie van voorraam en ankernis'", "'V22 · eerdere raamindeling en schoorstenen'"),
-        ("'Voorraam A en ankernis B dichter bij de boeg · voorbeeldromp uitsluitend visueel, niet opgemeten'",
-         "'Ramen in het onderdekhuis en gebogen schoorsteenprofiel · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-        ("variant='v22'", "variant='v23'"),
-        ("variant==='v22'", "variant==='v23'"),
-        ('Volledige opbouw v22', 'Volledige opbouw v23'),
-        ('Smit-Lloyd 109 volledig model v22', 'Smit-Lloyd 109 volledig model v23'),
-        ('Smit Lloyd 109 Volledig V22', 'Smit Lloyd 109 Volledig V23'),
-        ('sl109-volledig-v22', 'sl109-volledig-v23'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v2[23]\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v23. De onderste raamrijen volgen nieuwe zijfoto’s. '
-         'Op zijde B is er een extra voorraam en een raam in de ankernis. De schoorstenen hebben een smaller, gebogen profiel en lopen aan de achterkant sterker toe. Vergelijk met v22."'),
+        ("variants.v22=variants.v22.map(p=>('ref' in p)?variants.v23[p.ref]:p);",
+         "variants.v23=variants.v23.map(p=>('ref' in p)?variants.v24[p.ref]:p);"),
+        ('data-variant="v23" aria-pressed="true">V23</button>', 'data-variant="v24" aria-pressed="true">V24</button>'),
+        ('data-variant="v22" aria-pressed="false">Vergelijk v22</button>', 'data-variant="v23" aria-pressed="false">Vergelijk v23</button>'),
+        ("'Vorige versie v22 · eerdere raamindeling en schoorstenen'", "'Vorige versie v23 · eerdere plaats van het voorraampje op zijde B'"),
+        ("'V22 · eerdere raamindeling en schoorstenen'", "'V23 · eerdere plaats van het voorraampje op zijde B'"),
+        ("'Ramen in het onderdekhuis en gebogen schoorsteenprofiel · voorbeeldromp uitsluitend visueel, niet opgemeten'",
+         "'Voorste raam aan zijde B dichter bij de boeg · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+        ("variant='v23'", "variant='v24'"),
+        ("variant==='v23'", "variant==='v24'"),
+        ('Volledige opbouw v23', 'Volledige opbouw v24'),
+        ('Smit-Lloyd 109 volledig model v23', 'Smit-Lloyd 109 volledig model v24'),
+        ('Smit Lloyd 109 Volledig V23', 'Smit Lloyd 109 Volledig V24'),
+        ('sl109-volledig-v23', 'sl109-volledig-v24'),
+        (re.compile(r'aria-label="Volledige draaibare opbouw v2[34]\.[^"]*"'),
+         'aria-label="Volledige draaibare opbouw v24. Het voorste raam aan zijde B staat 10 mm dichter bij de boeg. Vergelijk met v23."'),
     ]
 
 

@@ -5,7 +5,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 1.5e-07
+      "STEP_STL_volume_difference_fraction": 2.1e-07
     },
     {
       "part": "03_onderdekhuis_achter",
@@ -230,6 +230,7 @@
     "rounded_funnel_corners": true,
     "funnel_tubes_open": true,
     "connector_flat_widened_platform": true,
+    "forward_side_b_window_clear_through_curved_wall": true,
     "upper_recesses_closed_with_sloping_returns": true,
     "front_groove_full_height_and_closed_backing": true,
     "front_railing_gap_clear_between_both_cheeks": true,
