@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v25. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v26. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -84,13 +84,12 @@ shell=outer.cut(inner).intersect(box(500,500,Z-T,190,0,0))
 # Photo-derived lower window stations. Side B makes room for the anchor recess.
 for side in ['A','B']:
     sign=SIDE[side]['internal_sign']
+    fore=SIDE[side]['fore_window']
+    # Set the bow window in front projection (Y/Z), through the curved wall along X.
+    bow_cutter=box(nr+3,fore['width'],fore['height'],(nr+1)/2,sign*fore['center_y'],fore['bottom'])
+    shell=shell.cut(bow_cutter.edges('|X').fillet(fore['corner_radius']))
     for win in SIDE[side]['lower_windows']:
-        # The curved nose needs a deeper transverse cut at the forward edge.
-        front_edge=win['x']-win['width']/2
-        nose_fraction=max(0,1-front_edge/nr)
-        outside_y=M['front_width']/2*math.sqrt(1-nose_fraction**2)
-        inner_y=min(74,outside_y-2*W-2)
-        cutter=box(win['width'],102-inner_y,win['height'],win['x'],sign*(102+inner_y)/2,win['bottom']).edges('|Y').fillet(win['corner_radius'])
+        cutter=box(win['width'],28,win['height'],win['x'],sign*88,win['bottom']).edges('|Y').fillet(win['corner_radius'])
         shell=shell.cut(cutter)
 # Rear-photo convention: r increases from photo-left to photo-right.
 # Internal Y therefore decreases with r. Only aft details change sides; measured hull footprint stays.
@@ -124,7 +123,7 @@ shell=shell.union(blank).cut(void)
 win=N['window']
 niche_window=box(win['width'],nw+4,win['height'],win['x'],ns*(nb-nw/2),win['bottom']).edges('|Y').fillet(win['corner_radius'])
 shell=shell.cut(niche_window)
-add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V24: voorste raam aan zijde B 10 mm naar de boeg. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen.')
+add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V26: boegraampjes aan beide zijden 14 × 15 mm in vooraanzicht. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen.')
 add('03_onderdekhuis_achter',clip(shell_baseline,SPLIT,L+1),base=True,note='V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen.')
 
 # Fitting ring, independent of the house. Its flange is inside the lower house (Z 0..2), insertion Z -6..0.

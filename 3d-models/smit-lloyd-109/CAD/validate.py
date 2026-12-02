@@ -146,8 +146,19 @@ def outer_wall_y(x):
 side_report=[]
 for label in ['A','B']:
  cfg=p['sides'][label];sign=cfg['internal_sign']
- assert len(cfg['lower_windows'])==(7 if label=='A' else 4) and len(cfg['upper_recesses'])==2
- assert sum(w['x']<190 for w in cfg['lower_windows'])==(5 if label=='A' else 2)
+ fore=cfg['fore_window']
+ yy=-sign*fore['center_y']
+ assert (fore['width'],fore['height'],fore['bottom'])==(14,15,33)
+ clear_rectangle=cq.Workplane('XY').box(nose_radius+1,fore['width']-.2,fore['height']-1.4,centered=(True,True,False)).translate((nose_radius/2,yy,fore['bottom']+.7)).val()
+ assert all(part.intersect(clear_rectangle).Volume()<.001 for part in assembly_parts),(label,'front window blocked')
+ house=byname['02_onderdekhuis_voor']
+ middle_z=fore['bottom']+fore['height']/2
+ for frame_y,frame_z in [(yy-7.5,middle_z),(yy+7.5,middle_z),(yy,32.5),(yy,48.5)]:
+  front_x=nose_radius*(1-math.sqrt(1-(frame_y/half_width)**2))
+  probe=cq.Workplane('XY').sphere(.22).translate((front_x+.8,frame_y,frame_z)).val()
+  assert house.intersect(probe).Volume()>.03,(label,'front window frame missing',frame_y,frame_z)
+ assert len(cfg['lower_windows'])==(6 if label=='A' else 3) and len(cfg['upper_recesses'])==2
+ assert sum(w['x']<190 for w in cfg['lower_windows'])==(4 if label=='A' else 1)
  for win in cfg['lower_windows']:
   xx=win['x'];outer_y=outer_wall_y(xx)
   yy=-sign*(outer_y-.8);zz=win['bottom']+win['height']/2
@@ -181,17 +192,9 @@ for label in ['A','B']:
   for zz in [win['bottom']+.5,win['bottom']+win['height']-.5]:
    pr=cq.Workplane('XY').sphere(.18).translate((xx,-sign*(yy-3),zz)).val()
    assert solid.intersect(pr).Volume()>.02,(label,xx,'missing sloped return')
- side_report.append(dict(side=label,lower_openings=len(cfg['lower_windows']),closed_upper_recesses=2,backing_present_at_three_stations_per_recess=True,before_joint=sum(w['x']<190 for w in cfg['lower_windows']),after_joint=2))
-assert [q['x'] for q in p['sides']['A']['lower_windows']]==[23,74,121,145,183,196,236]
-assert [q['x'] for q in p['sides']['B']['lower_windows']]==[13,48,202,240]
-# Read back the usable rectangle through the curved side B wall.
-fore_window=p['sides']['B']['lower_windows'][0]
-assert (fore_window['width'],fore_window['height'],fore_window['bottom'])==(10,15,33)
-fore_void=cq.Workplane('XY').box(9.8,40,13.6,centered=(True,True,False)).translate((fore_window['x'],72,33.7)).val()
-assert all(part.intersect(fore_void).Volume()<.001 for part in assembly_parts),'forward B window blocked'
-for x in (7.5,18.5):
- probe=cq.Workplane('XY').sphere(.22).translate((x,outer_wall_y(x)-.8,40.5)).val()
- assert byname['02_onderdekhuis_voor'].intersect(probe).Volume()>.03,'missing forward B window frame'
+ side_report.append(dict(side=label,lower_openings=1+len(cfg['lower_windows']),front_opening=fore,closed_upper_recesses=2,backing_present_at_three_stations_per_recess=True,before_joint=1+sum(w['x']<190 for w in cfg['lower_windows']),after_joint=2))
+assert [q['x'] for q in p['sides']['A']['lower_windows']]==[74,121,145,183,196,236]
+assert [q['x'] for q in p['sides']['B']['lower_windows']]==[48,202,240]
 assert p['sides']['A']['upper_recesses']==p['sides']['B']['upper_recesses']
 # Front groove must continue vertically through top and bottom, with an intact
 # backing at every height; the old horizontal under-arch fails these probes.
@@ -334,7 +337,7 @@ rep={'parts':rechecks,'assembly_solids':len(sh),'checks':{'no_unintended_volume_
 rep['funnel_foot_support']=foot_support
 rep['funnel_side_profiles']=funnel_side_profiles
 rep['side_window_readback']=side_report
-rep['checks']['forward_side_b_window_clear_through_curved_wall']=True
+rep['checks']['both_bow_windows_clear_in_front_projection']=True
 rep['checks']['upper_recesses_closed_with_sloping_returns']=True
 rep['checks']['front_groove_full_height_and_closed_backing']=True
 rep['checks']['front_railing_gap_clear_between_both_cheeks']=True

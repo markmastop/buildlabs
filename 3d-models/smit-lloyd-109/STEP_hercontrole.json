@@ -5,7 +5,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 2.1e-07
+      "STEP_STL_volume_difference_fraction": 1.5e-07
     },
     {
       "part": "03_onderdekhuis_achter",
@@ -230,7 +230,7 @@
     "rounded_funnel_corners": true,
     "funnel_tubes_open": true,
     "connector_flat_widened_platform": true,
-    "forward_side_b_window_clear_through_curved_wall": true,
+    "both_bow_windows_clear_in_front_projection": true,
     "upper_recesses_closed_with_sloping_returns": true,
     "front_groove_full_height_and_closed_backing": true,
     "front_railing_gap_clear_between_both_cheeks": true,
@@ -328,6 +328,13 @@
     {
       "side": "A",
       "lower_openings": 7,
+      "front_opening": {
+        "center_y": 80,
+        "width": 14,
+        "height": 15,
+        "bottom": 33,
+        "corner_radius": 0.6
+      },
       "closed_upper_recesses": 2,
       "backing_present_at_three_stations_per_recess": true,
       "before_joint": 5,
@@ -336,6 +343,13 @@
     {
       "side": "B",
       "lower_openings": 4,
+      "front_opening": {
+        "center_y": 70,
+        "width": 14,
+        "height": 15,
+        "bottom": 33,
+        "corner_radius": 0.6
+      },
       "closed_upper_recesses": 2,
       "backing_present_at_three_stations_per_recess": true,
       "before_joint": 2,

@@ -1,5 +1,5 @@
 ACTIEVE VERSIE: V21
-V25 corrigeert beide schoorsteenprofielen met een recht onderstuk en een knik. V24 plaatste het voorste raam op zijde B dichter bij de boeg. V23 paste de onderste raamrijen en beide schoorsteenprofielen aan. V22 verplaatste het voorste raam aan zijde A en de ankernis aan zijde B naar de boeg. V21 maakt de ramen in het onderdekhuis smal en hoog; v20 gaf de schoorstenen een gebogen kap met naad en de vlotnis schuine einden; v19 haalde het SMIT-logo weg; verder gelijk aan v18, dat de vorm van het onderdekhuis aan de echte opbouw aanpaste. Oudere vermeldingen zijn geschiedenis.
+V26 maakt beide boegraampjes bijna vierkant in vooraanzicht. V25 corrigeerde beide schoorsteenprofielen met een recht onderstuk en een knik. V24 plaatste het voorste raam op zijde B dichter bij de boeg. V23 paste de onderste raamrijen en beide schoorsteenprofielen aan. V22 verplaatste het voorste raam aan zijde A en de ankernis aan zijde B naar de boeg. V21 maakt de ramen in het onderdekhuis smal en hoog; v20 gaf de schoorstenen een gebogen kap met naad en de vlotnis schuine einden; v19 haalde het SMIT-logo weg; verder gelijk aan v18, dat de vorm van het onderdekhuis aan de echte opbouw aanpaste. Oudere vermeldingen zijn geschiedenis.
 
 - 180 mm is de gemeten breedte van het afgeronde voordek; de achterste verbredingen kunnen daarbuiten vallen.
 - Bakboord/stuurboord nog niet toegewezen: L/R altijd zoals de eerste bovenfoto.
@@ -107,3 +107,4 @@ V25 corrigeert beide schoorsteenprofielen met een recht onderstuk en een knik. V
 - v23: bron: zijfoto’s van 13.57.12 en 13.57.19. Aan zijde A staan de raampjes op X23/74/121/145/183/196/236, aan zijde B op X23/48/202/240 en in de rug van de nis op X147. Schoorsteentop 54 mm lang, 8 mm richting boeg, kap valt 12 mm af naar achteren. Posities en profiel zijn foto-inschattingen.
 - v24: voorste raam zijde B van X23 naar X13, op de ronding van de boeg. Maat 10 × 15 mm en onderkant Z33 behouden. Foto-inschatting.
 - v25: knik op 58 mm boven de voet, geschat uit het aangeleverde achteraanzicht. Buitenwand loopt daarboven 10 mm naar binnen en achterrand 21 mm naar voren. Binnenwand verticaal.
+- v26: beide boegraampjes meten 14 × 15 mm in vooraanzicht. Hart op 80 mm aan zijde A en 70 mm aan zijde B, gemeten vanaf de hartlijn. Onderkant op Z33.

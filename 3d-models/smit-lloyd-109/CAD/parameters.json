@@ -1,6 +1,6 @@
 {
-  "version": "v25",
-  "status": "Printbaar fotoprototype met rechte onderste schoorsteenwanden en een knik in de buiten- en achterwand",
+  "version": "v26",
+  "status": "Printbaar fotoprototype met bijna vierkante boegraampjes aan beide zijden",
   "measured": {
     "length": 385,
     "front_width": 180,
@@ -260,7 +260,8 @@
     "v22: op basis van foto's 20.57.51 en 20.59.22 staat het voorste raam op A 25 mm verder naar de boeg (X23) en de ankernis op B 30 mm verder naar de boeg (X86–154). De smalle opening op B verhuist van X95 naar X162 naast de achterrand van de nis, met 4 mm scheiding. Posities zijn foto-inschattingen.",
     "v23: rij raampjes aangepast aan de nieuwe zijfoto’s van 13.57.12 en 13.57.19. Extra voorraam op B en een raampje in de achterzijde van de nisrug. Beide schoorstenen verlopen sterker naar binnen aan de achterkant, met een hogere voorkant van de kap. Posities en profiel zijn foto-inschattingen.",
     "v24: het voorste raam op zijde B staat op X13 (was X23), 10 mm dichter bij de boeg. De positie volgt de foto van 13.57.12 en de check aan de hand van de CAD-uitsnede. Raammaat 10 × 15 mm, onderkant Z33.",
-    "v25: de nieuwe foto’s en het achteraanzicht tonen een recht onderstuk en een knik. De knik ligt 58 mm boven de schoorsteenvoet. Daarboven loopt de buitenwand 10 mm naar binnen en de achterrand richting boeg. De wand aan de mastzijde blijft verticaal. Knikhoogte is een foto-inschatting."
+    "v25: de nieuwe foto’s en het achteraanzicht tonen een recht onderstuk en een knik. De knik ligt 58 mm boven de schoorsteenvoet. Daarboven loopt de buitenwand 10 mm naar binnen en de achterrand richting boeg. De wand aan de mastzijde blijft verticaal. Knikhoogte is een foto-inschatting.",
+    "v26: beide boegraampjes zijn 14 × 15 mm in vooraanzicht, met onderkant op Z33. Ze zijn in langsrichting uitgesneden zodat de boegronding de zichtbare breedte niet uitrekt. Het hart aan zijde B blijft ongeveer 70 mm uit het midden; aan zijde A komt het hart op 80 mm om de volle breedte binnen de ronding te houden."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
@@ -318,17 +319,10 @@
     "gusset_thickness": 0.8
   },
   "sides": {
-    "basis": "A: zeven raampjes volgens de foto met de boeg links. B: vier zijramen plus een raampje in de rug van de ankernis. Posities uit fotoverhoudingen.",
+    "basis": "A: een boegraam en zes zijramen. B: een boegraam, drie zijramen en een raampje in de rug van de ankernis. Posities uit fotoverhoudingen.",
     "A": {
       "internal_sign": 1,
       "lower_windows": [
-        {
-          "x": 23,
-          "width": 10,
-          "height": 15,
-          "bottom": 33,
-          "corner_radius": 0.6
-        },
         {
           "x": 74,
           "width": 8,
@@ -392,18 +386,18 @@
           "backing_y": 2,
           "top_shift_x": -5
         }
-      ]
+      ],
+      "fore_window": {
+        "center_y": 80,
+        "width": 14,
+        "height": 15,
+        "bottom": 33,
+        "corner_radius": 0.6
+      }
     },
     "B": {
       "internal_sign": -1,
       "lower_windows": [
-        {
-          "x": 13,
-          "width": 10,
-          "height": 15,
-          "bottom": 33,
-          "corner_radius": 0.6
-        },
         {
           "x": 48,
           "width": 8,
@@ -446,7 +440,14 @@
           "backing_y": 2,
           "top_shift_x": -5
         }
-      ]
+      ],
+      "fore_window": {
+        "center_y": 70,
+        "width": 14,
+        "height": 15,
+        "bottom": 33,
+        "corner_radius": 0.6
+      }
     }
   },
   "bridge": {

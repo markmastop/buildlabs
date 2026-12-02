@@ -1,5 +1,5 @@
 onderdeel,aantal,X_mm,Y_mm,Z_mm,volume_cm3,printstand,in_assemblage,opmerking
-02_onderdekhuis_voor,1,190.0,180.0,57.6,67.1242,onderzijde op bed,True,V24: voorste raam aan zijde B 10 mm naar de boeg. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen.
+02_onderdekhuis_voor,1,190.0,180.0,57.6,67.2725,onderzijde op bed,True,V26: boegraampjes aan beide zijden 14 × 15 mm in vooraanzicht. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen.
 03_onderdekhuis_achter,1,195.0,189.0,57.6,95.8439,onderzijde op bed,True,"V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen."
 00_pasproef,1,212.0,160.0,8.0,14.8557,bovenzijde op bed,False,Eerst volledig passen in 205 x 153 mm opening. Niet forceren; controleer ook hoekradius en dekdikte.
 01_pasframe,1,212.0,160.0,8.0,19.3101,bovenzijde op bed,True,Los droogpassen; definitieve lengtepositie op echte romp bepalen vóór verlijmen. Flens intern op Z 0..2.

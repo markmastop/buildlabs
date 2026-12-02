@@ -109,24 +109,24 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v24', 'v25'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v25', 'v26'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v23=variants.v23.map(p=>('ref' in p)?variants.v24[p.ref]:p);",
-         "variants.v24=variants.v24.map(p=>('ref' in p)?variants.v25[p.ref]:p);"),
-        ('data-variant="v24" aria-pressed="true">V24</button>', 'data-variant="v25" aria-pressed="true">V25</button>'),
-        ('data-variant="v23" aria-pressed="false">Vergelijk v23</button>', 'data-variant="v24" aria-pressed="false">Vergelijk v24</button>'),
-        ("'Vorige versie v23 · eerdere plaats van het voorraampje op zijde B'", "'Vorige versie v24 · schoorstenen met geleidelijke versmalling'"),
-        ("'V23 · eerdere plaats van het voorraampje op zijde B'", "'V24 · schoorstenen met geleidelijke versmalling'"),
-        ("'Voorste raam aan zijde B dichter bij de boeg · voorbeeldromp uitsluitend visueel, niet opgemeten'",
-         "'Schoorstenen met recht onderstuk en knik · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-        ("variant='v24'", "variant='v25'"),
-        ("variant==='v24'", "variant==='v25'"),
-        ('Volledige opbouw v24', 'Volledige opbouw v25'),
-        ('Smit-Lloyd 109 volledig model v24', 'Smit-Lloyd 109 volledig model v25'),
-        ('Smit Lloyd 109 Volledig V24', 'Smit Lloyd 109 Volledig V25'),
-        ('sl109-volledig-v24', 'sl109-volledig-v25'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v2[45]\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v25. Beide schoorstenen hebben een recht onderstuk en een knik in de buiten- en achterwand. Vergelijk met v24."'),
+        ("variants.v24=variants.v24.map(p=>('ref' in p)?variants.v25[p.ref]:p);",
+         "variants.v25=variants.v25.map(p=>('ref' in p)?variants.v26[p.ref]:p);"),
+        ('data-variant="v25" aria-pressed="true">V25</button>', 'data-variant="v26" aria-pressed="true">V26</button>'),
+        ('data-variant="v24" aria-pressed="false">Vergelijk v24</button>', 'data-variant="v25" aria-pressed="false">Vergelijk v25</button>'),
+        ("'Vorige versie v24 · schoorstenen met geleidelijke versmalling'", "'Vorige versie v25 · eerdere boegraampjes'"),
+        ("'V24 · schoorstenen met geleidelijke versmalling'", "'V25 · eerdere boegraampjes'"),
+        ("'Schoorstenen met recht onderstuk en knik · voorbeeldromp uitsluitend visueel, niet opgemeten'",
+         "'Bijna vierkante boegraampjes · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+        ("variant='v25'", "variant='v26'"),
+        ("variant==='v25'", "variant==='v26'"),
+        ('Volledige opbouw v25', 'Volledige opbouw v26'),
+        ('Smit-Lloyd 109 volledig model v25', 'Smit-Lloyd 109 volledig model v26'),
+        ('Smit Lloyd 109 Volledig V25', 'Smit Lloyd 109 Volledig V26'),
+        ('sl109-volledig-v25', 'sl109-volledig-v26'),
+        (re.compile(r'aria-label="Volledige draaibare opbouw v2[56]\.[^"]*"'),
+         'aria-label="Volledige draaibare opbouw v26. Beide boegraampjes zijn 14 bij 15 mm in vooraanzicht. Vergelijk met v25."'),
     ]
 
 

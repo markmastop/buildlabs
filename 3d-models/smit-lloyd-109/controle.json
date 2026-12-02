@@ -551,13 +551,6 @@
         "internal_sign": 1,
         "lower_windows": [
           {
-            "x": 23,
-            "width": 10,
-            "height": 15,
-            "bottom": 33,
-            "corner_radius": 0.6
-          },
-          {
             "x": 74,
             "width": 8,
             "height": 15,
@@ -620,18 +613,18 @@
             "backing_y": 2,
             "top_shift_x": -5
           }
-        ]
+        ],
+        "fore_window": {
+          "center_y": 80,
+          "width": 14,
+          "height": 15,
+          "bottom": 33,
+          "corner_radius": 0.6
+        }
       },
       "B": {
         "internal_sign": -1,
         "lower_windows": [
-          {
-            "x": 13,
-            "width": 10,
-            "height": 15,
-            "bottom": 33,
-            "corner_radius": 0.6
-          },
           {
             "x": 48,
             "width": 8,
@@ -674,7 +667,14 @@
             "backing_y": 2,
             "top_shift_x": -5
           }
-        ]
+        ],
+        "fore_window": {
+          "center_y": 70,
+          "width": 14,
+          "height": 15,
+          "bottom": 33,
+          "corner_radius": 0.6
+        }
       },
       "same_layout_confirmed_by_user": false,
       "anchor_one_side_confirmed_by_user": true,
@@ -870,12 +870,12 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 67.1242,
+      "volume_cm3": 67.2725,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V24: voorste raam aan zijde B 10 mm naar de boeg. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen."
+      "note": "V26: boegraampjes aan beide zijden 14 × 15 mm in vooraanzicht. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen."
     },
     {
       "part": "03_onderdekhuis_achter",
