@@ -40,6 +40,9 @@ onderdelen; de geprinte RC-delen zijn montagevoorzieningen.
 
 Deze twee onderdelen zitten op hun gebruikelijke plek in de hoofdprintset.
 De motorsteun blijft onderdeel van de [v6-aandrijving](../cad/aandrijving/README.md).
+De twee v6-lijmvoeten voor de Krick-motorsteun staan ook in de STL-map,
+als [51_lijmvoet_bakboord.stl](stl/51_lijmvoet_bakboord.stl) en
+[51_lijmvoet_stuurboord.stl](stl/51_lijmvoet_stuurboord.stl).
 Zie de [montagestappen](BOUWHANDLEIDING.md#schroefas-roer-en-servo-in-het-achterschip)
 voor doorvoerbus, roerkoker en servobevestiging.
 

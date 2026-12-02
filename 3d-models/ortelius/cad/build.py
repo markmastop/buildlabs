@@ -400,6 +400,10 @@ expected={q['name'] for q in records}
 for folder,ext in [(STEP,'.step'),(STL,'.stl'),(MF,'.3mf')]:
  for f in folder.glob('*'+ext):
   if f.stem not in expected and f.name!='ortelius-v8-assemblage.step':f.unlink()
+# Neem de bestaande v6-lijmvoeten mee als losse STL-downloads bij onderdeel 51.
+for side in ('bakboord','stuurboord'):
+ source=R/'cad/aandrijving'/f'lijmvoet-{side}.stl'
+ (STL/f'51_lijmvoet_{side}.stl').write_bytes(source.read_bytes())
 # OCCT schrijft spaties aan regeleinden; normaliseer de tekstexports voor Git.
 for f in STEP.glob('*.step'):
  f.write_text('\n'.join(line.rstrip() for line in f.read_text().splitlines())+'\n')
