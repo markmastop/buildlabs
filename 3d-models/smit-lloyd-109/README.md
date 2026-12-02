@@ -4,9 +4,14 @@ Printbare bovenbouw voor een RC-model van de Smit-Lloyd 109, gereconstrueerd
 uit foto's en eigen metingen. De opbouw past met een los pasframe in de
 dekopening van een bestaande romp en blijft afneembaar.
 
-Status: versie 27, printbaar prototype. Geometrie digitaal gecontroleerd
+Status: versie 28, printbaar prototype. Geometrie digitaal gecontroleerd
 (gesloten meshes, STEP opnieuw ingelezen, botsingen, symmetrie); nog geen
 fysieke pasproef of laagcontrole in Bambu Studio.
+
+V28 verplaatst het rechter boegraampje in vooraanzicht (zijde A) 25 mm naar
+de hartlijn. Het hart staat 55 mm uit de hartlijn. De verplaatsing is
+geschat aan de hand van de foto's. De opening blijft 14 × 15 mm, met
+onderkant op Z33.
 
 V27 verplaatst het nisraampje aan zijde B naar de achterste zijwang,
 zoals op `images/02_ankernis_detail.png`. De uitsnijding is 90° gedraaid.
@@ -69,7 +74,7 @@ blijven gelden:
 ## Openen
 
 - [`index.html`](index.html): overzicht met 3D-model, maten, downloads en checklist.
-- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v27, vergelijken met v26).
+- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v28, vergelijken met v27).
 - [`HANDLEIDING.txt`](HANDLEIDING.txt): printen en montage, stap voor stap.
 
 ## Maten
@@ -87,13 +92,13 @@ Details: [`meetmaten.csv`](meetmaten.csv), [`AANNAMES.txt`](AANNAMES.txt),
 |---|---|
 | `CAD/` | Bewerkbare bron: `build.py` met `parameters.json` en `metingen.json`; `voetafdruk.py` (omtrek onderdekhuis, ook voor de dekmal), `validate.py` (controles), `maataanzichten.py` en `kijkmodel.py` (tekeningen en kijkmodellen) |
 | `inputs/` | Nodig om de CAD opnieuw te bouwen (v4-bron) |
-| `STEP/` | 30 losse delen + `SL109_v27_assemblage.step` |
+| `STEP/` | 30 losse delen + `SL109_v28_assemblage.step` |
 | `STL/` | 30 printbestanden; `onderdelen.csv` geeft aantal, maat en printstand |
 | `pasmal/` | Pasproeven voor dekopening, buitenmaat en stuurhuthoogte |
 | `referentie_*/` | Foto's per detail, gebruikt bij de reconstructie |
-| `SHA256SUMS.txt` | Controlesommen van het v27-printpakket |
+| `SHA256SUMS.txt` | Controlesommen van het v28-printpakket |
 
-Het volledige printpakket (`Smit-Lloyd-109_v27_printpakket.zip`)
+Het volledige printpakket (`Smit-Lloyd-109_v28_printpakket.zip`)
 bevat dezelfde STL- en STEP-bestanden en blijft buiten Git; verspreid het via
 GitHub Releases als dat nodig is.
 
@@ -106,7 +111,7 @@ GitHub Releases als dat nodig is.
 
 ## Maatcontrole
 
-[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v27.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v27.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
+[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v28.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v28.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
 
 ## Visuele voorbeeldromp
 

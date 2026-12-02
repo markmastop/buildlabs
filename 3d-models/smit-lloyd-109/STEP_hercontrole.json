@@ -5,7 +5,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 1.5e-07
+      "STEP_STL_volume_difference_fraction": 1.4e-07
     },
     {
       "part": "03_onderdekhuis_achter",
@@ -329,7 +329,7 @@
       "side": "A",
       "lower_openings": 7,
       "front_opening": {
-        "center_y": 80,
+        "center_y": 55,
         "width": 14,
         "height": 15,
         "bottom": 33,

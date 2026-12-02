@@ -615,7 +615,7 @@
           }
         ],
         "fore_window": {
-          "center_y": 80,
+          "center_y": 55,
           "width": 14,
           "height": 15,
           "bottom": 33,
@@ -870,12 +870,12 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 67.2725,
+      "volume_cm3": 67.3995,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V27: raam in de achterste zijwang van de ankernis aan zijde B. Boegraampjes 14 × 15 mm in vooraanzicht. Rechtop printen."
+      "note": "V28: boegraampje aan zijde A staat 55 mm uit de hartlijn. Boegraampjes 14 × 15 mm in vooraanzicht. Rechtop printen."
     },
     {
       "part": "03_onderdekhuis_achter",

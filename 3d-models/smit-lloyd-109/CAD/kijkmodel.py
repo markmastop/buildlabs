@@ -109,24 +109,24 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v26', 'v27'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v27', 'v28'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v25=variants.v25.map(p=>('ref' in p)?variants.v26[p.ref]:p);",
-         "variants.v26=variants.v26.map(p=>('ref' in p)?variants.v27[p.ref]:p);"),
-        ('data-variant="v26" aria-pressed="true">V26</button>', 'data-variant="v27" aria-pressed="true">V27</button>'),
-        ('data-variant="v25" aria-pressed="false">Vergelijk v25</button>', 'data-variant="v26" aria-pressed="false">Vergelijk v26</button>'),
-        ("'Vorige versie v25 · eerdere boegraampjes'", "'Vorige versie v26 · raampje in de rug van de ankernis'"),
-        ("'V25 · eerdere boegraampjes'", "'V26 · raampje in de rug van de ankernis'"),
-        ("'Bijna vierkante boegraampjes · voorbeeldromp uitsluitend visueel, niet opgemeten'",
-         "'Raampje in de achterste zijwang van de ankernis · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-        ("variant='v26'", "variant='v27'"),
-        ("variant==='v26'", "variant==='v27'"),
-        ('Volledige opbouw v26', 'Volledige opbouw v27'),
-        ('Smit-Lloyd 109 volledig model v26', 'Smit-Lloyd 109 volledig model v27'),
-        ('Smit Lloyd 109 Volledig V26', 'Smit Lloyd 109 Volledig V27'),
-        ('sl109-volledig-v26', 'sl109-volledig-v27'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v2[67]\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v27. Het raampje aan zijde B zit in de achterste zijwang van de ankernis. Vergelijk met v26."'),
+        ("variants.v26=variants.v26.map(p=>('ref' in p)?variants.v27[p.ref]:p);",
+         "variants.v27=variants.v27.map(p=>('ref' in p)?variants.v28[p.ref]:p);"),
+        ('data-variant="v27" aria-pressed="true">V27</button>', 'data-variant="v28" aria-pressed="true">V28</button>'),
+        ('data-variant="v26" aria-pressed="false">Vergelijk v26</button>', 'data-variant="v27" aria-pressed="false">Vergelijk v27</button>'),
+        ("'Vorige versie v26 · raampje in de rug van de ankernis'", "'Vorige versie v27 · boegraampje A verder naar buiten'"),
+        ("'V26 · raampje in de rug van de ankernis'", "'V27 · boegraampje A verder naar buiten'"),
+        ("'Raampje in de achterste zijwang van de ankernis · voorbeeldromp uitsluitend visueel, niet opgemeten'",
+         "'Boegraampje aan zijde A dichter bij de hartlijn · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+        ("variant='v27'", "variant='v28'"),
+        ("variant==='v27'", "variant==='v28'"),
+        ('Volledige opbouw v27', 'Volledige opbouw v28'),
+        ('Smit-Lloyd 109 volledig model v27', 'Smit-Lloyd 109 volledig model v28'),
+        ('Smit Lloyd 109 Volledig V27', 'Smit Lloyd 109 Volledig V28'),
+        ('sl109-volledig-v27', 'sl109-volledig-v28'),
+        (re.compile(r'aria-label="Volledige draaibare opbouw v2[78]\.[^"]*"'),
+         'aria-label="Volledige draaibare opbouw v28. Het boegraampje aan zijde A staat dichter bij de hartlijn. Vergelijk met v27."'),
     ]
 
 
