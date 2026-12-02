@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v22. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v23. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -116,7 +116,10 @@ ni=(nb-nw+120)/2
 blank=box(nx1-nx0+2*nw,120-(nb-nw),Z-T-(N['sill_top']-N['sill_thickness']),(nx0+nx1)/2,ns*ni,N['sill_top']-N['sill_thickness']).intersect(outer)
 void=box(nx1-nx0,120-nb,Z-T-N['sill_top']+1,(nx0+nx1)/2,ns*(nb+120)/2,N['sill_top'])
 shell=shell.union(blank).cut(void)
-add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V22: voorste raam op zijde A en ankernis op zijde B verder naar de boeg. Smalle opening achter de nis vrij. Rechtop printen; nisplafond is deel 04.')
+win=N['window']
+niche_window=box(win['width'],nw+4,win['height'],win['x'],ns*(nb-nw/2),win['bottom']).edges('|Y').fillet(win['corner_radius'])
+shell=shell.cut(niche_window)
+add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V23: raamrijen volgens de nieuwe zijfoto’s. Zijde B heeft een extra voorraam en een raam in de rug van de ankernis. Rechtop printen.')
 add('03_onderdekhuis_achter',clip(shell_baseline,SPLIT,L+1),base=True,note='V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen.')
 
 # Fitting ring, independent of the house. Its flange is inside the lower house (Z 0..2), insertion Z -6..0.
@@ -286,8 +289,12 @@ def facet_frame(sign):
 for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R',U['right_funnel_y'],U['right_funnel_width'])]:
     x=U['funnel_center_x'];z=Z+U['funnel_flange_height'];h=U['funnel_height'];bl=U['funnel_length'];tl=U['funnel_top_length'];tw=bw-U['funnel_width_taper'];fw=U['funnel_wall'];rb=U['funnel_base_radius'];rt=U['funnel_top_radius']
     assert rb<bw/2 and rt<tw/2
+    top_shift=U['funnel_top_shift_x']
+    def funnel_wire(t,delta):
+        return rwire(bl+(tl-bl)*t+2*delta,bw+(tw-bw)*t+2*delta,
+                     rb+(rt-rb)*t+delta,x+top_shift*t*t,y,z+h*t)
     def loft_offset(delta):
-        return aswp(cq.Solid.makeLoft([rwire(bl+2*delta,bw+2*delta,rb+delta,x,y,z),rwire(tl+2*delta,tw+2*delta,rt+delta,x,y,z+h)],ruled=True))
+        return aswp(cq.Solid.makeLoft([funnel_wire(t,delta) for t in (0,.5,1)]))
     # V20: curved cap in side view. Control points (u from fore 0 to aft 1, drop below
     # the funnel top) are rounded with Chaikin steps: a hump near the front and a
     # hollow line falling aft. Highest point stays at the old top height.
@@ -297,12 +304,12 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
         for (ua,da),(ub,db) in zip(prof,prof[1:]):
             nxt+=[(.75*ua+.25*ub,.75*da+.25*db),(.25*ua+.75*ub,.25*da+.75*db)]
         prof=nxt+[prof[-1]]
-    x_fore=x-tl/2
+    x_fore=x+top_shift-tl/2
     top_pts=[(x_fore+u*tl,z+h-dd) for u,dd in prof]
     top_pts=[(x-150,top_pts[0][1])]+top_pts+[(x+150,top_pts[-1][1])]
     cut_top=cq.Workplane('XZ').polyline([(x+150,z-2),(x-150,z-2)]+top_pts).close().extrude(250,both=True)
     out=loft_offset(0).intersect(cut_top).intersect(inside_deck(fm))
-    hole=aswp(cq.Solid.makeLoft([rwire(bl-2*fw,bw-2*fw,rb-fw,x,y,z-1),rwire(tl-2*fw,tw-2*fw,rt-fw,x,y,z+h+1)],ruled=True)).intersect(inside_deck(fm+fw))
+    hole=aswp(cq.Solid.makeLoft([funnel_wire(t,-fw) for t in (-1/h,.5,1+1/h)])).intersect(inside_deck(fm+fw))
     funnel=out.cut(hole)
     rim_band=cut_top.cut(cut_top.translate((0,0,-U['funnel_top_rim_height'])))
     rim=loft_offset(U['funnel_top_rim_relief']).intersect(rim_band).intersect(inside_deck(fm-U['funnel_top_rim_relief'])).cut(hole)
@@ -322,8 +329,9 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
     # Point on the arm's taper line at X=gx, moved inward by the same margin as the facet.
     gp=(gx-fm*fn[0],fa[1]+fd[1]/fd[0]*(gx-fa[0])-fm*fn[1])
     inner_plane=cq.Plane(origin=(gp[0],gp[1],z+za),xDir=(sign*fd[0],sign*fd[1],0),normal=(fn[0],fn[1],0))
-    sx=(bl-tl)/2/h;nx=math.sqrt(1+sx*sx)
-    end_plane=cq.Plane(origin=(x+bl/2-za*sx,y,z+za),xDir=(0,1,0),normal=(1/nx,0,sx/nx))
+    t=za/h;sx=(bl-tl)/2/h-2*top_shift*t/h;nx=math.sqrt(1+sx*sx)
+    end_x=x+top_shift*t*t+(bl+(tl-bl)*t)/2
+    end_plane=cq.Plane(origin=(end_x,y,z+za),xDir=(0,1,0),normal=(1/nx,0,sx/nx))
     for plane,wb,wt in [(inner_plane,U['funnel_inner_grille_bottom_width'],U['funnel_inner_grille_top_width']),(end_plane,U['funnel_end_grille_bottom_width'],U['funnel_end_grille_top_width'])]:
         fp,rails=grille_masks(wb,wt,gh)
         # The masks are intersected with expanded round lofts: the relief follows
@@ -332,13 +340,13 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
         ribs=on_plane(rails,plane).intersect(expanded_ribs)
         funnel=funnel.union(backing).union(ribs)
     funnel=funnel.cut(hole)
-    add('15_schoorsteen_roosters_'+label,funnel,note='V20: gebogen kap met bult voor en holle lijn naar achteren, naad 14 mm onder de kap. V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed.')
+    add('15_schoorsteen_roosters_'+label,funnel,note='V23: sterker afgerond lengteprofiel aan de achterzijde, smallere top richting boeg. Kap loopt 12 mm af naar achteren. Voet en twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed.')
     flange_radius=(bw+2)/2-U['funnel_flange_radius_margin']
     flange=rounded(bl+4,bw+2,U['funnel_flange_height'],x,y,Z,flange_radius).intersect(inside_deck(fm))
     flange=flange.cut(rounded(bl-2*fw,bw-2*fw,U['funnel_flange_height']+2,x,y,Z-1,rb-fw).intersect(inside_deck(fm+fw)))
     add('14_schoorsteenvoet_'+label,flange,note='V18: afgeronde voetplaat, 84 lang, achteraan binnen ingekort tot binnen de schuine armrand. Zelfde montagecentrum als v7. Vlak op bed; bovenkant voet op Z=62.')
     funnel_outers.append(out.val())
-    funnel_records.append(dict(label=label,inner_facet=dict(margin=fm,grille_center_x=gx,grille_origin=list(gp),direction=list(fd)),center_x=x,internal_center_y=y,base_z=z,height=h,base_length=bl,top_length=tl,base_width=bw,top_width=tw,base_radius=rb,top_radius=rt,top_drop=U['funnel_top_drop'],grille_height=gh,grille_bottom=U['funnel_grille_bottom']))
+    funnel_records.append(dict(label=label,inner_facet=dict(margin=fm,grille_center_x=gx,grille_origin=list(gp),direction=list(fd)),center_x=x,internal_center_y=y,base_z=z,height=h,base_length=bl,top_length=tl,top_shift_x=top_shift,base_width=bw,top_width=tw,base_radius=rb,top_radius=rt,top_drop=U['funnel_top_drop'],grille_height=gh,grille_bottom=U['funnel_grille_bottom']))
 
 # Top-view photo: a flat plate with a widened, aft-projecting middle platform.
 cy=(U['left_funnel_y']+U['right_funnel_y'])/2;span=U['right_funnel_y']-U['left_funnel_y'];x=U['funnel_center_x'];bz=U['connector_z'];bt=B['plate_thickness']
@@ -439,7 +447,7 @@ validation['cross_sections']={str(x):intervals_at(x) for x in [100,280,302.5,307
 validation['bridge_revision']=bridge_report
 validation['simplification']=dict(solid_front_windbreak_restored_from='v12',other_railings=False,roof_equipment=False,lifebuoys=False,roof_rim=False,mast_bore=False)
 validation['front_revision']=dict(full_height_groove=True,groove_radius=C['front_center_notch_radius'],groove_backing=C['front_groove_backing'],groove_height=M['front_center_box'][2],railing_gap_width=C['front_railing_gap_width'],railing_gap_bottom=FZ,railing_gap_top=FZ+16,dimensions_status='groove and gap detail sizes are photographic assumptions')
-validation['side_windows']=dict(A=SIDE['A'],B=SIDE['B'],same_layout_confirmed_by_user=False,anchor_one_side_confirmed_by_user=True,lower_count=dict(A=6,B=4),upper_recess_count_per_side=2,lower_joint_distribution=dict(A=[4,2],B=[2,2]),dimension_status='photo estimates, not measured')
+validation['side_windows']=dict(A=SIDE['A'],B=SIDE['B'],same_layout_confirmed_by_user=False,anchor_one_side_confirmed_by_user=True,lower_count=dict(A=7,B=4),upper_recess_count_per_side=2,lower_joint_distribution=dict(A=[5,2],B=[2,2]),dimension_status='photo estimates, not measured')
 validation['anchor_niche']=dict(**N,cavity_top=Z-T,backing_bottom=N['sill_top']-N['sill_thickness'],frame_flange_clearance=N['sill_top']-N['sill_thickness']-C['frame_flange'][2])
 validation['funnel_revision']=dict(parts=funnel_records,connector=dict(flat_plate=True,plate_thickness=B['plate_thickness'],planform_platform=pp),status='Photographic prototype; radii and dimensions not measured')
 validation['left_stair_transition']=stair_record

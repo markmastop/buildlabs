@@ -1,9 +1,11 @@
-SMIT-LLOYD 109 — V22 / PRINTBAAR FOTOPROTOTYPE
+SMIT-LLOYD 109 — V23 / PRINTBAAR FOTOPROTOTYPE
 
-V22 — VOORRAAM EN ANKERNIS VERPLAATST
-Het voorste raam aan zijde A zit op X23; de ankernis aan zijde B op X86–154.
-De opening op X162 is 8 x 15 mm en blijft vrij achter de nis, met 4 mm wand
-ertussen. De posities zijn uit de detailfoto's geschat.
+V23 — RAAMRIJEN EN SCHOORSTEENPROFIEL
+De onderste raampjes volgen de nieuwe foto’s. Aan zijde B is een voorraam
+toegevoegd en zit het raam van 8 x 15 mm op X147 in de rug van de ankernis.
+Aan zijde A is de rij opnieuw verdeeld. Beide schoorstenen lopen aan de
+achterkant sterker toe. De top is 54 mm lang en ligt 8 mm dichter bij de
+boeg; de kap valt 12 mm af naar achteren. De montagevoeten blijven gelijk.
 
 V21 — SMALLE HOGE RAMEN IN HET ONDERDEKHUIS
 De ramen in 02/03 zijn 8 x 15 mm (voorste raam 10 x 15), onderkant op Z33.
@@ -42,7 +44,7 @@ de vorm van het onderdekhuis. De gemeten maten uit v17 blijven gelden.
   achteraan binnen een vlak facet met dezelfde wand; binnenrooster op dat facet.
 Inkeping, schuine armuiteinden en stralen zijn foto-inschattingen, niet gemeten.
 De dekmal in pasmal/ volgt dezelfde voetafdruk.
-De kijkversie biedt V22 / Vergelijk v21 vanuit dezelfde kijkrichting.
+De kijkversie biedt V23 / Vergelijk v22 vanuit dezelfde kijkrichting.
 
 STUURHUT (SINDS V17)
 De goedgekeurde proefmaten zijn in CAD verwerkt:
@@ -80,7 +82,7 @@ De huidige totaalmaten staan in controle.json: dit model heeft geen hoofdmast.
 Het bovenwerk wordt niet zomaar herschaald om een onbevestigde schatting te halen.
 
 BESTANDEN
-31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v22_assemblage.step
+31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v23_assemblage.step
 met 27 gemonteerde solids. onderdelen.csv geeft aantallen, afmetingen en printstand.
 Print 22 en 23 elk viermaal: 35 noodzakelijke prints inclusief deze lijmstrips;
 met pasproef 00 en optionele vloer 21 in totaal 37 prints.
@@ -150,4 +152,4 @@ Controleer de laagweergave voor een volledige print; begin met de pasproef.
 
 Referentiefoto's zijn meegeleverd voor de eigen vergelijking. Oudere
 VERSCHILLEN-bestanden beschrijven de geschiedenis; dit document en de actuele
-parameters beschrijven v22. Niet alle vroegere details zijn nog aanwezig.
+parameters beschrijven v23. Niet alle vroegere details zijn nog aanwezig.

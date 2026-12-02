@@ -22,12 +22,12 @@
       -91.50000000000003,
       97.5,
       -6.0,
-      195.7968751
+      195.78125010000005
     ],
     "assembly_size": [
       410.00000000000006,
       189.00000000000003,
-      201.7968751
+      201.78125010000005
     ],
     "frame_position_status": "PROVISIONAL X=160; slide fit to actual hull before gluing",
     "status": "Geometry checked; no physical fit or print/slicer layer validation yet",
@@ -558,35 +558,42 @@
             "corner_radius": 0.6
           },
           {
-            "x": 112,
+            "x": 74,
             "width": 8,
             "height": 15,
             "bottom": 33,
             "corner_radius": 0.6
           },
           {
-            "x": 135,
+            "x": 121,
             "width": 8,
             "height": 15,
             "bottom": 33,
             "corner_radius": 0.6
           },
           {
-            "x": 176,
+            "x": 145,
             "width": 8,
             "height": 15,
             "bottom": 33,
             "corner_radius": 0.6
           },
           {
-            "x": 202,
+            "x": 183,
             "width": 8,
             "height": 15,
             "bottom": 33,
             "corner_radius": 0.6
           },
           {
-            "x": 240,
+            "x": 196,
+            "width": 8,
+            "height": 15,
+            "bottom": 33,
+            "corner_radius": 0.6
+          },
+          {
+            "x": 236,
             "width": 8,
             "height": 15,
             "bottom": 33,
@@ -619,14 +626,14 @@
         "internal_sign": -1,
         "lower_windows": [
           {
-            "x": 48,
+            "x": 23,
             "width": 10,
             "height": 15,
             "bottom": 33,
             "corner_radius": 0.6
           },
           {
-            "x": 162,
+            "x": 48,
             "width": 8,
             "height": 15,
             "bottom": 33,
@@ -672,13 +679,13 @@
       "same_layout_confirmed_by_user": false,
       "anchor_one_side_confirmed_by_user": true,
       "lower_count": {
-        "A": 6,
+        "A": 7,
         "B": 4
       },
       "upper_recess_count_per_side": 2,
       "lower_joint_distribution": {
         "A": [
-          4,
+          5,
           2
         ],
         "B": [
@@ -698,8 +705,15 @@
       "sill_top": 5,
       "sill_thickness": 2,
       "ceiling_z": 60,
-      "description": "V22: 30 mm naar de boeg aan zijde B, direct voor de smalle opening op X162. Nominale diepte 24 mm, rug op Y66.",
+      "description": "V23: smal raam in de rug van de nis, bij de rand richting achtersteven. Nismaat en positie volgens v22.",
       "nominal_depth": 24,
+      "window": {
+        "x": 147,
+        "width": 8,
+        "height": 15,
+        "bottom": 33,
+        "corner_radius": 0.6
+      },
       "cavity_top": 57.6,
       "backing_bottom": 3,
       "frame_flange_clearance": 1
@@ -725,12 +739,13 @@
           "base_z": 62,
           "height": 134,
           "base_length": 80,
-          "top_length": 62,
+          "top_length": 54,
+          "top_shift_x": -8,
           "base_width": 32,
           "top_width": 22,
           "base_radius": 12,
           "top_radius": 10,
-          "top_drop": 8,
+          "top_drop": 12,
           "grille_height": 42,
           "grille_bottom": 4
         },
@@ -753,12 +768,13 @@
           "base_z": 62,
           "height": 134,
           "base_length": 80,
-          "top_length": 62,
+          "top_length": 54,
+          "top_shift_x": -8,
           "base_width": 34,
           "top_width": 24,
           "base_radius": 12,
           "top_radius": 10,
-          "top_drop": 8,
+          "top_drop": 12,
           "grille_height": 42,
           "grille_bottom": 4
         }
@@ -852,12 +868,12 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 68.0565,
+      "volume_cm3": 67.4462,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V22: voorste raam op zijde A en ankernis op zijde B verder naar de boeg. Smalle opening achter de nis vrij. Rechtop printen; nisplafond is deel 04."
+      "note": "V23: raamrijen volgens de nieuwe zijfoto’s. Zijde B heeft een extra voorraam en een raam in de rug van de ankernis. Rechtop printen."
     },
     {
       "part": "03_onderdekhuis_achter",
@@ -1073,16 +1089,16 @@
       "part": "15_schoorsteen_roosters_L",
       "qty": 1,
       "print_mm": [
-        80.475,
+        80.333,
         32.0,
-        133.797
+        133.781
       ],
-      "volume_cm3": 40.7474,
+      "volume_cm3": 38.4427,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V20: gebogen kap met bult voor en holle lijn naar achteren, naad 14 mm onder de kap. V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
+      "note": "V23: sterker afgerond lengteprofiel aan de achterzijde, smallere top richting boeg. Kap loopt 12 mm af naar achteren. Voet en twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
     },
     {
       "part": "14_schoorsteenvoet_L",
@@ -1103,16 +1119,16 @@
       "part": "15_schoorsteen_roosters_R",
       "qty": 1,
       "print_mm": [
-        80.475,
+        80.333,
         34.0,
-        133.797
+        133.781
       ],
-      "volume_cm3": 41.7679,
+      "volume_cm3": 39.4368,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V20: gebogen kap met bult voor en holle lijn naar achteren, naad 14 mm onder de kap. V19: zonder logo, gladde zijwand. Achteraan binnen versmald met een vlak facet langs de schuine armrand; binnenrooster op het facet. Rondingen R12/R10; lengte 80/62. Twee hoekroosters integraal. Bovenzijde open. Foto-aannames. Brede onderrand op bed."
+      "note": "V23: sterker afgerond lengteprofiel aan de achterzijde, smallere top richting boeg. Kap loopt 12 mm af naar achteren. Voet en twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
     },
     {
       "part": "14_schoorsteenvoet_R",

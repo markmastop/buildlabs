@@ -88,6 +88,7 @@ for name,y_out in [('08_middenblok_65x25x55',32.5),('09_klein_blok_links_25x15x3
 shape_report=dict(flat_block_ahead_of_stair=True,stair_cabinets_door_restored=True,straight_U_back_wall=True,notch_open_full_height=True,arm_inner_taper=True,arm_end_radius=c['end_radius'],front_box_corner_radius=rf,U_corner_radius=c['U_corner_radius'],notch_corner_radius=c['notch_corner_radius'])
 # Round funnel cross-section and flat widened connector are geometric checks.
 u=p['upper'];co=p['connector']
+funnel_side_profiles=[]
 for suffix,iy,bw in [('L',u['left_funnel_y'],u['left_funnel_width']),('R',u['right_funnel_y'],u['right_funnel_width'])]:
  s=byname['15_schoorsteen_roosters_'+suffix]
  # Point inside the old square-ish corner but outside the new R12 outer contour.
@@ -98,6 +99,15 @@ for suffix,iy,bw in [('L',u['left_funnel_y'],u['left_funnel_width']),('R',u['rig
  void=cq.Workplane('XY').sphere(2).translate((u['funnel_center_x'],yf,zt-10)).val()
  assert s.intersect(void).Volume()<.001,suffix
  assert abs(byname['14_schoorsteenvoet_'+suffix].BoundingBox().xlen-84)<.001
+ cuts=[]
+ for height in (25,60,95):
+  slice_box=cq.Workplane('XY').box(100,50,.08).translate((u['funnel_center_x'],yf,z0+height)).val()
+  bounds=s.intersect(slice_box).BoundingBox()
+  cuts.append((bounds.xmin,bounds.xmax))
+ low,middle,high=cuts
+ assert low[1]-high[1] > 3*(high[0]-low[0]) > 0,(suffix,'missing asymmetric taper',cuts)
+ assert middle[1]-high[1] > low[1]-middle[1]+.3,(suffix,'aft profile too straight',cuts)
+ funnel_side_profiles.append(dict(side=suffix,sections_mm=[[round(x,3) for x in cut] for cut in cuts]))
 beam=byname['16_dwarsverbinding_met_platform'];cy=-(u['left_funnel_y']+u['right_funnel_y'])/2
 # A point near the rear of the widened platform is material; a point above it is empty.
 px=u['funnel_center_x']+co['platform_rear_offset']-3
@@ -126,8 +136,8 @@ def outer_wall_y(x):
 side_report=[]
 for label in ['A','B']:
  cfg=p['sides'][label];sign=cfg['internal_sign']
- assert len(cfg['lower_windows'])==(6 if label=='A' else 4) and len(cfg['upper_recesses'])==2
- assert sum(w['x']<190 for w in cfg['lower_windows'])==(4 if label=='A' else 2)
+ assert len(cfg['lower_windows'])==(7 if label=='A' else 4) and len(cfg['upper_recesses'])==2
+ assert sum(w['x']<190 for w in cfg['lower_windows'])==(5 if label=='A' else 2)
  for win in cfg['lower_windows']:
   xx=win['x'];outer_y=outer_wall_y(xx)
   yy=-sign*(outer_y-.8);zz=win['bottom']+win['height']/2
@@ -162,8 +172,8 @@ for label in ['A','B']:
    pr=cq.Workplane('XY').sphere(.18).translate((xx,-sign*(yy-3),zz)).val()
    assert solid.intersect(pr).Volume()>.02,(label,xx,'missing sloped return')
  side_report.append(dict(side=label,lower_openings=len(cfg['lower_windows']),closed_upper_recesses=2,backing_present_at_three_stations_per_recess=True,before_joint=sum(w['x']<190 for w in cfg['lower_windows']),after_joint=2))
-assert [q['x'] for q in p['sides']['A']['lower_windows']]==[23,112,135,176,202,240]
-assert [q['x'] for q in p['sides']['B']['lower_windows']]==[48,162,202,240]
+assert [q['x'] for q in p['sides']['A']['lower_windows']]==[23,74,121,145,183,196,236]
+assert [q['x'] for q in p['sides']['B']['lower_windows']]==[23,48,202,240]
 assert p['sides']['A']['upper_recesses']==p['sides']['B']['upper_recesses']
 # Front groove must continue vertically through top and bottom, with an intact
 # backing at every height; the old horizontal under-arch fails these probes.
@@ -270,17 +280,16 @@ for fraction in [.15,.5,.75]:
   pr=cq.Workplane('XY').sphere(.3).translate((xx,yy,58.8)).val();assert deck.intersect(pr).Volume()>.08
 for xx in [n['x_front']-1,n['x_rear']+1]:
  pr=cq.Workplane('XY').sphere(.3).translate((xx,75,30)).val();assert house.intersect(pr).Volume()>.08,'anchor side return missing'
-window=p['sides']['B']['lower_windows'][1]
-window_edge=window['x']-window['width']/2
-gap=window_edge-n['x_rear']
-assert (window['width'],window['height'],window['bottom'],gap)==(8,15,33,4)
+window=n['window']
+window_edge=window['x']+window['width']/2
+gap=n['x_rear']-window_edge
+assert (window['width'],window['height'],window['bottom'],gap)==(8,15,33,3)
 # The full middle rectangle of the rounded aperture clears the shell.
-opening=cq.Workplane('XY').box(window['width']-.2,8,window['height']-1.4,centered=(True,True,False)).translate((window['x'],89,window['bottom']+.7)).val()
-assert all(part.intersect(opening).Volume()<.001 for part in allparts),'window by anchor niche blocked'
-# The four-millimetre strip between recess and aperture is intact at both edges.
-for xx in [n['x_rear']+.35,window_edge-.35]:
- strip=cq.Workplane('XY').box(.5,.8,window['height']-.2,centered=(True,True,False)).translate((xx,89,window['bottom']+.1)).val()
- assert abs(house.intersect(strip).Volume()-strip.Volume())<.001,'wall strip beside anchor niche missing'
+back_mid_y=n['back_y']-n['backing']/2
+opening=cq.Workplane('XY').box(window['width']-.2,n['backing']+2,window['height']-1.4,centered=(True,True,False)).translate((window['x'],back_mid_y,window['bottom']+.7)).val()
+assert all(part.intersect(opening).Volume()<.001 for part in allparts),'window through anchor niche backing blocked'
+strip=cq.Workplane('XY').box(gap-.4,.8,window['height']-.2,centered=(True,True,False)).translate((window_edge+gap/2,back_mid_y,window['bottom']+.1)).val()
+assert abs(house.intersect(strip).Volume()-strip.Volume())<.001,'backing strip by anchor niche window missing'
 assert house.intersect(byname['01_pasframe']).Volume()<.001
 assert d['validation']['anchor_niche']['frame_flange_clearance']==1
 assert abs(byname['01_pasframe'].BoundingBox().zmin+6)<.001
@@ -305,6 +314,7 @@ assert roofpart.intersect(pr).Volume()<.001,'hood still extends over enlarged af
 assert d['validation']['collisions']==[]
 rep={'parts':rechecks,'assembly_solids':len(sh),'checks':{'no_unintended_volume_collisions':True,'all_print_footprints_under_246_mm':True,'fore_roof_top_face_163_by_180':True,'roof_heights_60_and_86':True,'insertion_depth_6':True,'small_front_box_photo_left':True,'v18_lower_house_follows_real_moulding':True,'rounded_funnel_corners':True,'funnel_tubes_open':True,'connector_flat_widened_platform':True},'limits':'No physical print/fit, no Bambu Studio layer-by-layer slicer check.'}
 rep['funnel_foot_support']=foot_support
+rep['funnel_side_profiles']=funnel_side_profiles
 rep['side_window_readback']=side_report
 rep['checks']['upper_recesses_closed_with_sloping_returns']=True
 rep['checks']['front_groove_full_height_and_closed_backing']=True
@@ -316,7 +326,7 @@ rep['windbreak_pair_symmetry']=paired
 rep['checks']['rectangular_doors_with_separate_sloping_forward_windows']=True
 rep['checks']['solid_front_windbreak_restored_with_central_gap']=True
 rep['checks']['other_railings_roof_equipment_lifebuoys_removed']=True
-rep['checks']['anchor_niche_one_side_closed_back_returns_sill_and_ceiling']=True
+rep['checks']['anchor_niche_one_side_back_returns_sill_ceiling_and_window']=True
 rep['checks']['anchor_niche_clears_existing_frame']=True
 rep['checks']['rounder_front_52mm_flat_and_angled_outer_panes']=True
 rep['checks']['tall_narrow_door_and_forward_trapezoid']=True
@@ -326,7 +336,7 @@ rep['checks']['added_wall_height_below_unchanged_glass_heights']=True
 rep['checks']['small_recess_depth_doubled_to_8_mm']=True
 rep['checks']['anchor_nominal_depth_doubled_to_24_mm']=True
 rep['anchor_niche']=d['validation']['anchor_niche']
-rep['anchor_niche']['adjacent_opening']=dict(x=window['x'],width=window['width'],height=window['height'],wall_between_mm=gap,open_after_step_readback=True)
+rep['anchor_niche']['back_window_readback']=dict(x=window['x'],width=window['width'],height=window['height'],backing_to_aft_return_mm=gap,open_after_step_readback=True)
 rep['v18_shape']=shape_report
 (R/'STEP_hercontrole.json').write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n')
 files=[p for p in sorted(R.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.name!='SHA256SUMS.txt' and not p.name.endswith('printpakket.zip') and p.name!='.DS_Store']

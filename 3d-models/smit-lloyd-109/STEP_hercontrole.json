@@ -5,7 +5,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 1.1e-07
+      "STEP_STL_volume_difference_fraction": 1.5e-07
     },
     {
       "part": "03_onderdekhuis_achter",
@@ -110,7 +110,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 0.00035783
+      "STEP_STL_volume_difference_fraction": 0.00157008
     },
     {
       "part": "14_schoorsteenvoet_L",
@@ -124,7 +124,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 0.0015164
+      "STEP_STL_volume_difference_fraction": 0.00178758
     },
     {
       "part": "14_schoorsteenvoet_R",
@@ -138,7 +138,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 1.698e-05
+      "STEP_STL_volume_difference_fraction": 4.87e-06
     },
     {
       "part": "20_rooster_bovenhuis_1",
@@ -238,7 +238,7 @@
     "rectangular_doors_with_separate_sloping_forward_windows": true,
     "solid_front_windbreak_restored_with_central_gap": true,
     "other_railings_roof_equipment_lifebuoys_removed": true,
-    "anchor_niche_one_side_closed_back_returns_sill_and_ceiling": true,
+    "anchor_niche_one_side_back_returns_sill_ceiling_and_window": true,
     "anchor_niche_clears_existing_frame": true,
     "rounder_front_52mm_flat_and_angled_outer_panes": true,
     "tall_narrow_door_and_forward_trapezoid": true,
@@ -259,13 +259,49 @@
       "deck_support_fraction": 1.0
     }
   ],
+  "funnel_side_profiles": [
+    {
+      "side": "L",
+      "sections_mm": [
+        [
+          304.141,
+          379.858
+        ],
+        [
+          306.215,
+          374.58
+        ],
+        [
+          307.197,
+          368.772
+        ]
+      ]
+    },
+    {
+      "side": "R",
+      "sections_mm": [
+        [
+          304.141,
+          379.994
+        ],
+        [
+          306.215,
+          374.58
+        ],
+        [
+          307.197,
+          368.772
+        ]
+      ]
+    }
+  ],
   "side_window_readback": [
     {
       "side": "A",
-      "lower_openings": 6,
+      "lower_openings": 7,
       "closed_upper_recesses": 2,
       "backing_present_at_three_stations_per_recess": true,
-      "before_joint": 4,
+      "before_joint": 5,
       "after_joint": 2
     },
     {
@@ -307,16 +343,23 @@
     "sill_top": 5,
     "sill_thickness": 2,
     "ceiling_z": 60,
-    "description": "V22: 30 mm naar de boeg aan zijde B, direct voor de smalle opening op X162. Nominale diepte 24 mm, rug op Y66.",
+    "description": "V23: smal raam in de rug van de nis, bij de rand richting achtersteven. Nismaat en positie volgens v22.",
     "nominal_depth": 24,
+    "window": {
+      "x": 147,
+      "width": 8,
+      "height": 15,
+      "bottom": 33,
+      "corner_radius": 0.6
+    },
     "cavity_top": 57.6,
     "backing_bottom": 3,
     "frame_flange_clearance": 1,
-    "adjacent_opening": {
-      "x": 162,
+    "back_window_readback": {
+      "x": 147,
       "width": 8,
       "height": 15,
-      "wall_between_mm": 4.0,
+      "backing_to_aft_return_mm": 3.0,
       "open_after_step_readback": true
     }
   },
