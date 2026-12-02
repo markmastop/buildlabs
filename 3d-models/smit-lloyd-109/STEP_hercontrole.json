@@ -239,7 +239,7 @@
     "rectangular_doors_with_separate_sloping_forward_windows": true,
     "solid_front_windbreak_restored_with_central_gap": true,
     "other_railings_roof_equipment_lifebuoys_removed": true,
-    "anchor_niche_one_side_back_returns_sill_ceiling_and_window": true,
+    "anchor_niche_closed_back_sill_ceiling_and_open_aft_return_window": true,
     "anchor_niche_clears_existing_frame": true,
     "rounder_front_52mm_flat_and_angled_outer_panes": true,
     "tall_narrow_door_and_forward_trapezoid": true,
@@ -386,10 +386,10 @@
     "sill_top": 5,
     "sill_thickness": 2,
     "ceiling_z": 60,
-    "description": "V23: smal raam in de rug van de nis, bij de rand richting achtersteven. Nismaat en positie volgens v22.",
+    "description": "V27: smal raam in de achterste zijwang van de ankernis aan zijde B, naar het detailbeeld 02_ankernis_detail.png.",
     "nominal_depth": 24,
     "window": {
-      "x": 147,
+      "center_y": 78,
       "width": 8,
       "height": 15,
       "bottom": 33,
@@ -398,12 +398,12 @@
     "cavity_top": 57.6,
     "backing_bottom": 3,
     "frame_flange_clearance": 1,
-    "back_window_readback": {
-      "x": 147,
+    "aft_return_window_readback": {
+      "center_y": 78,
       "width": 8,
       "height": 15,
-      "backing_to_aft_return_mm": 3.0,
-      "open_after_step_readback": true
+      "open_after_step_readback": true,
+      "former_backing_opening_closed": true
     }
   },
   "v18_shape": {

@@ -1,6 +1,6 @@
 {
-  "version": "v26",
-  "status": "Printbaar fotoprototype met bijna vierkante boegraampjes aan beide zijden",
+  "version": "v27",
+  "status": "Printbaar fotoprototype met het raampje in de achterste zijwang van de ankernis",
   "measured": {
     "length": 385,
     "front_width": 180,
@@ -261,7 +261,8 @@
     "v23: rij raampjes aangepast aan de nieuwe zijfoto’s van 13.57.12 en 13.57.19. Extra voorraam op B en een raampje in de achterzijde van de nisrug. Beide schoorstenen verlopen sterker naar binnen aan de achterkant, met een hogere voorkant van de kap. Posities en profiel zijn foto-inschattingen.",
     "v24: het voorste raam op zijde B staat op X13 (was X23), 10 mm dichter bij de boeg. De positie volgt de foto van 13.57.12 en de check aan de hand van de CAD-uitsnede. Raammaat 10 × 15 mm, onderkant Z33.",
     "v25: de nieuwe foto’s en het achteraanzicht tonen een recht onderstuk en een knik. De knik ligt 58 mm boven de schoorsteenvoet. Daarboven loopt de buitenwand 10 mm naar binnen en de achterrand richting boeg. De wand aan de mastzijde blijft verticaal. Knikhoogte is een foto-inschatting.",
-    "v26: beide boegraampjes zijn 14 × 15 mm in vooraanzicht, met onderkant op Z33. Ze zijn in langsrichting uitgesneden zodat de boegronding de zichtbare breedte niet uitrekt. Het hart aan zijde B blijft ongeveer 70 mm uit het midden; aan zijde A komt het hart op 80 mm om de volle breedte binnen de ronding te houden."
+    "v26: beide boegraampjes zijn 14 × 15 mm in vooraanzicht, met onderkant op Z33. Ze zijn in langsrichting uitgesneden zodat de boegronding de zichtbare breedte niet uitrekt. Het hart aan zijde B blijft ongeveer 70 mm uit het midden; aan zijde A komt het hart op 80 mm om de volle breedte binnen de ronding te houden.",
+    "v27: detailfoto 02_ankernis_detail.png toont het raampje in de achterste zijwang van de ankernis. Het raam is 90° gedraaid met het hart in het midden van de nisdiepte (Y78). Maat 8 × 15 mm en onderkant Z33 behouden."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
@@ -319,7 +320,7 @@
     "gusset_thickness": 0.8
   },
   "sides": {
-    "basis": "A: een boegraam en zes zijramen. B: een boegraam, drie zijramen en een raampje in de rug van de ankernis. Posities uit fotoverhoudingen.",
+    "basis": "A: een boegraam en zes zijramen. B: een boegraam, drie zijramen en een raampje in de achterste zijwang van de ankernis. Posities uit fotoverhoudingen.",
     "A": {
       "internal_sign": 1,
       "lower_windows": [
@@ -569,10 +570,10 @@
     "sill_top": 5,
     "sill_thickness": 2,
     "ceiling_z": 60,
-    "description": "V23: smal raam in de rug van de nis, bij de rand richting achtersteven. Nismaat en positie volgens v22.",
+    "description": "V27: smal raam in de achterste zijwang van de ankernis aan zijde B, naar het detailbeeld 02_ankernis_detail.png.",
     "nominal_depth": 24,
     "window": {
-      "x": 147,
+      "center_y": 78,
       "width": 8,
       "height": 15,
       "bottom": 33,

@@ -1,4 +1,8 @@
-SMIT-LLOYD 109 — V26 / PRINTBAAR FOTOPROTOTYPE
+SMIT-LLOYD 109 — V27 / PRINTBAAR FOTOPROTOTYPE
+
+V27 — RAAMPJE IN DE ANKERNIS
+Het raampje van 8 x 15 mm zit in de achterste zijwang aan zijde B,
+met hart op Y78 en onderkant op Z33.
 
 V26 — BIJNA VIERKANTE BOEGRAAMPJES
 De twee boegraampjes zijn 14 x 15 mm in vooraanzicht. De onderkant blijft
@@ -14,7 +18,7 @@ Het raampje staat op X13, 10 mm dichter bij de boeg. De maat blijft 10 x 15 mm.
 
 V23 — RAAMRIJEN EN SCHOORSTEENPROFIEL
 De onderste raampjes volgen de nieuwe foto’s. Aan zijde B is een voorraam
-toegevoegd en zit het raam van 8 x 15 mm op X147 in de rug van de ankernis.
+toegevoegd. In die versie zat het nisraampje op X147 in de rug van de nis.
 Aan zijde A is de rij opnieuw verdeeld. Beide schoorstenen lopen aan de
 achterkant sterker toe. De top is 54 mm lang en ligt 8 mm dichter bij de
 boeg; de kap valt 12 mm af naar achteren. De montagevoeten blijven gelijk.
@@ -56,7 +60,7 @@ de vorm van het onderdekhuis. De gemeten maten uit v17 blijven gelden.
   achteraan binnen een vlak facet met dezelfde wand; binnenrooster op dat facet.
 Inkeping, schuine armuiteinden en stralen zijn foto-inschattingen, niet gemeten.
 De dekmal in pasmal/ volgt dezelfde voetafdruk.
-De kijkversie biedt V26 / Vergelijk v25 vanuit dezelfde kijkrichting.
+De kijkversie biedt V27 / Vergelijk v26 vanuit dezelfde kijkrichting.
 
 STUURHUT (SINDS V17)
 De goedgekeurde proefmaten zijn in CAD verwerkt:
@@ -94,7 +98,7 @@ De huidige totaalmaten staan in controle.json: dit model heeft geen hoofdmast.
 Het bovenwerk wordt niet zomaar herschaald om een onbevestigde schatting te halen.
 
 BESTANDEN
-31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v26_assemblage.step
+31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v27_assemblage.step
 met 27 gemonteerde solids. onderdelen.csv geeft aantallen, afmetingen en printstand.
 Print 22 en 23 elk viermaal: 35 noodzakelijke prints inclusief deze lijmstrips;
 met pasproef 00 en optionele vloer 21 in totaal 37 prints.
@@ -164,4 +168,4 @@ Controleer de laagweergave voor een volledige print; begin met de pasproef.
 
 Referentiefoto's zijn meegeleverd voor de eigen vergelijking. Oudere
 VERSCHILLEN-bestanden beschrijven de geschiedenis; dit document en de actuele
-parameters beschrijven v26. Niet alle vroegere details zijn nog aanwezig.
+parameters beschrijven v27. Niet alle vroegere details zijn nog aanwezig.

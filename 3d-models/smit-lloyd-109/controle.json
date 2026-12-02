@@ -705,10 +705,10 @@
       "sill_top": 5,
       "sill_thickness": 2,
       "ceiling_z": 60,
-      "description": "V23: smal raam in de rug van de nis, bij de rand richting achtersteven. Nismaat en positie volgens v22.",
+      "description": "V27: smal raam in de achterste zijwang van de ankernis aan zijde B, naar het detailbeeld 02_ankernis_detail.png.",
       "nominal_depth": 24,
       "window": {
-        "x": 147,
+        "center_y": 78,
         "width": 8,
         "height": 15,
         "bottom": 33,
@@ -875,7 +875,7 @@
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V26: boegraampjes aan beide zijden 14 × 15 mm in vooraanzicht. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen."
+      "note": "V27: raam in de achterste zijwang van de ankernis aan zijde B. Boegraampjes 14 × 15 mm in vooraanzicht. Rechtop printen."
     },
     {
       "part": "03_onderdekhuis_achter",

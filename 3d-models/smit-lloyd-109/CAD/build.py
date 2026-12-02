@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v26. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v27. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -121,9 +121,9 @@ blank=box(nx1-nx0+2*nw,120-(nb-nw),Z-T-(N['sill_top']-N['sill_thickness']),(nx0+
 void=box(nx1-nx0,120-nb,Z-T-N['sill_top']+1,(nx0+nx1)/2,ns*(nb+120)/2,N['sill_top'])
 shell=shell.union(blank).cut(void)
 win=N['window']
-niche_window=box(win['width'],nw+4,win['height'],win['x'],ns*(nb-nw/2),win['bottom']).edges('|Y').fillet(win['corner_radius'])
+niche_window=box(nw+4,win['width'],win['height'],nx1+nw/2,ns*win['center_y'],win['bottom']).edges('|X').fillet(win['corner_radius'])
 shell=shell.cut(niche_window)
-add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V26: boegraampjes aan beide zijden 14 × 15 mm in vooraanzicht. Zijde B heeft ook een raam in de rug van de ankernis. Rechtop printen.')
+add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V27: raam in de achterste zijwang van de ankernis aan zijde B. Boegraampjes 14 × 15 mm in vooraanzicht. Rechtop printen.')
 add('03_onderdekhuis_achter',clip(shell_baseline,SPLIT,L+1),base=True,note='V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen.')
 
 # Fitting ring, independent of the house. Its flange is inside the lower house (Z 0..2), insertion Z -6..0.
