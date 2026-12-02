@@ -1,6 +1,6 @@
 {
-  "version": "v24",
-  "status": "Printbaar fotoprototype met het voorste raam op zijde B verder naar de boeg",
+  "version": "v25",
+  "status": "Printbaar fotoprototype met rechte onderste schoorsteenwanden en een knik in de buiten- en achterwand",
   "measured": {
     "length": 385,
     "front_width": 180,
@@ -142,7 +142,8 @@
     "funnel_cap_seam_below": 14,
     "funnel_cap_seam_width": 0.8,
     "funnel_cap_seam_depth": 0.4,
-    "funnel_top_shift_x": -8
+    "funnel_top_shift_x": -8,
+    "funnel_knee_height": 58
   },
   "print": {
     "bed": [
@@ -258,7 +259,8 @@
     "v21: ramen in de onderste laag smaller, hoger en hoger in de wand, naar foto's 11.52.41 (zijde A) en 20.59.22 (zijde B): 8 x 15 mm, voorste raam 10 x 15 mm, onderkant Z33 (was 11 x 13 vanaf Z25).",
     "v22: op basis van foto's 20.57.51 en 20.59.22 staat het voorste raam op A 25 mm verder naar de boeg (X23) en de ankernis op B 30 mm verder naar de boeg (X86–154). De smalle opening op B verhuist van X95 naar X162 naast de achterrand van de nis, met 4 mm scheiding. Posities zijn foto-inschattingen.",
     "v23: rij raampjes aangepast aan de nieuwe zijfoto’s van 13.57.12 en 13.57.19. Extra voorraam op B en een raampje in de achterzijde van de nisrug. Beide schoorstenen verlopen sterker naar binnen aan de achterkant, met een hogere voorkant van de kap. Posities en profiel zijn foto-inschattingen.",
-    "v24: het voorste raam op zijde B staat op X13 (was X23), 10 mm dichter bij de boeg. De positie volgt de foto van 13.57.12 en de check aan de hand van de CAD-uitsnede. Raammaat 10 × 15 mm, onderkant Z33."
+    "v24: het voorste raam op zijde B staat op X13 (was X23), 10 mm dichter bij de boeg. De positie volgt de foto van 13.57.12 en de check aan de hand van de CAD-uitsnede. Raammaat 10 × 15 mm, onderkant Z33.",
+    "v25: de nieuwe foto’s en het achteraanzicht tonen een recht onderstuk en een knik. De knik ligt 58 mm boven de schoorsteenvoet. Daarboven loopt de buitenwand 10 mm naar binnen en de achterrand richting boeg. De wand aan de mastzijde blijft verticaal. Knikhoogte is een foto-inschatting."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {

@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v24. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v25. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -295,11 +295,19 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
     x=U['funnel_center_x'];z=Z+U['funnel_flange_height'];h=U['funnel_height'];bl=U['funnel_length'];tl=U['funnel_top_length'];tw=bw-U['funnel_width_taper'];fw=U['funnel_wall'];rb=U['funnel_base_radius'];rt=U['funnel_top_radius']
     assert rb<bw/2 and rt<tw/2
     top_shift=U['funnel_top_shift_x']
+    knee=U['funnel_knee_height']/h
+    front_run=top_shift+(bl-tl)/2
+    aft_run=top_shift-(bl-tl)/2
     def funnel_wire(t,delta):
-        return rwire(bl+(tl-bl)*t+2*delta,bw+(tw-bw)*t+2*delta,
-                     rb+(rt-rb)*t+delta,x+top_shift*t*t,y,z+h*t)
+        above_knee=max(0,(t-knee)/(1-knee))
+        fore=x-bl/2+front_run*t
+        aft=x+bl/2+aft_run*above_knee
+        width=bw+(tw-bw)*above_knee
+        center_y=y-sign*(bw-width)/2
+        return rwire(aft-fore+2*delta,width+2*delta,rb+(rt-rb)*above_knee+delta,
+                     (fore+aft)/2,center_y,z+h*t)
     def loft_offset(delta):
-        return aswp(cq.Solid.makeLoft([funnel_wire(t,delta) for t in (0,.5,1)]))
+        return aswp(cq.Solid.makeLoft([funnel_wire(t,delta) for t in (0,knee,1)],ruled=True))
     # V20: curved cap in side view. Control points (u from fore 0 to aft 1, drop below
     # the funnel top) are rounded with Chaikin steps: a hump near the front and a
     # hollow line falling aft. Highest point stays at the old top height.
@@ -314,7 +322,7 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
     top_pts=[(x-150,top_pts[0][1])]+top_pts+[(x+150,top_pts[-1][1])]
     cut_top=cq.Workplane('XZ').polyline([(x+150,z-2),(x-150,z-2)]+top_pts).close().extrude(250,both=True)
     out=loft_offset(0).intersect(cut_top).intersect(inside_deck(fm))
-    hole=aswp(cq.Solid.makeLoft([funnel_wire(t,-fw) for t in (-1/h,.5,1+1/h)])).intersect(inside_deck(fm+fw))
+    hole=aswp(cq.Solid.makeLoft([funnel_wire(t,-fw) for t in (-1/h,knee,1+1/h)],ruled=True)).intersect(inside_deck(fm+fw))
     funnel=out.cut(hole)
     rim_band=cut_top.cut(cut_top.translate((0,0,-U['funnel_top_rim_height'])))
     rim=loft_offset(U['funnel_top_rim_relief']).intersect(rim_band).intersect(inside_deck(fm-U['funnel_top_rim_relief'])).cut(hole)
@@ -334,9 +342,8 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
     # Point on the arm's taper line at X=gx, moved inward by the same margin as the facet.
     gp=(gx-fm*fn[0],fa[1]+fd[1]/fd[0]*(gx-fa[0])-fm*fn[1])
     inner_plane=cq.Plane(origin=(gp[0],gp[1],z+za),xDir=(sign*fd[0],sign*fd[1],0),normal=(fn[0],fn[1],0))
-    t=za/h;sx=(bl-tl)/2/h-2*top_shift*t/h;nx=math.sqrt(1+sx*sx)
-    end_x=x+top_shift*t*t+(bl+(tl-bl)*t)/2
-    end_plane=cq.Plane(origin=(end_x,y,z+za),xDir=(0,1,0),normal=(1/nx,0,sx/nx))
+    assert za+gh/2<U['funnel_knee_height']
+    end_plane=cq.Plane(origin=(x+bl/2,y,z+za),xDir=(0,1,0),normal=(1,0,0))
     for plane,wb,wt in [(inner_plane,U['funnel_inner_grille_bottom_width'],U['funnel_inner_grille_top_width']),(end_plane,U['funnel_end_grille_bottom_width'],U['funnel_end_grille_top_width'])]:
         fp,rails=grille_masks(wb,wt,gh)
         # The masks are intersected with expanded round lofts: the relief follows
@@ -345,13 +352,13 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
         ribs=on_plane(rails,plane).intersect(expanded_ribs)
         funnel=funnel.union(backing).union(ribs)
     funnel=funnel.cut(hole)
-    add('15_schoorsteen_roosters_'+label,funnel,note='V23: sterker afgerond lengteprofiel aan de achterzijde, smallere top richting boeg. Kap loopt 12 mm af naar achteren. Voet en twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed.')
+    add('15_schoorsteen_roosters_'+label,funnel,note='V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed.')
     flange_radius=(bw+2)/2-U['funnel_flange_radius_margin']
     flange=rounded(bl+4,bw+2,U['funnel_flange_height'],x,y,Z,flange_radius).intersect(inside_deck(fm))
     flange=flange.cut(rounded(bl-2*fw,bw-2*fw,U['funnel_flange_height']+2,x,y,Z-1,rb-fw).intersect(inside_deck(fm+fw)))
     add('14_schoorsteenvoet_'+label,flange,note='V18: afgeronde voetplaat, 84 lang, achteraan binnen ingekort tot binnen de schuine armrand. Zelfde montagecentrum als v7. Vlak op bed; bovenkant voet op Z=62.')
     funnel_outers.append(out.val())
-    funnel_records.append(dict(label=label,inner_facet=dict(margin=fm,grille_center_x=gx,grille_origin=list(gp),direction=list(fd)),center_x=x,internal_center_y=y,base_z=z,height=h,base_length=bl,top_length=tl,top_shift_x=top_shift,base_width=bw,top_width=tw,base_radius=rb,top_radius=rt,top_drop=U['funnel_top_drop'],grille_height=gh,grille_bottom=U['funnel_grille_bottom']))
+    funnel_records.append(dict(label=label,inner_facet=dict(margin=fm,grille_center_x=gx,grille_origin=list(gp),direction=list(fd)),center_x=x,internal_center_y=y,base_z=z,height=h,knee_height=U['funnel_knee_height'],base_length=bl,top_length=tl,top_shift_x=top_shift,base_width=bw,top_width=tw,base_radius=rb,top_radius=rt,top_drop=U['funnel_top_drop'],grille_height=gh,grille_bottom=U['funnel_grille_bottom']))
 
 # Top-view photo: a flat plate with a widened, aft-projecting middle platform.
 cy=(U['left_funnel_y']+U['right_funnel_y'])/2;span=U['right_funnel_y']-U['left_funnel_y'];x=U['funnel_center_x'];bz=U['connector_z'];bt=B['plate_thickness']

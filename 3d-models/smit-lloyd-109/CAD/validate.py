@@ -99,15 +99,25 @@ for suffix,iy,bw in [('L',u['left_funnel_y'],u['left_funnel_width']),('R',u['rig
  void=cq.Workplane('XY').sphere(2).translate((u['funnel_center_x'],yf,zt-10)).val()
  assert s.intersect(void).Volume()<.001,suffix
  assert abs(byname['14_schoorsteenvoet_'+suffix].BoundingBox().xlen-84)<.001
+ knee_height=u['funnel_knee_height']
  cuts=[]
- for height in (25,60,95):
+ for height in (2,knee_height-2,knee_height+20,105):
   slice_box=cq.Workplane('XY').box(100,50,.08).translate((u['funnel_center_x'],yf,z0+height)).val()
   bounds=s.intersect(slice_box).BoundingBox()
-  cuts.append((bounds.xmin,bounds.xmax))
- low,middle,high=cuts
- assert low[1]-high[1] > 3*(high[0]-low[0]) > 0,(suffix,'missing asymmetric taper',cuts)
- assert middle[1]-high[1] > low[1]-middle[1]+.3,(suffix,'aft profile too straight',cuts)
- funnel_side_profiles.append(dict(side=suffix,sections_mm=[[round(x,3) for x in cut] for cut in cuts]))
+  outboard,inboard=(bounds.ymax,bounds.ymin) if yf>0 else (-bounds.ymin,-bounds.ymax)
+  cuts.append(dict(height=height,aft_x=bounds.xmax,outboard=outboard,inboard=inboard))
+ foot_section,knee_section=cuts[:2]
+ for edge in ('aft_x','outboard'):
+  assert abs(foot_section[edge]-knee_section[edge])<.1,(suffix,edge,'lower wall not vertical',cuts)
+ for cut in cuts:
+  assert abs(cut['inboard']-foot_section['inboard'])<.1,(suffix,'inner wall shifts',cuts)
+  progress=max(0,cut['height']-knee_height)/(u['funnel_height']-knee_height)
+  expected_x=(u['funnel_length']-u['funnel_top_length'])/2-u['funnel_top_shift_x']
+  assert abs(foot_section['aft_x']-cut['aft_x']-progress*expected_x)<.1,(suffix,'aft knee',cut)
+  assert abs(foot_section['outboard']-cut['outboard']-progress*u['funnel_width_taper'])<.1,(suffix,'outboard knee',cut)
+ foot=byname['14_schoorsteenvoet_'+suffix]
+ assert s.distance(foot)<.001 and s.distance(byname['16_dwarsverbinding_met_platform'])<.001,(suffix,'funnel connection gap')
+ funnel_side_profiles.append(dict(side=suffix,knee_height_mm=knee_height,sections=[{k:round(v,3) for k,v in cut.items()} for cut in cuts],foot_and_connector_contact=True))
 beam=byname['16_dwarsverbinding_met_platform'];cy=-(u['left_funnel_y']+u['right_funnel_y'])/2
 # A point near the rear of the widened platform is material; a point above it is empty.
 px=u['funnel_center_x']+co['platform_rear_offset']-3

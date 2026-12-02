@@ -22,12 +22,12 @@
       -91.50000000000003,
       97.5,
       -6.0,
-      195.78125010000005
+      195.7812501
     ],
     "assembly_size": [
       410.00000000000006,
       189.00000000000003,
-      201.78125010000005
+      201.7812501
     ],
     "frame_position_status": "PROVISIONAL X=160; slide fit to actual hull before gluing",
     "status": "Geometry checked; no physical fit or print/slicer layer validation yet",
@@ -738,6 +738,7 @@
           "internal_center_y": -80,
           "base_z": 62,
           "height": 134,
+          "knee_height": 58,
           "base_length": 80,
           "top_length": 54,
           "top_shift_x": -8,
@@ -767,6 +768,7 @@
           "internal_center_y": 72.5,
           "base_z": 62,
           "height": 134,
+          "knee_height": 58,
           "base_length": 80,
           "top_length": 54,
           "top_shift_x": -8,
@@ -1089,16 +1091,16 @@
       "part": "15_schoorsteen_roosters_L",
       "qty": 1,
       "print_mm": [
-        80.333,
-        32.0,
+        80.75,
+        32.6,
         133.781
       ],
-      "volume_cm3": 38.4427,
+      "volume_cm3": 41.2129,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V23: sterker afgerond lengteprofiel aan de achterzijde, smallere top richting boeg. Kap loopt 12 mm af naar achteren. Voet en twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
+      "note": "V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
     },
     {
       "part": "14_schoorsteenvoet_L",
@@ -1119,16 +1121,16 @@
       "part": "15_schoorsteen_roosters_R",
       "qty": 1,
       "print_mm": [
-        80.333,
-        34.0,
+        80.75,
+        34.6,
         133.781
       ],
-      "volume_cm3": 39.4368,
+      "volume_cm3": 42.321,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V23: sterker afgerond lengteprofiel aan de achterzijde, smallere top richting boeg. Kap loopt 12 mm af naar achteren. Voet en twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
+      "note": "V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
     },
     {
       "part": "14_schoorsteenvoet_R",
@@ -1150,10 +1152,10 @@
       "qty": 1,
       "print_mm": [
         24.0,
-        127.649,
+        119.5,
         5.7
       ],
-      "volume_cm3": 5.48,
+      "volume_cm3": 5.223,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,

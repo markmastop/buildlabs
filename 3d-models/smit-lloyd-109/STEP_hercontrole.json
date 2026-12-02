@@ -110,7 +110,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 0.00157008
+      "STEP_STL_volume_difference_fraction": 0.00082393
     },
     {
       "part": "14_schoorsteenvoet_L",
@@ -124,7 +124,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 0.00178758
+      "STEP_STL_volume_difference_fraction": 0.00075926
     },
     {
       "part": "14_schoorsteenvoet_R",
@@ -138,7 +138,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 4.87e-06
+      "STEP_STL_volume_difference_fraction": 5.07e-06
     },
     {
       "part": "20_rooster_bovenhuis_1",
@@ -263,37 +263,65 @@
   "funnel_side_profiles": [
     {
       "side": "L",
-      "sections_mm": [
-        [
-          304.141,
-          379.858
-        ],
-        [
-          306.215,
-          374.58
-        ],
-        [
-          307.197,
-          368.772
-        ]
-      ]
+      "knee_height_mm": 58,
+      "sections": [
+        {
+          "height": 2,
+          "aft_x": 382.0,
+          "outboard": 96.0,
+          "inboard": 64.0
+        },
+        {
+          "height": 56,
+          "aft_x": 382.0,
+          "outboard": 96.0,
+          "inboard": 64.0
+        },
+        {
+          "height": 78,
+          "aft_x": 376.485,
+          "outboard": 93.374,
+          "inboard": 64.0
+        },
+        {
+          "height": 105,
+          "aft_x": 369.024,
+          "outboard": 89.821,
+          "inboard": 64.0
+        }
+      ],
+      "foot_and_connector_contact": true
     },
     {
       "side": "R",
-      "sections_mm": [
-        [
-          304.141,
-          379.994
-        ],
-        [
-          306.215,
-          374.58
-        ],
-        [
-          307.197,
-          368.772
-        ]
-      ]
+      "knee_height_mm": 58,
+      "sections": [
+        {
+          "height": 2,
+          "aft_x": 382.0,
+          "outboard": 89.5,
+          "inboard": 55.5
+        },
+        {
+          "height": 56,
+          "aft_x": 382.0,
+          "outboard": 89.5,
+          "inboard": 55.5
+        },
+        {
+          "height": 78,
+          "aft_x": 376.485,
+          "outboard": 86.874,
+          "inboard": 55.5
+        },
+        {
+          "height": 105,
+          "aft_x": 369.024,
+          "outboard": 83.321,
+          "inboard": 55.5
+        }
+      ],
+      "foot_and_connector_contact": true
     }
   ],
   "side_window_readback": [
