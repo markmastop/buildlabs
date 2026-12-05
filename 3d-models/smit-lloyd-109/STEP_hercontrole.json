@@ -138,7 +138,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 5.07e-06
+      "STEP_STL_volume_difference_fraction": 0.00011176
     },
     {
       "part": "20_rooster_bovenhuis_1",

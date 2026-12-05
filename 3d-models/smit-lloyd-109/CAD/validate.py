@@ -118,12 +118,19 @@ for suffix,iy,bw in [('L',u['left_funnel_y'],u['left_funnel_width']),('R',u['rig
  assert s.distance(foot)<.001 and s.distance(byname['16_dwarsverbinding_met_platform'])<.001,(suffix,'funnel connection gap')
  funnel_side_profiles.append(dict(side=suffix,knee_height_mm=knee_height,sections=[{k:round(v,3) for k,v in cut.items()} for cut in cuts],foot_and_connector_contact=True))
 beam=byname['16_dwarsverbinding_met_platform'];cy=-(u['left_funnel_y']+u['right_funnel_y'])/2
-# A point near the rear of the widened platform is material; a point above it is empty.
-px=u['funnel_center_x']+co['platform_rear_offset']-3
-pr=cq.Workplane('XY').sphere(.3).translate((px,cy,u['connector_z']+co['plate_thickness']/2)).val()
-assert beam.intersect(pr).Volume()>.1
-pr=cq.Workplane('XY').sphere(.3).translate((px,cy,u['connector_z']+co['plate_thickness']+2)).val()
-assert beam.intersect(pr).Volume()<.001
+# Confirm the approved bridge depth, mounting height, arms and rounded aft end.
+beam_bounds=beam.BoundingBox()
+beam_mid_z=u['connector_z']+co['plate_thickness']/2
+assert abs(beam_bounds.xlen-co['platform_depth'])<.001 and abs(beam_bounds.zmin-u['connector_z'])<.001
+for side in [-1,1]:
+ arm_y=cy+side*(co['platform_width']/2+10)
+ arm_section=cq.Workplane('XY').box(70,.02,16).translate((u['funnel_center_x'],arm_y,beam_mid_z)).val()
+ arm_bounds=beam.intersect(arm_section).BoundingBox()
+ assert abs(arm_bounds.xlen-co['arm_width'])<.001 and abs(arm_bounds.zlen-co['plate_thickness'])<.001
+px=beam_bounds.xmax-3
+assert occupied(beam,px,cy,beam_mid_z)
+assert not occupied(beam,px,cy+co['platform_width']/2-2,beam_mid_z)
+assert not occupied(beam,px,cy,u['connector_z']+co['plate_thickness']+2)
 # The original mounting areas still sit on the aft deck. The platforms overhang it.
 platform_spec=u['funnel_platform']
 aft_deck=byname['05_achterdek_achter']

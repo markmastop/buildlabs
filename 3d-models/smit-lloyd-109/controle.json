@@ -784,32 +784,10 @@
       "connector": {
         "flat_plate": true,
         "plate_thickness": 3.2,
-        "planform_platform": [
-          [
-            337,
-            -25.75
-          ],
-          [
-            347.0,
-            -25.75
-          ],
-          [
-            361,
-            -11.75
-          ],
-          [
-            361,
-            4.25
-          ],
-          [
-            347.0,
-            18.25
-          ],
-          [
-            337,
-            18.25
-          ]
-        ]
+        "arm_depth": 17,
+        "platform_width": 45,
+        "platform_depth": 40,
+        "rounded_platform": true
       },
       "status": "Photographic prototype; radii and dimensions not measured"
     },
@@ -1151,16 +1129,16 @@
       "part": "16_dwarsverbinding_met_platform",
       "qty": 1,
       "print_mm": [
-        24.0,
-        119.5,
+        40.0,
+        120.36,
         5.7
       ],
-      "volume_cm3": 5.223,
+      "volume_cm3": 8.6339,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": false,
-      "note": "V8: vlakke plaat met in bovenaanzicht verbreed, naar achter uitstekend middenplatform. Kleine ring met twee schoren. Brede vlakke onderzijde op bed; foto-aannames."
+      "note": "V31: loopstrook 17 mm diep, afgerond middenbordes 45 × 40 mm. Plaat 3,2 mm dik. Vlak op het printbed."
     },
     {
       "part": "20_rooster_bovenhuis_1",

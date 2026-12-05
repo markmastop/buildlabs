@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v30. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v31. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -369,12 +369,22 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
     funnel_outers.append(out.val())
     funnel_records.append(dict(label=label,inner_facet=dict(margin=fm,grille_center_x=gx,grille_origin=list(gp),direction=list(fd)),center_x=x,internal_center_y=y,base_z=z,height=h,knee_height=U['funnel_knee_height'],base_length=bl,top_length=tl,top_shift_x=top_shift,base_width=bw,top_width=tw,base_radius=rb,top_radius=rt,top_drop=U['funnel_top_drop'],grille_height=gh,grille_bottom=U['funnel_grille_bottom']))
 
-# Top-view photo: a flat plate with a widened, aft-projecting middle platform.
+# The two mirrored curves join the rear edge of the arms tangentially.
 cy=(U['left_funnel_y']+U['right_funnel_y'])/2;span=U['right_funnel_y']-U['left_funnel_y'];x=U['funnel_center_x'];bz=U['connector_z'];bt=B['plate_thickness']
-beam=box(B['arm_width'],span,bt,x,cy,bz)
-pp=[(x+B['platform_front_offset'],cy-B['platform_half_span']),(x+B['arm_width']/2,cy-B['platform_half_span']),(x+B['platform_rear_offset'],cy-B['platform_rear_half_width']),(x+B['platform_rear_offset'],cy+B['platform_rear_half_width']),(x+B['arm_width']/2,cy+B['platform_half_span']),(x+B['platform_front_offset'],cy+B['platform_half_span'])]
-platform=poly(pp,bt,bz).edges('|Z').fillet(B['platform_corner_radius'])
-beam=beam.union(platform)
+arm_width=B['arm_width']
+front_x=x-arm_width/2
+shoulder_x=x+arm_width/2
+rear_x=front_x+B['platform_depth']
+half_width=B['platform_width']/2
+shoulder=B['platform_shoulder_inset']
+tip=B['platform_tip_control_half_width']
+platform_outline=(cq.Workplane('XY').moveTo(front_x,cy-half_width)
+    .lineTo(shoulder_x,cy-half_width)
+    .bezier([(shoulder_x,cy-half_width+shoulder),(rear_x,cy-tip),(rear_x,cy)],includeCurrent=True)
+    .bezier([(rear_x,cy+tip),(shoulder_x,cy+half_width-shoulder),(shoulder_x,cy+half_width)],includeCurrent=True)
+    .lineTo(front_x,cy+half_width).close())
+platform=platform_outline.extrude(bt).translate((0,0,bz))
+beam=box(arm_width,span,bt,x,cy,bz).union(platform)
 px=x+B['boss_x_offset'];boss=cq.Workplane('XY').center(px,cy).circle(B['boss_outer_diameter']/2).extrude(B['boss_height']).translate((0,0,bz+bt))
 beam=beam.union(boss)
 for side in [-1,1]:
@@ -382,7 +392,7 @@ for side in [-1,1]:
     beam=beam.union(fin)
 beam=beam.cut(cq.Workplane('XY').center(px,cy).circle(B['boss_inner_diameter']/2).extrude(B['boss_height']+.1).translate((0,0,bz+bt)))
 for ss in funnel_outers:beam=beam.cut(aswp(ss))
-add('16_dwarsverbinding_met_platform',beam,note='V8: vlakke plaat met in bovenaanzicht verbreed, naar achter uitstekend middenplatform. Kleine ring met twee schoren. Brede vlakke onderzijde op bed; foto-aannames.')
+add('16_dwarsverbinding_met_platform',beam,note='V31: loopstrook 17 mm diep, afgerond middenbordes 45 × 40 mm. Plaat 3,2 mm dik. Vlak op het printbed.')
 
 # Five loose upper grilles on the sloping rear face, just above the measured lower deck.
 slope=C['upper_rear_slope_run']/(FZ-Z);norm=math.sqrt(1+slope*slope)
@@ -470,7 +480,7 @@ validation['simplification']=dict(solid_front_windbreak_restored_from='v12',othe
 validation['front_revision']=dict(full_height_groove=True,groove_radius=C['front_center_notch_radius'],groove_backing=C['front_groove_backing'],groove_height=M['front_center_box'][2],railing_gap_width=C['front_railing_gap_width'],railing_gap_bottom=FZ,railing_gap_top=FZ+16,dimensions_status='groove and gap detail sizes are photographic assumptions')
 validation['side_windows']=dict(A=SIDE['A'],B=SIDE['B'],same_layout_confirmed_by_user=False,anchor_one_side_confirmed_by_user=True,lower_count=dict(A=7,B=4),upper_recess_count_per_side=2,lower_joint_distribution=dict(A=[5,2],B=[2,2]),dimension_status='photo estimates, not measured')
 validation['anchor_niche']=dict(**N,cavity_top=Z-T,backing_bottom=N['sill_top']-N['sill_thickness'],frame_flange_clearance=N['sill_top']-N['sill_thickness']-C['frame_flange'][2])
-validation['funnel_revision']=dict(parts=funnel_records,connector=dict(flat_plate=True,plate_thickness=B['plate_thickness'],planform_platform=pp),status='Photographic prototype; radii and dimensions not measured')
+validation['funnel_revision']=dict(parts=funnel_records,connector=dict(flat_plate=True,plate_thickness=B['plate_thickness'],arm_depth=B['arm_width'],platform_width=B['platform_width'],platform_depth=B['platform_depth'],rounded_platform=True),status='Photographic prototype; radii and dimensions not measured')
 validation['left_stair_transition']=stair_record
 validation['aft_shape_revision']=dict(source='referentiefoto\'s echte opbouw (IMG_0297..0299)',flat_block_at_deck_height=True,block_cut_for_stepped_cabinet_from_x=cut_start,details_17_18_19_and_door_restored=True,door_on_straight_back_wall=dict(center_internal_y=dyc,width=A['door_width']),straight_U_back_wall_x=UX,U_corner_radius=C['U_corner_radius'],notch=dict(x=[S['notch_x'],nt],internal_y=[S['notch_y'],rheadinner],corner_radius=C['notch_corner_radius']),arm_inner_taper=dict(start_x=S['taper_x'],left_end_inner_y=S['left_end_inner'],right_end_inner_y=S['right_end_inner']),arm_end_radius=C['end_radius'],front_box_corner_radius=C['front_box_corner_radius'],detail_dimensions='notch, taper and radii from photo ratios or chosen by user; measured v17 dimensions unchanged')
 validation['collisions']=[]
