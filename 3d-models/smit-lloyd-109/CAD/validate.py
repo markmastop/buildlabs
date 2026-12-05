@@ -98,7 +98,6 @@ for suffix,iy,bw in [('L',u['left_funnel_y'],u['left_funnel_width']),('R',u['rig
  z0=62;zt=z0+u['funnel_height'];yf=-iy
  void=cq.Workplane('XY').sphere(2).translate((u['funnel_center_x'],yf,zt-10)).val()
  assert s.intersect(void).Volume()<.001,suffix
- assert abs(byname['14_schoorsteenvoet_'+suffix].BoundingBox().xlen-84)<.001
  knee_height=u['funnel_knee_height']
  cuts=[]
  for height in (2,knee_height-2,knee_height+20,105):
@@ -125,13 +124,31 @@ pr=cq.Workplane('XY').sphere(.3).translate((px,cy,u['connector_z']+co['plate_thi
 assert beam.intersect(pr).Volume()>.1
 pr=cq.Workplane('XY').sphere(.3).translate((px,cy,u['connector_z']+co['plate_thickness']+2)).val()
 assert beam.intersect(pr).Volume()<.001
-# The longer rounded feet must still sit on the existing measured aft-deck parts.
+# The original mounting areas still sit on the aft deck. The platforms overhang it.
+platform_spec=u['funnel_platform']
+aft_deck=byname['05_achterdek_achter']
+deck_end=aft_deck.BoundingBox().xmax
+plate_thickness=u['funnel_flange_height']
+plate_end=deck_end+platform_spec['deck_overhang']
+platform_check_x=(deck_end+plate_end-platform_spec['rear_corner_radius'])/2
+mounting_limit=cq.Workplane('XY').box(500,500,40).translate((platform_spec['start_x']-250,0,p['measured']['aft_deck_height'])).val()
 foot_support=[]
-for suffix in ['L','R']:
+for suffix,y,width in [('L',-u['left_funnel_y'],u['left_funnel_width']),('R',-u['right_funnel_y'],u['right_funnel_width'])]:
  foot=byname['14_schoorsteenvoet_'+suffix]
- support=foot.translate(cq.Vector(0,0,-2)).intersect(byname['05_achterdek_achter']).Volume()/foot.Volume()
+ bb=foot.BoundingBox()
+ mounting_area=foot.intersect(mounting_limit)
+ support=mounting_area.translate(cq.Vector(0,0,-plate_thickness)).intersect(aft_deck).Volume()/mounting_area.Volume()
  assert support>.99,(suffix,support)
- foot_support.append(dict(side=suffix,deck_support_fraction=round(support,8)))
+ assert abs(bb.xmax-plate_end)<.001 and abs(bb.xmin-(u['funnel_center_x']-u['funnel_length']/2-2))<.001
+ assert abs(bb.ylen-(width+2))<.001 and abs(bb.zlen-plate_thickness)<.001
+ assert abs(bb.zmin-aft_deck.BoundingBox().zmax)<.001
+ section=cq.Workplane('XY').box(.02,width+4,10).translate((platform_check_x,y,bb.zmin)).val()
+ platform_width=foot.intersect(section).BoundingBox().ylen
+ assert abs(platform_width-(abs(y)+(width+2)/2-platform_spec['inner_y'][suffix]))<.001
+ assert not occupied(foot,u['funnel_center_x'],y,(bb.zmin+bb.zmax)/2),'funnel foot opening blocked'
+ foot_support.append(dict(side=suffix,mounting_area_deck_support_fraction=round(support,8),
+                          plate_size_mm=[round(value,3) for value in (bb.xlen,bb.ylen,bb.zlen)],
+                          platform_width_mm=round(platform_width,3),aft_deck_overhang_mm=round(bb.xmax-deck_end,3)))
 # Confirm that all new side windows are physical openings after STEP readback.
 nose_radius=c['fore_nose_depth'];nose_segments=c['fore_nose_segments'];half_width=p['measured']['front_width']/2
 nose_points=[

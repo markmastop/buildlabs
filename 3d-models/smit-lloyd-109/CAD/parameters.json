@@ -1,6 +1,6 @@
 {
-  "version": "v29",
-  "status": "Printbaar fotoprototype met spiegelgelijke boegraampjes",
+  "version": "v30",
+  "status": "Printbaar fotoprototype met twee plateaus achter de schoorstenen",
   "measured": {
     "length": 385,
     "front_width": 180,
@@ -110,6 +110,15 @@
     "funnel_inner_grille_top_width": 11.5,
     "funnel_inner_grille_x": 366,
     "funnel_facet_margin": 0.5,
+    "funnel_platform": {
+      "start_x": 360,
+      "deck_overhang": 9,
+      "rear_corner_radius": 4,
+      "inner_y": {
+        "L": 73,
+        "R": 62.5
+      }
+    },
     "funnel_end_grille_bottom_width": 14,
     "funnel_end_grille_top_width": 12,
     "funnel_cap_profile": [
@@ -264,7 +273,8 @@
     "v26: beide boegraampjes zijn 14 × 15 mm in vooraanzicht, met onderkant op Z33. Ze zijn in langsrichting uitgesneden zodat de boegronding de zichtbare breedte niet uitrekt. Het hart aan zijde B blijft ongeveer 70 mm uit het midden; aan zijde A komt het hart op 80 mm om de volle breedte binnen de ronding te houden.",
     "v27: detailfoto 02_ankernis_detail.png toont het raampje in de achterste zijwang van de ankernis. Het raam is 90° gedraaid met het hart in het midden van de nisdiepte (Y78). Maat 8 × 15 mm en onderkant Z33 behouden.",
     "v28: op het gemarkeerde vooraanzicht wijst de eigenaar het rechter boegraampje aan (zijde A). Het hart gaat van 80 naar 55 mm uit de hartlijn. De verplaatsing is geschat met de foto's; opening 14 × 15 mm, onderkant Z33.",
-    "v29: het nieuwe vooraanzicht (foto van 3 december) toont beide boegraampjes op gelijke afstand van de hartlijn. Het hart staat aan beide zijden op 75 mm uit de hartlijn. Dit is een foto-inschatting. De openingen zijn 14 × 15 mm met onderkant op Z33."
+    "v29: het nieuwe vooraanzicht (foto van 3 december) toont beide boegraampjes op gelijke afstand van de hartlijn. Het hart staat aan beide zijden op 75 mm uit de hartlijn. Dit is een foto-inschatting. De openingen zijn 14 × 15 mm met onderkant op Z33.",
+    "v30: beide voetplaten eindigen als een vlak plateau, 12 mm achter de schoorsteen en 9 mm voorbij de dekarm. De plaat is 2 mm dik en heeft achterhoeken R4. In achteraanzicht is het vlak links 28 mm breed en rechts 24 mm. De maten volgen het goedgekeurde proefmodel."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {

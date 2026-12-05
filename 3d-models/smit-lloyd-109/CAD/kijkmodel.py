@@ -109,24 +109,24 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v28', 'v29'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v29', 'v30'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v27=variants.v27.map(p=>('ref' in p)?variants.v28[p.ref]:p);",
-         "variants.v28=variants.v28.map(p=>('ref' in p)?variants.v29[p.ref]:p);"),
-        ('data-variant="v28" aria-pressed="true">V28</button>', 'data-variant="v29" aria-pressed="true">V29</button>'),
-        ('data-variant="v27" aria-pressed="false">Vergelijk v27</button>', 'data-variant="v28" aria-pressed="false">Vergelijk v28</button>'),
-        ("'Vorige versie v27 · boegraampje A verder naar buiten'", "'Vorige versie v28 · boegraampjes op 55 en 70 mm'"),
-        ("'V27 · boegraampje A verder naar buiten'", "'V28 · boegraampjes op 55 en 70 mm'"),
-        ("'Boegraampje aan zijde A dichter bij de hartlijn · voorbeeldromp uitsluitend visueel, niet opgemeten'",
-         "'Spiegelgelijke boegraampjes · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-        ("variant='v28'", "variant='v29'"),
-        ("variant==='v28'", "variant==='v29'"),
-        ('Volledige opbouw v28', 'Volledige opbouw v29'),
-        ('Smit-Lloyd 109 volledig model v28', 'Smit-Lloyd 109 volledig model v29'),
-        ('Smit Lloyd 109 Volledig V28', 'Smit Lloyd 109 Volledig V29'),
-        ('sl109-volledig-v28', 'sl109-volledig-v29'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v2[89]\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v29. Beide boegraampjes staan 75 mm uit de hartlijn. Vergelijk met v28."'),
+        ("variants.v28=variants.v28.map(p=>('ref' in p)?variants.v29[p.ref]:p);",
+         "variants.v29=variants.v29.map(p=>('ref' in p)?variants.v30[p.ref]:p);"),
+        ('data-variant="v29" aria-pressed="true">V29</button>', 'data-variant="v30" aria-pressed="true">V30</button>'),
+        ('data-variant="v28" aria-pressed="false">Vergelijk v28</button>', 'data-variant="v29" aria-pressed="false">Vergelijk v29</button>'),
+        ("'Vorige versie v28 · boegraampjes op 55 en 70 mm'", "'Vorige versie v29 · voetplaten zonder achterplateaus'"),
+        ("'V28 · boegraampjes op 55 en 70 mm'", "'V29 · voetplaten zonder achterplateaus'"),
+        ("'Spiegelgelijke boegraampjes · voorbeeldromp uitsluitend visueel, niet opgemeten'",
+         "'Plateaus achter beide schoorstenen · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
+        ("variant='v29'", "variant='v30'"),
+        ("variant==='v29'", "variant==='v30'"),
+        ('Volledige opbouw v29', 'Volledige opbouw v30'),
+        ('Smit-Lloyd 109 volledig model v29', 'Smit-Lloyd 109 volledig model v30'),
+        ('Smit Lloyd 109 Volledig V29', 'Smit Lloyd 109 Volledig V30'),
+        ('sl109-volledig-v29', 'sl109-volledig-v30'),
+        (re.compile(r'aria-label="Volledige draaibare opbouw v(?:29|30)\.[^"]*"'),
+         'aria-label="Volledige draaibare opbouw v30. Beide schoorsteenvoeten hebben een achterplateau. Vergelijk met v29."'),
     ]
 
 

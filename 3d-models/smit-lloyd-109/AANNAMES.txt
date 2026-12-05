@@ -1,5 +1,6 @@
-ACTIEVE VERSIE: V29
-V29 zet beide boegraampjes op gelijke afstand van de hartlijn.
+ACTIEVE VERSIE: V30
+V30 verlengt beide schoorsteenvoeten met een achterplateau.
+V29 zette beide boegraampjes op gelijke afstand van de hartlijn.
 V28 verplaatste het boegraampje aan zijde A dichter bij de hartlijn.
 V27 zet het nisraampje in de achterste zijwang. V26 maakte beide boegraampjes bijna vierkant in vooraanzicht. V25 corrigeerde beide schoorsteenprofielen met een recht onderstuk en een knik. V24 plaatste het voorste raam op zijde B dichter bij de boeg. V23 paste de onderste raamrijen en beide schoorsteenprofielen aan. V22 verplaatste het voorste raam aan zijde A en de ankernis aan zijde B naar de boeg. V21 maakt de ramen in het onderdekhuis smal en hoog; v20 gaf de schoorstenen een gebogen kap met naad en de vlotnis schuine einden; v19 haalde het SMIT-logo weg; verder gelijk aan v18, dat de vorm van het onderdekhuis aan de echte opbouw aanpaste. Oudere vermeldingen zijn geschiedenis.
 
@@ -113,3 +114,4 @@ V27 zet het nisraampje in de achterste zijwang. V26 maakte beide boegraampjes bi
 - v27: de foto 02_ankernis_detail.png bepaalt de plek van het nisraampje in de achterste zijwang. Hart op Y78, maat 8 × 15 mm, onderkant op Z33.
 - v28: het aangewezen rechter boegraampje in vooraanzicht (zijde A) gaat van 80 naar 55 mm uit de hartlijn. De verplaatsing volgt de markering en de fotoverhoudingen. Opening 14 × 15 mm, onderkant Z33.
 - v29: afgeleid uit de foto van 3 december staan beide boegraampjes op 75 mm uit de hartlijn, aan weerszijden van het midden. Opening 14 × 15 mm, onderkant Z33.
+- v30: goedgekeurd proefmodel met 12 mm plateau achter elke schoorsteen en 9 mm overstek voorbij de dekarm. Links 28 mm en rechts 24 mm breed in achteraanzicht, met 2 mm plaatdikte en achterhoeken R4. Deze fotomaten brengen de totale opbouwlengte op 419 mm.

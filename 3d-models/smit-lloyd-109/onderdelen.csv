@@ -15,9 +15,9 @@ onderdeel,aantal,X_mm,Y_mm,Z_mm,volume_cm3,printstand,in_assemblage,opmerking
 13_windscherm_L,1,67.921,84.0,16.0,3.7644,onderzijde op bed,True,"Vlakke onderrand op bed, tegen stuurhutdakplint lijmen. Breedte aangepast aan 180 mm dak."
 13_windscherm_R,1,67.921,84.0,16.0,3.7644,onderzijde op bed,True,"Vlakke onderrand op bed, tegen stuurhutdakplint lijmen. Breedte aangepast aan 180 mm dak."
 15_schoorsteen_roosters_L,1,80.75,32.6,133.781,41.2129,onderzijde op bed,True,"V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
-14_schoorsteenvoet_L,1,84.0,34.0,2.0,1.0118,onderzijde op bed,True,"V18: afgeronde voetplaat, 84 lang, achteraan binnen ingekort tot binnen de schuine armrand. Zelfde montagecentrum als v7. Vlak op bed; bovenkant voet op Z=62."
+14_schoorsteenvoet_L,1,94.0,34.0,2.0,1.6069,onderzijde op bed,True,"V30: voetplaat met achterplateau, 94 mm lang en 2 mm dik. Plateau steekt 9 mm voorbij de dekarm. Vlak op het printbed."
 15_schoorsteen_roosters_R,1,80.75,34.6,133.781,42.321,onderzijde op bed,True,"V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
-14_schoorsteenvoet_R,1,84.0,36.0,2.0,0.9316,onderzijde op bed,True,"V18: afgeronde voetplaat, 84 lang, achteraan binnen ingekort tot binnen de schuine armrand. Zelfde montagecentrum als v7. Vlak op bed; bovenkant voet op Z=62."
+14_schoorsteenvoet_R,1,94.0,36.0,2.0,1.6393,onderzijde op bed,True,"V30: voetplaat met achterplateau, 94 mm lang en 2 mm dik. Plateau steekt 9 mm voorbij de dekarm. Vlak op het printbed."
 16_dwarsverbinding_met_platform,1,24.0,119.5,5.7,5.223,onderzijde op bed,True,"V8: vlakke plaat met in bovenaanzicht verbreed, naar achter uitstekend middenplatform. Kleine ring met twee schoren. Brede vlakke onderzijde op bed; foto-aannames."
 20_rooster_bovenhuis_1,1,12.0,13.0,0.91,0.1085,voorgeorienteerd; zie opmerking,True,Los rooster; locatie en maat uit fotoprototype aangenomen. Vlakke rug op bed.
 20_rooster_bovenhuis_2,1,12.0,13.0,0.91,0.1085,voorgeorienteerd; zie opmerking,True,Los rooster; locatie en maat uit fotoprototype aangenomen. Vlakke rug op bed.

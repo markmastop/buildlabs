@@ -117,7 +117,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 0.00048008
+      "STEP_STL_volume_difference_fraction": 0.00013985
     },
     {
       "part": "15_schoorsteen_roosters_R",
@@ -131,7 +131,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 0.00061497
+      "STEP_STL_volume_difference_fraction": 0.0001633
     },
     {
       "part": "16_dwarsverbinding_met_platform",
@@ -254,11 +254,25 @@
   "funnel_foot_support": [
     {
       "side": "L",
-      "deck_support_fraction": 1.0
+      "mounting_area_deck_support_fraction": 1.0,
+      "plate_size_mm": [
+        94.0,
+        34.0,
+        2.0
+      ],
+      "platform_width_mm": 24.0,
+      "aft_deck_overhang_mm": 9.0
     },
     {
       "side": "R",
-      "deck_support_fraction": 1.0
+      "mounting_area_deck_support_fraction": 1.0,
+      "plate_size_mm": [
+        94.0,
+        36.0,
+        2.0
+      ],
+      "platform_width_mm": 28.0,
+      "aft_deck_overhang_mm": 9.0
     }
   ],
   "funnel_side_profiles": [

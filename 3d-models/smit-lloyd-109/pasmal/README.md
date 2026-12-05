@@ -6,6 +6,7 @@ knikken, de inkeping, de rechte U-bodem en de schuine, afgeronde armuiteinden
 van v18. De naad tussen de
 helften ligt op dezelfde plek als de naad tussen de onderdekhuisdelen 02 en 03.
 Gebruik de mal om de ruimte op het dek en de plaats van de opbouw te beoordelen.
+Houd achter de dekarmen rekening met 9 mm overstek voor de v30-schoorsteenplateaus.
 
 | Printbestand | Buitenmaten |
 | --- | --- |

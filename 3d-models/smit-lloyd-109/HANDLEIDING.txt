@@ -1,4 +1,11 @@
-SMIT-LLOYD 109 — V29 / PRINTBAAR FOTOPROTOTYPE
+SMIT-LLOYD 109 — V30 / PRINTBAAR FOTOPROTOTYPE
+
+V30 — TWEE PLATEAUS ACHTER DE SCHOORSTENEN
+De nieuwe voetplaten 14 zijn 94 mm lang en 2 mm dik. De plateauvlakken
+steken 12 mm achter de schoorsteen en 9 mm voorbij de dekarm uit.
+In achteraanzicht is het vlak links 28 mm breed (deel 14 R) en rechts
+24 mm (deel 14 L). De achterhoeken hebben radius 4 mm. Leg de delen
+vlak op het printbed en richt de plateauvlakken naar het hek bij montage.
 
 V29 — SPIEGELGELIJKE BOEGRAAMPJES
 Beide boegraampjes staan 75 mm uit de hartlijn, gemeten tot het hart van
@@ -64,11 +71,11 @@ de vorm van het onderdekhuis. De gemeten maten uit v17 blijven gelden.
 - De binnenkant van beide armen loopt over de laatste 40 mm schuin naar buiten:
   smalle arm 10 mm, brede arm 7 mm.
 - Armuiteinden R8 (was R5); staande hoeken van beide voorblokken R6 (was R2).
-- Schoorstenen 15 en voetplaten 14 blijven 0,5 mm binnen de schuine armrand:
-  achteraan binnen een vlak facet met dezelfde wand; binnenrooster op dat facet.
+- De schuine armrand bepaalt het binnenfacet van schoorstenen 15 en het
+  montagevlak van voetplaten 14. Sinds v30 steken de plateaus achter de armen uit.
 Inkeping, schuine armuiteinden en stralen zijn foto-inschattingen, niet gemeten.
 De dekmal in pasmal/ volgt dezelfde voetafdruk.
-De kijkversie biedt V29 / Vergelijk v28 vanuit dezelfde kijkrichting.
+De kijkversie biedt V30 / Vergelijk v29 vanuit dezelfde kijkrichting.
 
 STUURHUT (SINDS V17)
 De goedgekeurde proefmaten zijn in CAD verwerkt:
@@ -106,7 +113,7 @@ De huidige totaalmaten staan in controle.json: dit model heeft geen hoofdmast.
 Het bovenwerk wordt niet zomaar herschaald om een onbevestigde schatting te halen.
 
 BESTANDEN
-31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v29_assemblage.step
+31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v30_assemblage.step
 met 27 gemonteerde solids. onderdelen.csv geeft aantallen, afmetingen en printstand.
 Print 22 en 23 elk viermaal: 35 noodzakelijke prints inclusief deze lijmstrips;
 met pasproef 00 en optionele vloer 21 in totaal 37 prints.
@@ -169,11 +176,11 @@ open ramen, rechte deurstijlen, schuine hoekraamstijlen, ronding, eenzijdige
 ankernis, verdubbelde nisdieptes, 55 x 90 x 136 stuurhutproporties, ruimte tot het pasframe,
 en sinds v18 het vlakke blok met uitsparing voor trap en kast, de open inkepingsstrook,
 de rechte U met deur, kasten 18/19 tegen de achterwand, de schuine armuiteinden,
-de R8- en R6-hoeken en schoorsteenvoeten die volledig op het dek liggen.
+de R8- en R6-hoeken, de ondersteuning van de schoorsteenvoeten en de plateau-overstekken.
 Zie controle.json en STEP_hercontrole.json. SHA256SUMS.txt bewaakt de bestanden.
 Geen fysieke print/pasproef uitgevoerd en geen laagcontrole in Bambu Studio.
 Controleer de laagweergave voor een volledige print; begin met de pasproef.
 
 Referentiefoto's zijn meegeleverd voor de eigen vergelijking. Oudere
 VERSCHILLEN-bestanden beschrijven de geschiedenis; dit document en de actuele
-parameters beschrijven v29. Niet alle vroegere details zijn nog aanwezig.
+parameters beschrijven v30. Niet alle vroegere details zijn nog aanwezig.

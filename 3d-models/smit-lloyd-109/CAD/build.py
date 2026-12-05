@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v29. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v30. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -281,9 +281,10 @@ def grille_masks(wb,wt,h):
     return footprint,rails
 
 funnel_outers=[];funnel_records=[]
-# V18: the arm ends taper inward, so funnel and foot stay inside the deck outline
-# (inset by a small margin). The cut becomes a flat inner facet with the same wall.
+# The tapered arm edges define the inner facets of the funnels and their mounting feet.
+# The aft platforms extend beyond the deck from the original foot plates.
 fm=U['funnel_facet_margin']
+platform_spec=U['funnel_platform']
 def inside_deck(inset):return wire_solid(offset_wire(outline,inset),400).translate((0,0,-50))
 def facet_frame(sign):
     a=(S['taper_x'],S['yiL'] if sign<0 else S['rheadinner']);b=(L,S['left_end_inner'] if sign<0 else S['right_end_inner'])
@@ -354,8 +355,17 @@ for sign,label,y,bw in [(-1,'L',U['left_funnel_y'],U['left_funnel_width']),(1,'R
     add('15_schoorsteen_roosters_'+label,funnel,note='V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed.')
     flange_radius=(bw+2)/2-U['funnel_flange_radius_margin']
     flange=rounded(bl+4,bw+2,U['funnel_flange_height'],x,y,Z,flange_radius).intersect(inside_deck(fm))
+    start_x=platform_spec['start_x']
+    end_x=L+platform_spec['deck_overhang']
+    start_inner_y=fa[1]+fd[1]/fd[0]*(start_x-fa[0])+sign*fm
+    end_inner_y=sign*platform_spec['inner_y'][label]
+    outer_y=y+sign*(bw+2)/2
+    platform_points=[(start_x,start_inner_y),(L,end_inner_y),(end_x,end_inner_y),
+                     (end_x,outer_y),(start_x,outer_y)]
+    aft_platform=poly(platform_points,U['funnel_flange_height'],Z).edges('|Z and >X').fillet(platform_spec['rear_corner_radius'])
+    flange=flange.union(aft_platform)
     flange=flange.cut(rounded(bl-2*fw,bw-2*fw,U['funnel_flange_height']+2,x,y,Z-1,rb-fw).intersect(inside_deck(fm+fw)))
-    add('14_schoorsteenvoet_'+label,flange,note='V18: afgeronde voetplaat, 84 lang, achteraan binnen ingekort tot binnen de schuine armrand. Zelfde montagecentrum als v7. Vlak op bed; bovenkant voet op Z=62.')
+    add('14_schoorsteenvoet_'+label,flange,note='V30: voetplaat met achterplateau, 94 mm lang en 2 mm dik. Plateau steekt 9 mm voorbij de dekarm. Vlak op het printbed.')
     funnel_outers.append(out.val())
     funnel_records.append(dict(label=label,inner_facet=dict(margin=fm,grille_center_x=gx,grille_origin=list(gp),direction=list(fd)),center_x=x,internal_center_y=y,base_z=z,height=h,knee_height=U['funnel_knee_height'],base_length=bl,top_length=tl,top_shift_x=top_shift,base_width=bw,top_width=tw,base_radius=rb,top_radius=rt,top_drop=U['funnel_top_drop'],grille_height=gh,grille_bottom=U['funnel_grille_bottom']))
 

@@ -4,9 +4,14 @@ Printbare bovenbouw voor een RC-model van de Smit-Lloyd 109, gereconstrueerd
 uit foto's en eigen metingen. De opbouw past met een los pasframe in de
 dekopening van een bestaande romp en blijft afneembaar.
 
-Status: versie 29, printbaar prototype. Geometrie digitaal gecontroleerd
+Status: versie 30, printbaar prototype. Geometrie digitaal gecontroleerd
 (gesloten meshes, STEP opnieuw ingelezen, botsingen, symmetrie); nog geen
 fysieke pasproef of laagcontrole in Bambu Studio.
+
+V30 verlengt beide schoorsteenvoeten tot een plateau. Elk plateau steekt
+12 mm achter de schoorsteen en 9 mm voorbij de dekarm uit. Vanaf het hek
+gezien is het plateau links 28 mm breed en rechts 24 mm. De platen zijn
+2 mm dik, met achterhoeken R4.
 
 V29 zet beide boegraampjes spiegelgelijk, met het hart aan elke kant op
 75 mm uit de hartlijn. De afstand is geschat aan de hand van de foto van
@@ -78,14 +83,15 @@ blijven gelden:
 ## Openen
 
 - [`index.html`](index.html): overzicht met 3D-model, maten, downloads en checklist.
-- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v29, vergelijken met v28).
+- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v30, vergelijken met v29).
 - [`HANDLEIDING.txt`](HANDLEIDING.txt): printen en montage, stap voor stap.
 
 ## Maten
 
 Gemeten: onderbouwlengte 385 mm, voordekbreedte 180 mm, voordeklengte 163 mm,
 dekhoogtes 60 en 86 mm, U-opening 80 × 115 mm, dekopening romp 205 × 153 mm.
-Totale opbouw ca. 410 × 189 × 202 mm. Stuurhut, ramen, schoorstenen en
+Totale opbouw ca. 419 × 189 × 202 mm, inclusief plateaus en insteekrand.
+De vlakke dekmal volgt de voetafdruk van 410 × 189 mm. Stuurhut, ramen, schoorstenen en
 roosters zijn fotoreconstructies, geen bewezen schaalmaten.
 Details: [`meetmaten.csv`](meetmaten.csv), [`AANNAMES.txt`](AANNAMES.txt),
 [`controle.json`](controle.json).
@@ -96,13 +102,13 @@ Details: [`meetmaten.csv`](meetmaten.csv), [`AANNAMES.txt`](AANNAMES.txt),
 |---|---|
 | `CAD/` | Bewerkbare bron: `build.py` met `parameters.json` en `metingen.json`; `voetafdruk.py` (omtrek onderdekhuis, ook voor de dekmal), `validate.py` (controles), `maataanzichten.py` en `kijkmodel.py` (tekeningen en kijkmodellen) |
 | `inputs/` | Nodig om de CAD opnieuw te bouwen (v4-bron) |
-| `STEP/` | 30 losse delen + `SL109_v29_assemblage.step` |
+| `STEP/` | 30 losse delen + `SL109_v30_assemblage.step` |
 | `STL/` | 30 printbestanden; `onderdelen.csv` geeft aantal, maat en printstand |
 | `pasmal/` | Pasproeven voor dekopening, buitenmaat en stuurhuthoogte |
 | `referentie_*/` | Foto's per detail, gebruikt bij de reconstructie |
-| `SHA256SUMS.txt` | Controlesommen van het v29-printpakket |
+| `SHA256SUMS.txt` | Controlesommen van het v30-printpakket |
 
-Het volledige printpakket (`Smit-Lloyd-109_v29_printpakket.zip`)
+Het volledige printpakket (`Smit-Lloyd-109_v30_printpakket.zip`)
 bevat dezelfde STL- en STEP-bestanden en blijft buiten Git; verspreid het via
 GitHub Releases als dat nodig is.
 
@@ -115,7 +121,7 @@ GitHub Releases als dat nodig is.
 
 ## Maatcontrole
 
-[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v29.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v29.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
+[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v30.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v30.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
 
 ## Visuele voorbeeldromp
 
