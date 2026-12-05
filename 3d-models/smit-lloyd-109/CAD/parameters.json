@@ -1,6 +1,6 @@
 {
-  "version": "v28",
-  "status": "Printbaar fotoprototype met het boegraampje aan zijde A dichter bij de hartlijn",
+  "version": "v29",
+  "status": "Printbaar fotoprototype met spiegelgelijke boegraampjes",
   "measured": {
     "length": 385,
     "front_width": 180,
@@ -263,7 +263,8 @@
     "v25: de nieuwe foto’s en het achteraanzicht tonen een recht onderstuk en een knik. De knik ligt 58 mm boven de schoorsteenvoet. Daarboven loopt de buitenwand 10 mm naar binnen en de achterrand richting boeg. De wand aan de mastzijde blijft verticaal. Knikhoogte is een foto-inschatting.",
     "v26: beide boegraampjes zijn 14 × 15 mm in vooraanzicht, met onderkant op Z33. Ze zijn in langsrichting uitgesneden zodat de boegronding de zichtbare breedte niet uitrekt. Het hart aan zijde B blijft ongeveer 70 mm uit het midden; aan zijde A komt het hart op 80 mm om de volle breedte binnen de ronding te houden.",
     "v27: detailfoto 02_ankernis_detail.png toont het raampje in de achterste zijwang van de ankernis. Het raam is 90° gedraaid met het hart in het midden van de nisdiepte (Y78). Maat 8 × 15 mm en onderkant Z33 behouden.",
-    "v28: op het gemarkeerde vooraanzicht wijst de eigenaar het rechter boegraampje aan (zijde A). Het hart gaat van 80 naar 55 mm uit de hartlijn. De verplaatsing is geschat met de foto's; opening 14 × 15 mm, onderkant Z33."
+    "v28: op het gemarkeerde vooraanzicht wijst de eigenaar het rechter boegraampje aan (zijde A). Het hart gaat van 80 naar 55 mm uit de hartlijn. De verplaatsing is geschat met de foto's; opening 14 × 15 mm, onderkant Z33.",
+    "v29: het nieuwe vooraanzicht (foto van 3 december) toont beide boegraampjes op gelijke afstand van de hartlijn. Het hart staat aan beide zijden op 75 mm uit de hartlijn. Dit is een foto-inschatting. De openingen zijn 14 × 15 mm met onderkant op Z33."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
@@ -390,7 +391,7 @@
         }
       ],
       "fore_window": {
-        "center_y": 55,
+        "center_y": 75,
         "width": 14,
         "height": 15,
         "bottom": 33,
@@ -444,7 +445,7 @@
         }
       ],
       "fore_window": {
-        "center_y": 70,
+        "center_y": 75,
         "width": 14,
         "height": 15,
         "bottom": 33,

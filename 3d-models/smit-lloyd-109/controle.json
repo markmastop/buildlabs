@@ -615,7 +615,7 @@
           }
         ],
         "fore_window": {
-          "center_y": 55,
+          "center_y": 75,
           "width": 14,
           "height": 15,
           "bottom": 33,
@@ -669,7 +669,7 @@
           }
         ],
         "fore_window": {
-          "center_y": 70,
+          "center_y": 75,
           "width": 14,
           "height": 15,
           "bottom": 33,
@@ -870,12 +870,12 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 67.3995,
+      "volume_cm3": 67.3153,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V28: boegraampje aan zijde A staat 55 mm uit de hartlijn. Boegraampjes 14 × 15 mm in vooraanzicht. Rechtop printen."
+      "note": "V29: beide boegraampjes staan 75 mm uit de hartlijn en zijn 14 × 15 mm in vooraanzicht. Rechtop printen."
     },
     {
       "part": "03_onderdekhuis_achter",

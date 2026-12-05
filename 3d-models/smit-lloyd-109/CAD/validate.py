@@ -143,6 +143,7 @@ def outer_wall_y(x):
   return next(ya+(yb-ya)*(x-xa)/(xb-xa) for (xa,ya),(xb,yb) in zip(nose_points,nose_points[1:]) if xa<=x<=xb)
  return half_width-max(0,x-163)*2.5/107
 
+assert p['sides']['A']['fore_window']==p['sides']['B']['fore_window'],'bow windows not mirrored'
 side_report=[]
 for label in ['A','B']:
  cfg=p['sides'][label];sign=cfg['internal_sign']
@@ -338,6 +339,7 @@ rep['funnel_foot_support']=foot_support
 rep['funnel_side_profiles']=funnel_side_profiles
 rep['side_window_readback']=side_report
 rep['checks']['both_bow_windows_clear_in_front_projection']=True
+rep['checks']['both_bow_windows_mirrored_in_front_projection']=True
 rep['checks']['upper_recesses_closed_with_sloping_returns']=True
 rep['checks']['front_groove_full_height_and_closed_backing']=True
 rep['checks']['front_railing_gap_clear_between_both_cheeks']=True

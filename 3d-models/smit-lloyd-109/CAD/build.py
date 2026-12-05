@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v28. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v29. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -123,7 +123,7 @@ shell=shell.union(blank).cut(void)
 win=N['window']
 niche_window=box(nw+4,win['width'],win['height'],nx1+nw/2,ns*win['center_y'],win['bottom']).edges('|X').fillet(win['corner_radius'])
 shell=shell.cut(niche_window)
-add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V28: boegraampje aan zijde A staat 55 mm uit de hartlijn. Boegraampjes 14 × 15 mm in vooraanzicht. Rechtop printen.')
+add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V29: beide boegraampjes staan 75 mm uit de hartlijn en zijn 14 × 15 mm in vooraanzicht. Rechtop printen.')
 add('03_onderdekhuis_achter',clip(shell_baseline,SPLIT,L+1),base=True,note='V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen.')
 
 # Fitting ring, independent of the house. Its flange is inside the lower house (Z 0..2), insertion Z -6..0.

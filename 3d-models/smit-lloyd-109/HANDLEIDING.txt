@@ -1,4 +1,8 @@
-SMIT-LLOYD 109 — V28 / PRINTBAAR FOTOPROTOTYPE
+SMIT-LLOYD 109 — V29 / PRINTBAAR FOTOPROTOTYPE
+
+V29 — SPIEGELGELIJKE BOEGRAAMPJES
+Beide boegraampjes staan 75 mm uit de hartlijn, gemeten tot het hart van
+de opening. Maat 14 x 15 mm, onderkant Z33.
 
 V28 — BOEGRAAMPJE A DICHTER BIJ DE HARTLIJN
 Het rechter boegraampje in vooraanzicht is 25 mm naar binnen verplaatst.
@@ -64,7 +68,7 @@ de vorm van het onderdekhuis. De gemeten maten uit v17 blijven gelden.
   achteraan binnen een vlak facet met dezelfde wand; binnenrooster op dat facet.
 Inkeping, schuine armuiteinden en stralen zijn foto-inschattingen, niet gemeten.
 De dekmal in pasmal/ volgt dezelfde voetafdruk.
-De kijkversie biedt V28 / Vergelijk v27 vanuit dezelfde kijkrichting.
+De kijkversie biedt V29 / Vergelijk v28 vanuit dezelfde kijkrichting.
 
 STUURHUT (SINDS V17)
 De goedgekeurde proefmaten zijn in CAD verwerkt:
@@ -102,7 +106,7 @@ De huidige totaalmaten staan in controle.json: dit model heeft geen hoofdmast.
 Het bovenwerk wordt niet zomaar herschaald om een onbevestigde schatting te halen.
 
 BESTANDEN
-31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v28_assemblage.step
+31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v29_assemblage.step
 met 27 gemonteerde solids. onderdelen.csv geeft aantallen, afmetingen en printstand.
 Print 22 en 23 elk viermaal: 35 noodzakelijke prints inclusief deze lijmstrips;
 met pasproef 00 en optionele vloer 21 in totaal 37 prints.
@@ -172,4 +176,4 @@ Controleer de laagweergave voor een volledige print; begin met de pasproef.
 
 Referentiefoto's zijn meegeleverd voor de eigen vergelijking. Oudere
 VERSCHILLEN-bestanden beschrijven de geschiedenis; dit document en de actuele
-parameters beschrijven v28. Niet alle vroegere details zijn nog aanwezig.
+parameters beschrijven v29. Niet alle vroegere details zijn nog aanwezig.
