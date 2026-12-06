@@ -6,7 +6,7 @@ if (new URLSearchParams(location.search).has('kaart')) {
 function startKaartrotatie(canvas, onRotate) {
   const viewer = canvas.parentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let rotating = !motion.matches;
+  let rotating = false;
   let visible = false;
   const button = document.createElement('button');
   button.type = 'button';
@@ -29,8 +29,7 @@ function startKaartrotatie(canvas, onRotate) {
   canvas.addEventListener('wheel', pause, { passive: true });
   canvas.addEventListener('keydown', pause);
   motion.addEventListener('change', () => {
-    rotating = !motion.matches;
-    update();
+    if (motion.matches) pause();
   });
   viewer.append(button);
   new IntersectionObserver(([entry]) => {
