@@ -20,18 +20,20 @@ function voegModelzoomToe(controls, camera, canvas, herstel) {
     controls.dispatchEvent({ type: 'end' });
   }
 
-  for (const [label, actie] of [
-    ['− Verkleinen', () => zoom(1 / 1.2)],
-    ['+ Vergroten', () => zoom(1.2)],
-    ['Herstel weergave', herstel],
+  for (const [tekst, label, actie] of [
+    ['−', 'Verkleinen', () => zoom(1 / 1.2)],
+    ['+', 'Vergroten', () => zoom(1.2)],
+    ['Herstel weergave', 'Herstel weergave', herstel],
   ]) {
     const knop = document.createElement('button');
     knop.type = 'button';
-    knop.textContent = label;
+    knop.textContent = tekst;
+    knop.setAttribute('aria-label', label);
+    knop.title = label;
     knop.addEventListener('click', actie);
     groep.append(knop);
   }
-  canvas.parentElement.after(groep);
+  canvas.parentElement.append(groep);
 
   canvas.addEventListener('wheel', event => {
     // De standaardwielbediening van OrbitControls zou ook gewoon scrollen onderscheppen.

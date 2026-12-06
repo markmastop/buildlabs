@@ -2023,6 +2023,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   #sl109-volledig-v31 .sl-heading {display:flex;flex-direction:column;gap:calc(var(--font-size-base)*.25);padding-right:90px;}
   #sl109-volledig-v31 .sl-stage {position:relative;height:clamp(310px,67vw,490px);width:100%;}
   #sl109-volledig-v31 canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab;}
+  #sl109-volledig-v31 .sl-model-zoom { position:absolute; z-index:1; inset-block-start:10px; inset-inline-end:10px; max-inline-size:calc(100% - 20px); display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+  #sl109-volledig-v31 .sl-model-zoom .btn { min-inline-size:44px; min-block-size:44px; padding:6px 12px; }
   #sl109-volledig-v31 canvas:active {cursor:grabbing;}
   #sl109-volledig-v31 .sl-error {position:absolute;inset:40% 10% auto;text-align:center;color:var(--foreground);}
   #sl109-volledig-v31 .sl-caption {margin-top:calc(var(--font-size-base)*.65);}
@@ -2219,22 +2221,24 @@ html&gt;body{padding:0}&lt;/style&gt;
   }, { passive: false });
   if (!isKaart) {
     const groep = document.createElement(&#x27;div&#x27;);
-    groep.className = &#x27;viz-controls&#x27;;
+    groep.className = &#x27;sl-model-zoom&#x27;;
     groep.setAttribute(&#x27;role&#x27;, &#x27;group&#x27;);
     groep.setAttribute(&#x27;aria-label&#x27;, &#x27;Modelzoom&#x27;);
-    for (const [label, actie] of [
-      [&#x27;− Verkleinen&#x27;, () =&gt; veranderZoom(1 / 1.2)],
-      [&#x27;+ Vergroten&#x27;, () =&gt; veranderZoom(1.2)],
-      [&#x27;Herstel weergave&#x27;, () =&gt; root.querySelector(&#x27;[data-view=&quot;total&quot;]&#x27;).click()],
+    for (const [tekst, label, actie] of [
+      [&#x27;−&#x27;, &#x27;Verkleinen&#x27;, () =&gt; veranderZoom(1 / 1.2)],
+      [&#x27;+&#x27;, &#x27;Vergroten&#x27;, () =&gt; veranderZoom(1.2)],
+      [&#x27;Herstel weergave&#x27;, &#x27;Herstel weergave&#x27;, () =&gt; root.querySelector(&#x27;[data-view=&quot;total&quot;]&#x27;).click()],
     ]) {
       const knop = document.createElement(&#x27;button&#x27;);
       knop.type = &#x27;button&#x27;;
       knop.className = &#x27;btn&#x27;;
-      knop.textContent = label;
+      knop.textContent = tekst;
+      knop.setAttribute(&#x27;aria-label&#x27;, label);
+      knop.title = label;
       knop.addEventListener(&#x27;click&#x27;, actie);
       groep.append(knop);
     }
-    canvas.parentElement.after(groep);
+    canvas.parentElement.append(groep);
   }
   root.querySelectorAll(&#x27;[data-view]&#x27;).forEach(button=&gt;button.addEventListener(&#x27;click&#x27;,()=&gt;{
     const mode=button.dataset.view;
