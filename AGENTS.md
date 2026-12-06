@@ -94,6 +94,12 @@ eigen kleuren, lettertypen of knopstijlen.
   accentwoord in `<span>` (`--hull`) en een `.lede`. Daarna eventueel een
   `.note` met de belangrijkste links, dan het model of beeld, de `.specs`-strook
   en de secties met een `<h2>` in Saira.
+- **Introbreedte:** laat `.lede` de volledige breedte van de inhoudskolom
+  volgen, zodat de linkerrand en rechterrand van het tekstblok aansluiten op
+  de panelen en het kijkvlak eronder. Houd de tekst links uitgelijnd en laat
+  regels natuurlijk afbreken. Bij een bestaand tweekolomsblok met een afbeelding
+  gebruikt de intro de volle breedte van de eigen kolom en op telefoonbreedte
+  de volle breedte van de gestapelde indeling. Dit geldt ook voor de startpagina.
 - **Kijkvlak:** model of beeld in `.viewer` (achtergrond `--stage`, rand
   `--rule`, hoek 6 px) met een mono-hint onderin, bijvoorbeeld
   "slepen = draaien · scrollen = zoomen".
