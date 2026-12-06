@@ -2061,7 +2061,39 @@ html>body{padding:0}</style>
   });
   function endPointer(e){pointers.delete(e.pointerId);lastDistance=0;save();}
   canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
-  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.6,5);requestDraw();clearTimeout(saveTimer);saveTimer=setTimeout(save,250);},{passive:false});
+  const isKaart = document.documentElement.classList.contains('kaart');
+  function veranderZoom(factor) {
+    zoom = clamp(zoom * factor, .6, 5);
+    requestDraw();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 250);
+  }
+  canvas.addEventListener('wheel', event => {
+    if (!isKaart && !(event.ctrlKey || event.metaKey)) return;
+    if (!event.deltaY) return;
+    event.preventDefault();
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1);
+    veranderZoom(Math.exp(-Math.max(-120, Math.min(120, pixels)) * .002));
+  }, { passive: false });
+  if (!isKaart) {
+    const groep = document.createElement('div');
+    groep.className = 'viz-controls';
+    groep.setAttribute('role', 'group');
+    groep.setAttribute('aria-label', 'Modelzoom');
+    for (const [label, actie] of [
+      ['− Verkleinen', () => veranderZoom(1 / 1.2)],
+      ['+ Vergroten', () => veranderZoom(1.2)],
+      ['Herstel weergave', () => root.querySelector('[data-view="total"]').click()],
+    ]) {
+      const knop = document.createElement('button');
+      knop.type = 'button';
+      knop.className = 'btn';
+      knop.textContent = label;
+      knop.addEventListener('click', actie);
+      groep.append(knop);
+    }
+    canvas.parentElement.after(groep);
+  }
   root.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
     const mode=button.dataset.view;
     sideView=mode==='side-a'?'A':mode==='side-b'?'B':'overzicht';

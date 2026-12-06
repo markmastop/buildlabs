@@ -1,0 +1,12 @@
+.model-zoom { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.model-zoom button {
+  padding: 7px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--sheet);
+  font: 500 14px var(--body);
+  cursor: pointer;
+}
+.model-zoom button:hover { border-color: var(--polar); }
+.model-zoom button:focus-visible { outline: 2px solid var(--polar); outline-offset: 2px; }

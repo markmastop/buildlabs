@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<link rel="stylesheet" href="../model-zoom.css">
+<script src="../model-zoom.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Citroën Acadiane RC · M-05</title>
@@ -84,7 +86,7 @@ a { color: var(--polar); }
   <section class="model" aria-label="3D-kijker">
     <div class="viewer">
       <canvas id="stage" aria-label="3D-model van de Acadiane en het M-05-chassis" hidden></canvas>
-      <div class="hint" id="hint" hidden>slepen = draaien · knijpen/scrollen = zoomen</div>
+      <div class="hint" id="hint" hidden>slepen = draaien · knijpen of Ctrl/⌘ + scrollen = zoomen</div>
       <p id="viewer-status" role="status">3D-model laden…</p>
       <noscript>Schakel JavaScript in om het 3D-model te bekijken.</noscript>
     </div>
@@ -995,6 +997,7 @@ a { color: var(--polar); }
   setLayer('samen');
   new ResizeObserver(resize).observe(canvas);
   controls.addEventListener('change', render);
+  if (!preview && controls) voegModelzoomToe(controls, camera, canvas, () => setView('schuin'));
   if (preview) {
     controls.autoRotateSpeed = 1.5;
     const zichtbaar = startKaartrotatie(canvas, on => { controls.autoRotate = on; });

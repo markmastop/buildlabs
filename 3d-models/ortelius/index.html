@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<link rel="stylesheet" href="../model-zoom.css">
+<script src="../model-zoom.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ortelius RC</title>
@@ -97,7 +99,7 @@ li:has(input:checked) .name { text-decoration: line-through; color: var(--muted)
   <section style="display:grid;gap:12px">
     <div class="viewer">
       <canvas id="stage" aria-label="Draaibaar 3D-model van de Ortelius"></canvas>
-      <div class="hint">slepen = draaien · knijpen/scrollen = zoomen</div>
+      <div class="hint">slepen = draaien · knijpen of Ctrl/⌘ + scrollen = zoomen</div>
     </div>
     <div class="controls views" role="group" aria-label="Vaste aanzichten">
       <button data-view="three" aria-pressed="true">Driekwart</button>
@@ -1300,6 +1302,7 @@ li:has(input:checked) .name { text-decoration: line-through; color: var(--muted)
     camera.aspect = w / h; camera.updateProjectionMatrix(); if(activeView)positionView();
   }
   new ResizeObserver(resize).observe(cv.parentElement); resize();
+  if (!kaart) voegModelzoomToe(controls, camera, cv, () => document.querySelector('[data-view=three]').click());
   if(new URLSearchParams(location.search).get('rc')==='1')rcButton.click();
   if(new URLSearchParams(location.search).get('helis')==='hangar')heliButton.click();
 

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<link rel="stylesheet" href="../model-zoom.css">
+<script src="../model-zoom.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oasis of the Seas · RC-ontwerp | Build Labs</title>
@@ -92,7 +94,6 @@ footer { font-size: 14px; }
     <button data-view="drive" aria-pressed="false">Aandrijving</button>
     <button data-view="print" aria-pressed="false">Rompsegmenten</button>
   </div>
-  <button id="reset" type="button">Herstel camera</button>
   <button id="export" type="button" disabled>Download GLB</button>
 </div>
 <div class="viewer stage waterachtergrond" id="stage" role="region" aria-label="3D-model van het cruiseschip"><p id="status" role="status">3D-model laden. Internetverbinding vereist voor three.js.</p></div>
@@ -400,7 +401,7 @@ function select(view){
 for(const button of document.querySelectorAll('[data-view]')){
   button.addEventListener('click',()=>select(button.dataset.view));
 }
-byId('reset').addEventListener('click',reset);
+if (!kaart) voegModelzoomToe(controls, camera, renderer.domElement, reset);
 byId('draft').addEventListener('input',updateWater);
 byId('show-water').addEventListener('change',updateWater);
 byId('export').addEventListener('click',async()=>{

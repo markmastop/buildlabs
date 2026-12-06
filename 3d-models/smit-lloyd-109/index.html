@@ -1626,7 +1626,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 #sl109-volledig-v31 .sl-heading { display:none !important; }
 #sl109-volledig-v31 .sl-stage { background:linear-gradient(180deg, var(--stage-top), var(--stage-bottom));
   border:1px solid var(--rule); border-radius:6px; overflow:hidden; }
-#sl109-volledig-v31 .sl-stage::after { content:&quot;slepen = draaien · scrollen = zoomen&quot;; position:absolute; left:12px; bottom:10px;
+#sl109-volledig-v31 .sl-stage::after { content:&quot;slepen = draaien · knijpen of Ctrl/⌘ + scrollen = zoomen&quot;; position:absolute; left:12px; bottom:10px;
   font:11px var(--font-mono); color:var(--dim); pointer-events:none; }
 #sl109-volledig-v31 .viz-controls { gap:8px; }
 #sl109-volledig-v31 .viz-controls:has(.form-check)::before { content:&quot;&quot;; order:1; flex-basis:100%; height:0; }
@@ -2203,7 +2203,39 @@ html&gt;body{padding:0}&lt;/style&gt;
   });
   function endPointer(e){pointers.delete(e.pointerId);lastDistance=0;save();}
   canvas.addEventListener(&#x27;pointerup&#x27;,endPointer);canvas.addEventListener(&#x27;pointercancel&#x27;,endPointer);
-  canvas.addEventListener(&#x27;wheel&#x27;,e=&gt;{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.6,5);requestDraw();clearTimeout(saveTimer);saveTimer=setTimeout(save,250);},{passive:false});
+  const isKaart = document.documentElement.classList.contains(&#x27;kaart&#x27;);
+  function veranderZoom(factor) {
+    zoom = clamp(zoom * factor, .6, 5);
+    requestDraw();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 250);
+  }
+  canvas.addEventListener(&#x27;wheel&#x27;, event =&gt; {
+    if (!isKaart &amp;&amp; !(event.ctrlKey || event.metaKey)) return;
+    if (!event.deltaY) return;
+    event.preventDefault();
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1);
+    veranderZoom(Math.exp(-Math.max(-120, Math.min(120, pixels)) * .002));
+  }, { passive: false });
+  if (!isKaart) {
+    const groep = document.createElement(&#x27;div&#x27;);
+    groep.className = &#x27;viz-controls&#x27;;
+    groep.setAttribute(&#x27;role&#x27;, &#x27;group&#x27;);
+    groep.setAttribute(&#x27;aria-label&#x27;, &#x27;Modelzoom&#x27;);
+    for (const [label, actie] of [
+      [&#x27;− Verkleinen&#x27;, () =&gt; veranderZoom(1 / 1.2)],
+      [&#x27;+ Vergroten&#x27;, () =&gt; veranderZoom(1.2)],
+      [&#x27;Herstel weergave&#x27;, () =&gt; root.querySelector(&#x27;[data-view=&quot;total&quot;]&#x27;).click()],
+    ]) {
+      const knop = document.createElement(&#x27;button&#x27;);
+      knop.type = &#x27;button&#x27;;
+      knop.className = &#x27;btn&#x27;;
+      knop.textContent = label;
+      knop.addEventListener(&#x27;click&#x27;, actie);
+      groep.append(knop);
+    }
+    canvas.parentElement.after(groep);
+  }
   root.querySelectorAll(&#x27;[data-view]&#x27;).forEach(button=&gt;button.addEventListener(&#x27;click&#x27;,()=&gt;{
     const mode=button.dataset.view;
     sideView=mode===&#x27;side-a&#x27;?&#x27;A&#x27;:mode===&#x27;side-b&#x27;?&#x27;B&#x27;:&#x27;overzicht&#x27;;

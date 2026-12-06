@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<link rel="stylesheet" href="../model-zoom.css">
+<script src="../model-zoom.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Marks Porsche 911 Targa uit 1971: ontwerpvoorstel, 3D-vormstudie en vormcriteria voor een decoratief 3D-printmodel.">
@@ -115,7 +117,7 @@ footer { padding-top:16px; border-top:1px solid var(--rule); color:var(--muted);
   </header>
 
   <section aria-labelledby="viewer-heading">
-    <div class="section-head"><h2 id="viewer-heading">3D-vormstudie</h2><p>Schaal 1:10 · sleep om te draaien, scroll om te zoomen</p></div>
+    <div class="section-head"><h2 id="viewer-heading">3D-vormstudie</h2><p>Schaal 1:10 · sleep om te draaien, knijp of gebruik Ctrl/⌘ + scroll om te zoomen</p></div>
     <fieldset class="model-layers" id="model-layers" hidden>
       <legend>Modelweergave</legend>
       <div class="controls">
@@ -2102,6 +2104,10 @@ if (spinBtn) spinBtn.addEventListener('click', function () {
 });
 controls.autoRotateSpeed = 1.2;
 if (kaart) startKaartrotatie(renderer.domElement, function (on) { controls.autoRotate = on; });
+else {
+  controls.addEventListener('start', () => { tween = null; });
+  voegModelzoomToe(controls, camera, renderer.domElement, () => goTo('drie'));
+}
 
 var running = true;
 if (window.IntersectionObserver) new IntersectionObserver(function (e) { running = e[0].isIntersecting; }).observe(host);
