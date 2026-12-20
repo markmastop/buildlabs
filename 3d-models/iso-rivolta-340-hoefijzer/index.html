@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<link rel="stylesheet" href="../model-zoom.css">
+<script src="../model-zoom.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iso Rivolta 340 · Hoefijzer uit de grille | Build Labs</title>
+<link rel="icon" href="../../assets/build-labs-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --ice: #edf2f5;
+  --sheet: #f8fafb;
+  --ink: #14212c;
+  --muted: #536472;
+  --rule: #d3dde4;
+  --hull: #b3261e;
+  --polar: #1f6f94;
+  --stage: #dfe8ee;
+  --display: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ice: #0d1720; --sheet: #142330; --ink: #e4ecf1; --muted: #93a6b4; --rule: #263a4a;
+  --hull: #e0574d; --polar: #6cb8d9; --stage: #0f1e2a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ice: #0d1720; --sheet: #142330; --ink: #e4ecf1; --muted: #93a6b4; --rule: #263a4a;
+  --hull: #e0574d; --polar: #6cb8d9; --stage: #0f1e2a; color-scheme: dark }
+
+body { margin: 0; background: var(--ice); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--polar); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 9vw, 76px); line-height: .9; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 span { color: var(--hull); }
+.lede { color: var(--muted); margin: 6px 0 0; }
+
+.viewer { background: var(--stage); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; position: relative; }
+#stage { width: 100%; height: clamp(410px, 58vh, 570px); display: block; touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+.hint { position: absolute; left: 12px; right: 12px; bottom: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.controls button { font: 500 14px var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.controls button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.controls button[aria-pressed="true"] { border-color: var(--polar); }
+.controls button[aria-pressed="true"]::before { background: var(--polar); border-color: var(--polar); }
+.views [data-view]::before { display: none; }
+.controls button:disabled { opacity: .45; cursor: default; }
+[hidden] { display: none !important; }
+.controls button:focus-visible { outline: 2px solid var(--polar); outline-offset: 2px; }
+
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.spec { padding: 12px 12px 12px 0; display: grid; gap: 2px; }
+.spec dt { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.spec dd { margin: 0; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.spec dd small { font-family: var(--body); font-size: 13px; color: var(--muted); margin-left: 3px; }
+
+h2 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; margin: 0; }
+.note { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+.note strong { color: var(--ink); font-weight: 500; }
+.model { display: grid; gap: 12px; }
+.specs, .note { margin: 0; }
+.tekeningen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 16px; }
+.tekeningen svg { width: 100%; max-height: 430px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; box-sizing: border-box; }
+.tekeningen text { font: 500 14px var(--body); text-anchor: middle; fill: var(--ink); }
+.tekeningen .aanzicht { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--polar); }
+.onderdeel { fill: var(--stage); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.hulp { stroke: var(--muted); stroke-dasharray: 3 2; fill: none; }
+.maat { stroke: var(--hull); stroke-width: 1.5; marker-start: url(#pijl); marker-end: url(#pijl); }
+a { color: var(--polar); }
+</style>
+<style>.bl-home{justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:8px;width:max-content;margin:0 0 4px;padding:7px 14px 7px 11px;border:1px solid rgba(127,140,150,.45);border-radius:999px;font:500 14px/1 "IBM Plex Sans",system-ui,sans-serif;color:inherit;text-decoration:none;background:transparent;transition:border-color .15s,background .15s}.bl-home:hover{border-color:currentColor;background:rgba(127,140,150,.12)}.bl-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}.bl-home svg{width:15px;height:15px;flex:none}</style>
+<link rel="stylesheet" href="../kaart.css">
+<script src="../kaart.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <a class="bl-home" href="../../index.html" aria-label="Terug naar het Build Labs-overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Build Labs</a>
+  <header>
+    <div class="eyebrow">Iso Rivolta 340 · Vormstudie v1</div>
+    <h1>Hoefijzer uit de <span>grille</span></h1>
+    <p class="lede">Het hoefijzer zit met de opening omlaag in het midden van de grille. De boog steekt naar voren en loopt uit in twee holle benen met schuine uiteinden. Draai het model om de drie montagegaten aan de achterkant te bekijken.</p>
+  </header>
+
+  <section class="model" aria-label="Hoefijzer in 3D">
+    <div class="viewer">
+      <canvas id="stage" aria-label="Draaibaar model van het hoefijzer uit de grille"></canvas>
+      <div class="hint">slepen = draaien · knijpen of Ctrl/⌘ + scrollen = zoomen</div>
+      <p class="note" id="status" role="status">Voor het 3D-model zijn een internetverbinding en WebGL nodig.</p>
+    </div>
+    <div class="controls views" role="group" aria-label="Aanzicht en afwerking">
+      <button data-view="schuin" disabled>Schuin</button>
+      <button data-view="voor" disabled>Voorkant</button>
+      <button data-view="zij" disabled>Zijkant</button>
+      <button data-view="achter" disabled>Achterkant</button>
+      <button id="mat" aria-pressed="false" disabled>Mat oppervlak</button>
+    </div>
+  </section>
+
+  <dl class="specs">
+    <div class="spec"><dt>A · Totale hoogte</dt><dd>150<small>mm</small></dd></div>
+    <div class="spec"><dt>B · Buitenbreedte</dt><dd>≈ 85<small>mm</small></dd></div>
+    <div class="spec"><dt>C · Hart op hart</dt><dd>≈ 57<small>mm</small></dd></div>
+    <div class="spec"><dt>D · Diepte boog</dt><dd>≈ 47<small>mm</small></dd></div>
+  </dl>
+
+  <p class="note"><strong>Vormstudie v1 · beoogde schaal 1:1.</strong> De opgegeven 150 mm is als totale hoogte gebruikt. De overige maten zijn schattingen uit elf foto’s van het originele onderdeel. Het model toont de vorm zonder breukschade. De drie gaten zijn schematisch weergegeven. De passing in de grille is nog niet getest.</p>
+
+  <section id="meten">
+    <h2>Het hoefijzer opmeten</h2>
+    <div class="tekeningen">
+      <svg viewBox="0 0 310 376" role="img" aria-label="Achterkant. A is de totale hoogte, B de grootste buitenbreedte en C de hartafstand tussen de twee onderste gaten.">
+        <defs>
+          <marker id="pijl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="var(--hull)" d="M0 0 8 4 0 8Z"/></marker>
+          <path id="holte" d="M162 72Q116 81 110 124Q99 194 112 259Q114 270 123 268Q130 268 129 258C119 207 118 142 134 109Q143 91 162 86Z"/>
+        </defs>
+        <text class="aanzicht" x="170" y="21">Achterkant</text>
+        <path class="onderdeel" d="M117 304L143 302C128 221 123 166 137 118Q145 90 170 90Q195 90 203 118C217 166 212 221 197 302L223 304L238 238C244 175 241 115 219 89Q202 66 170 66Q138 66 121 89C99 115 96 175 102 238Z"/>
+        <g fill="var(--sheet)" stroke="var(--muted)">
+          <use href="#holte"/><use href="#holte" transform="translate(340 0) scale(-1 1)"/>
+          <circle cx="170" cy="80" r="4.6"/><circle cx="125" cy="279" r="4.6"/><circle cx="215" cy="279" r="4.6"/>
+        </g>
+        <path class="hulp" d="M170 66H55M117 304H55M100 178V40M240 178V40M125 279V334M215 279V334"/>
+        <path class="maat" d="M62 66V304"/><path class="maat" d="M100 47H240"/><path class="maat" d="M125 326H215"/>
+        <text transform="translate(51 185) rotate(-90)">A · Totale hoogte</text>
+        <text x="170" y="41">B · Buitenbreedte</text>
+        <text x="170" y="350">C · Hart op hart</text>
+      </svg>
+      <svg viewBox="0 0 310 376" role="img" aria-label="Zijkant. D is de diepte bij de boog, van de achterrand tot de voorrand.">
+        <text class="aanzicht" x="155" y="21">Zijkant</text>
+        <path class="onderdeel" d="M116 66L194 67Q197 94 188 130Q180 180 179 241L181 245L184 290L128 304L116 248Q113 160 116 66Z"/>
+        <path d="M116 248L181 245" fill="none" stroke="var(--muted)"/>
+        <path class="hulp" d="M116 66V40M194 67V40M116 104H79M194 104H231"/>
+        <path class="maat" d="M116 47H194"/>
+        <text x="155" y="41">D · Diepte bij de boog</text>
+        <text x="58" y="98">Achter</text><text x="246" y="98">Voor</text>
+        <text x="155" y="350">Meet haaks op de achterrand</text>
+      </svg>
+    </div>
+  </section>
+  <p class="note">Meet A, B en C aan de achterkant. Meet D bij de boog, haaks op het vlak dat tegen de grille ligt. Voor een pasproef zijn ook de positie van het bovenste gat, de boordieptes en de schroefdraad nodig. <a href="README.md">Maten en bronnen</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+  const T = window.THREE;
+  const canvas = document.getElementById('stage');
+  const status = document.getElementById('status');
+  const preview = document.documentElement.classList.contains('kaart');
+  let renderer;
+  try {
+    if (!T?.OrbitControls) throw new Error();
+    renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch {
+    canvas.hidden = document.querySelector('.hint').hidden = true;
+    return;
+  }
+  status.hidden = true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  const scene = new T.Scene();
+  const camera = new T.OrthographicCamera(-7, 7, 7, -7, .1, 120);
+  const controls = new T.OrbitControls(camera, canvas);
+  controls.enablePan = false;
+  controls.minZoom = .65;
+  controls.maxZoom = 5;
+
+  // Halve contour in cm, van de kruin naar de voet, afgeleid van de achteraanzichtfoto.
+  // Buitenrand (x, y), binnenrand (x, y), diepte en overgang van holle lip naar smalle rug.
+  const stations = [
+    [0,    7.50,  0,    5.95, 4.70, 0],
+    [0.74, 7.43,  0.63, 5.88, 4.68, 0.02],
+    [1.73, 7.18,  1.24, 5.64, 4.62, 0.06],
+    [2.62, 6.66,  1.79, 5.20, 4.51, 0.12],
+    [3.30, 5.89,  2.12, 4.58, 4.36, 0.21],
+    [3.76, 4.77,  2.40, 3.68, 4.20, 0.33],
+    [4.03, 3.46,  2.56, 2.69, 4.04, 0.45],
+    [4.18, 2.10,  2.66, 1.55, 3.97, 0.54],
+    [4.25, 0.74,  2.70, 0.43, 3.94, 0.62],
+    [4.24,-0.73,  2.66,-0.76, 3.94, 0.68],
+    [4.17,-2.16,  2.54,-2.13, 3.97, 0.73],
+    [4.03,-3.56,  2.37,-3.55, 4.04, 0.77],
+    [3.82,-4.62,  2.17,-4.62, 4.10, 0.89],
+    [3.64,-5.30,  2.03,-5.30, 4.15, 0.93],
+    [3.40,-6.43,  1.81,-6.39, 4.21, 0.98],
+    [3.12,-7.50,  1.60,-7.35, 4.28, 1]
+  ];
+
+  function maakHoefijzer() {
+    const spiegel = ([x,y,u,v,d,k]) => [-x,y,-u,v,d,k];
+    const rijen = [...stations.slice(1).reverse().map(spiegel), ...stations];
+    const stappen = 10;
+    const einde = (rijen.length - 1) * stappen;
+    const posities = [], kleuren = [], indices = [];
+
+    // Gemeenschappelijke parameter langs beide randen voor een vloeiende overgang bij de kruin.
+    const buiten = new T.CatmullRomCurve3(rijen.map(([x,y,,,d]) => new T.Vector3(x,y,d)), false, 'catmullrom');
+    const binnen = new T.CatmullRomCurve3(rijen.map(([,,u,v,,k]) => new T.Vector3(u,v,k)), false, 'catmullrom');
+    function doorsnede(i) {
+      const {x,y,z:d} = buiten.getPoint(i/einde);
+      const {x:u,y:v,z:k} = binnen.getPoint(i/einde);
+      return [x,y,u,v,d,k];
+    }
+
+    // De doorsnede loopt van buiten naar binnen over de zichtzijde en terug door de holte.
+    // q is de fractie over de breedte van de band, z de fractie van de plaatselijke diepte.
+    function profiel(k) {
+      const meng = (a,b) => a + k*(b-a);
+      return [
+        [0,0], [0.001,0.015], [.006,.28], [meng(.012,.065),.56],
+        [meng(.018,.15),.79], [meng(.022,.24),.93], [meng(.03,.31),.985],
+        [meng(.055,.35),1], [meng(.08,.395),.995], [meng(.105,.44),meng(.965,.97)],
+        [meng(.16,.50),.905], [meng(.25,.58),.855], [meng(.38,.67),meng(.81,.78)],
+        [meng(.54,.78),meng(.78,.68)], [meng(.75,.90),meng(.758,.52)],
+        [meng(.91,.97),meng(.74,.37)], [meng(.982,.99),meng(.703,.26)],
+        [.999,.015], [1,0], [.85,0], [.85,.04],
+        [meng(.844,.81),.30], [meng(.80,.70),meng(.62,.54)],
+        [meng(.73,.58),meng(.68,.676)], [meng(.48,.44),.71],
+        [meng(.33,.35),meng(.74,.69)], [meng(.18,.27),meng(.80,.56)],
+        [.16,.32], [.15,.04], [.15,0]
+      ];
+    }
+
+    const aantal = profiel(0).length;
+    const binnenLip = 19, buitenLip = aantal-1;
+    const voet = 2*stappen, boog = einde/2 - stappen;
+    const hol = i => (i >= voet && i < boog) || (i >= einde-boog && i < einde-voet);
+    const achterrand = y => Math.max(0, -y-3.6)*.17;
+    function punt(x,y,z,licht=1) {
+      kleuren.push(licht, licht, licht);
+      posities.push(x,y,z);
+      return posities.length/3 - 1;
+    }
+    function vlak(a,b,c,d) {
+      indices.push(a,b,d, b,c,d);
+    }
+    for (let i=0; i<=einde; i++) {
+      const [x,y,u,v,d,k] = doorsnede(i);
+      const afschuining = T.MathUtils.smoothstep(-y, 3.6, 7.5);
+      const schouder = T.MathUtils.smoothstep(-y, 3.55, 3.8);
+      profiel(k).forEach(([q,z],j) => {
+        const rand = Math.sign(x)*schouder*.15*(1-q);
+        const hoogte = y+(v-y)*q;
+        const rug = achterrand(hoogte);
+        punt(x+(u-x)*q+rand, hoogte+.84*afschuining*z, rug+(d-rug+.13*schouder)*z,
+          j>binnenLip && j<buitenLip ? .14 : 1);
+      });
+    }
+    for (let i=0; i<einde; i++) {
+      const start = i*aantal;
+      for (let j=0; j<aantal; j++) {
+        if (j>=binnenLip && j<buitenLip && !hol(i)) continue;
+        const a = start+j, b = start+(j+1)%aantal;
+        vlak(a,b,b+aantal,a+aantal);
+      }
+    }
+
+    // Sluit de schuine uiteinden en de vier dwarswanden met eigen, vlakke normalen.
+    function sluit(i) {
+      const basis = posities.length/3;
+      const uiteinde = i===0 || i===einde;
+      const omkeren = uiteinde ? i===einde : hol(i);
+      const contour = [];
+      profiel(doorsnede(i)[5]).forEach(([q,z], j) => {
+        if (uiteinde ? j>binnenLip && j<buitenLip : j<binnenLip) return;
+        const p = 3*(i*aantal+j);
+        punt(posities[p],posities[p+1],posities[p+2],uiteinde ? 1 : .22);
+        contour.push(new T.Vector2(q,z));
+      });
+      for (const [a,b,c] of T.ShapeUtils.triangulateShape(contour, [])) {
+        indices.push(basis+a, basis+(omkeren ? c : b), basis+(omkeren ? b : c));
+      }
+    }
+    for (const i of [0,voet,boog,einde-boog,einde-voet,einde]) sluit(i);
+
+    // Drie montagevlakken met blinde boringen. Diameter en boordiepte zijn voorlopig.
+    function montagevlak(van,tot,x,y) {
+      const rand = [], gat = [];
+      const basis = posities.length/3;
+      for (const j of [binnenLip,buitenLip]) {
+        for (let n=0; n<=tot-van; n++) {
+          const i = j===binnenLip ? van+n : tot-n;
+          const p = 3*(i*aantal+j);
+          rand.push(new T.Vector2(posities[p],posities[p+1]));
+          punt(posities[p],posities[p+1],posities[p+2]);
+        }
+      }
+      const delen = 48, straal = .275, diepte = 1.05;
+      for (let n=0; n<delen; n++) {
+        const hoek = 2*Math.PI*n/delen;
+        const u = x+straal*Math.cos(hoek), v = y+straal*Math.sin(hoek);
+        gat.push(new T.Vector2(u,v));
+        punt(u,v,achterrand(v));
+      }
+      for (const [a,b,c] of T.ShapeUtils.triangulateShape(rand, [gat])) {
+        indices.push(basis+a,basis+c,basis+b);
+      }
+      const bodem = punt(x,y,achterrand(y)+diepte,.035);
+      for (const {x:u,y:v} of gat) {
+        punt(u,v,achterrand(v),.32);
+        punt(u,v,achterrand(v)+diepte,.035);
+      }
+      for (let n=0; n<delen; n++) {
+        const a = bodem+1+2*n, b = bodem+1+2*((n+1)%delen);
+        vlak(a,a+1,b+1,b);
+        indices.push(bodem,b+1,a+1);
+      }
+    }
+    montagevlak(boog,einde-boog,0,6.6);
+    montagevlak(0,voet,-2.85,-5.95);
+    montagevlak(einde-voet,einde,2.85,-5.95);
+
+    const vorm = new T.BufferGeometry();
+    vorm.setAttribute('position', new T.Float32BufferAttribute(posities, 3));
+    vorm.setAttribute('color', new T.Float32BufferAttribute(kleuren, 3));
+    vorm.setIndex(indices);
+    vorm.computeVertexNormals();
+    vorm.center();
+    return vorm;
+  }
+
+  // Lichtvlakken van een virtuele studio in de spiegeling van het gepolijste metaal.
+  // De camera is orthografisch, dus alle kijkstralen lopen evenwijdig aan de z-as.
+  const materiaal = new T.ShaderMaterial({
+    vertexColors: true,
+    uniforms: { mat: { value: false } },
+    vertexShader: `
+      varying vec3 normaal, plaats, tint;
+      void main() {
+        normaal = normalMatrix * normal;
+        plaats = mat3(modelViewMatrix) * position;
+        tint = color;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
+      }`,
+    fragmentShader: `
+      varying vec3 normaal, plaats, tint;
+      uniform bool mat;
+      float strook(float x, float breedte, float verloop) {
+        return 1. - smoothstep(breedte - verloop, breedte + verloop, abs(x));
+      }
+      void main() {
+        vec3 n = normalize(normaal);
+        vec3 r = normalize(reflect(vec3(0.,0.,-1.),n) + plaats * .045);
+        float h = r.y + .16*r.x - .06*r.z;
+        float licht = .045 + .32*abs(h) + .42*smoothstep(.22,.86,h);
+        licht += .42 * strook(h+.46,.17,.13);
+        licht += .90 * strook(h-.36,.15,.07);
+        licht += .58 * strook(h-.12,.022,.018);
+        licht += .68 * strook(r.x+.78-.10*r.y,.11,.08);
+        licht += .94 * strook(r.x-.56+.16*r.y,.06,.04);
+        licht += .18 * pow(1.-abs(n.z),3.);
+        vec3 staal = mix(vec3(.82,.89,1.),vec3(1.,.98,.94),smoothstep(.2,.8,-h));
+        licht = licht / (.96 + .36*licht);
+        if (mat) {
+          licht = .17 + .53*max(dot(n,normalize(vec3(-.6,.8,1.))),0.) + .1*licht;
+        }
+        gl_FragColor = vec4(staal * tint * licht, 1.);
+        #include <encodings_fragment>
+      }`
+  });
+  const model = new T.Mesh(maakHoefijzer(), materiaal);
+  scene.add(model);
+
+  const knoppen = document.querySelectorAll('[data-view]');
+  const richting = { schuin: [-13,-5,32], voor: [0,0,32], zij: [-32,0,0], achter: [0,0,-32] };
+  function teken() {
+    renderer.render(scene, camera);
+    if (!preview) {
+      const kijkas = camera.position.clone().normalize();
+      for (const knop of knoppen) {
+        const as = new T.Vector3(...richting[knop.dataset.view]).normalize();
+        knop.setAttribute('aria-pressed', kijkas.dot(as) > .99999);
+      }
+    }
+  }
+  function aanzicht(naam) {
+    camera.position.set(...richting[naam]);
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    controls.update();
+    teken();
+  }
+  function pasFormaatAan() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const helft = Math.max(preview ? 9.05 : 10, 6.75*h/w);
+    camera.left = -helft*w/h;
+    camera.right = -camera.left;
+    camera.top = helft;
+    camera.bottom = -helft;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    teken();
+  }
+  aanzicht('schuin');
+  new ResizeObserver(pasFormaatAan).observe(canvas);
+  controls.addEventListener('change', teken);
+  if (preview) {
+    controls.enableZoom = false;
+    let animatie;
+    function draai() {
+      controls.update();
+      animatie = requestAnimationFrame(draai);
+    }
+    startKaartrotatie(canvas, actief => {
+      controls.autoRotate = actief;
+      cancelAnimationFrame(animatie);
+      if (actief) draai();
+    });
+  } else {
+    voegModelzoomToe(controls, camera, canvas, () => aanzicht('schuin'));
+    const mat = document.getElementById('mat');
+    mat.disabled = false;
+    mat.addEventListener('click', () => {
+      materiaal.uniforms.mat.value = !materiaal.uniforms.mat.value;
+      mat.setAttribute('aria-pressed', materiaal.uniforms.mat.value);
+      teken();
+    });
+    for (const knop of knoppen) {
+      knop.disabled = false;
+      knop.addEventListener('click', () => aanzicht(knop.dataset.view));
+    }
+  }
+})();
+</script>
+</body>
+</html>
