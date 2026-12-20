@@ -4,9 +4,22 @@ Printbare bovenbouw voor een RC-model van de Smit-Lloyd 109, gereconstrueerd
 uit foto's en eigen metingen. De opbouw past met een los pasframe in de
 dekopening van een bestaande romp en blijft afneembaar.
 
-Status: versie 31, printbaar prototype. Geometrie digitaal gecontroleerd
+Status: versie 32, printbaar prototype. Geometrie digitaal gecontroleerd
 (gesloten meshes, STEP opnieuw ingelezen, botsingen, symmetrie); nog geen
 fysieke pasproef of laagcontrole in Bambu Studio.
+
+V32 volgt de door de bouwer bevestigde maten van variant B op modelschaal
+1:50. Het voordekhuis meet 160 mm aan de dakrand en 180 mm aan de voet.
+De 65 mm tussen de voet en de U plus de 115 mm lange armen brengen het
+onderdekhuis op 360 mm. De achterbouw schuift 25 mm naar voren, de laatste
+zijramen 12,5 mm. Het pasframe ligt voorlopig op X135. Het voorblok steekt
+25 mm uit en de plateaus 9 mm. De totale lengte komt op 394 mm.
+
+Acht [pasveren 22](STL/22_pasveer_8x.stl) van 17 × 5 × 2 mm vervangen
+de losse lijmstrips. Twee per zijwand verbinden 02 en 03 op X190. Vier
+onder het dek verbinden 04 en 05 op X205. Print twee [pasblokken](pasmal/00_pasblok.stl)
+en probeer één veer in de sleuven van 5,5 × 2,5 mm en 9 mm diep per helft.
+De pasveer kan daarna in het model. Zie de [montagevolgorde](HANDLEIDING.txt).
 
 V31 verdiept de loopstrook van de dwarsbrug tussen de schoorstenen tot
 17 mm. Het afgeronde middenbordes is 45 mm breed en 40 mm diep. De plaat
@@ -87,15 +100,15 @@ blijven gelden:
 ## Openen
 
 - [`index.html`](index.html): overzicht met 3D-model, maten, downloads en checklist.
-- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v31, vergelijken met v30).
+- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v32, vergelijken met v31).
 - [`HANDLEIDING.txt`](HANDLEIDING.txt): printen en montage, stap voor stap.
 
 ## Maten
 
-Gemeten: onderbouwlengte 385 mm, voordekbreedte 180 mm, voordeklengte 163 mm,
+Gemeten: onderdekhuislengte 360 mm, voordekbreedte 180 mm, voordaklengte 160 mm,
 dekhoogtes 60 en 86 mm, U-opening 80 × 115 mm, dekopening romp 205 × 153 mm.
-Totale opbouw ca. 419 × 189 × 202 mm, inclusief plateaus en insteekrand.
-De vlakke dekmal volgt de voetafdruk van 410 × 189 mm. Stuurhut, ramen, schoorstenen en
+Totale opbouw ca. 394 × 189 × 202 mm, inclusief plateaus en insteekrand.
+De vlakke dekmal volgt de voetafdruk van 385 × 189 mm. Stuurhut, ramen, schoorstenen en
 roosters zijn fotoreconstructies, geen bewezen schaalmaten.
 Details: [`meetmaten.csv`](meetmaten.csv), [`AANNAMES.txt`](AANNAMES.txt),
 [`controle.json`](controle.json).
@@ -106,26 +119,28 @@ Details: [`meetmaten.csv`](meetmaten.csv), [`AANNAMES.txt`](AANNAMES.txt),
 |---|---|
 | `CAD/` | Bewerkbare bron: `build.py` met `parameters.json` en `metingen.json`; `voetafdruk.py` (omtrek onderdekhuis, ook voor de dekmal), `validate.py` (controles), `maataanzichten.py` en `kijkmodel.py` (tekeningen en kijkmodellen) |
 | `inputs/` | Nodig om de CAD opnieuw te bouwen (v4-bron) |
-| `STEP/` | 30 losse delen + `SL109_v31_assemblage.step` |
-| `STL/` | 30 printbestanden; `onderdelen.csv` geeft aantal, maat en printstand |
-| `pasmal/` | Pasproeven voor dekopening, buitenmaat en stuurhuthoogte |
-| `referentie_*/` | Foto's per detail, gebruikt bij de reconstructie |
-| `SHA256SUMS.txt` | Controlesommen van het v31-printpakket |
+| `STEP/` | 29 losse delen + `SL109_v32_assemblage.step` |
+| `STL/` | 29 printbestanden; `onderdelen.csv` geeft aantal, maat en printstand |
+| `pasmal/` | Pasblok en pasproef (STL + STEP), twee dekmalhelften en twee hoogtemaldelen (STL), Bambu-project voor de romp en hoogtemal |
+| `images/` | Foto's per detail, gebruikt bij de reconstructie |
+| `SHA256SUMS.txt` | Controlesommen van het v32-printpakket |
 
-Het volledige printpakket (`Smit-Lloyd-109_v31_printpakket.zip`)
+Voor de opbouw zijn 35 prints nodig uit 28 unieke bestanden. De optionele achtervloer, proeven en mallen komen daar apart bij.
+
+Het volledige printpakket (`Smit-Lloyd-109_v32_printpakket.zip`)
 bevat dezelfde STL- en STEP-bestanden en blijft buiten Git; verspreid het via
 GitHub Releases als dat nodig is.
 
 ## Volgende stappen
 
 1. Print [de pasproef](pasmal/00_pasproef.stl) en pas hem in de dekopening van de romp.
-2. Bepaal de definitieve lengtepositie van het pasframe (nu voorlopig X = 160 mm).
+2. Bepaal de definitieve lengtepositie van het pasframe (nu voorlopig X = 135 mm).
 3. Controleer de laagweergave in Bambu Studio en print de rest volgens
    `HANDLEIDING.txt`.
 
 ## Maatcontrole
 
-[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v31.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v31.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
+[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v32.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v32.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
 
 ## Visuele voorbeeldromp
 

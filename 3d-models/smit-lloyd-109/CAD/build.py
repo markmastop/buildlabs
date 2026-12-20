@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v31. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v32. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -34,7 +34,7 @@ def add(name,shape,*,roof=False,base=False,flip=False,qty=1,include=True,note=''
     out=aswp(print_shape) if print_shape is not None else shape
     if flip:out=out.rotate((0,0,0),(1,0,0),180)
     b=out.val().BoundingBox();out=out.translate((-b.xmin,-b.ymin,-b.zmin))
-    if name == '00_pasproef':
+    if name.startswith('00_'):
         folder = ROOT / 'pasmal'
         folder.mkdir(exist_ok=True)
         stl = folder / (name + '.stl')
@@ -80,6 +80,31 @@ assert abs(bb.ymin-lout)<.001 and abs(bb.ymax-rheadouter)<.001
 outer=wire_solid(outline,Z)
 inner=wire_solid(offset_wire(outline,W),Z+2).translate((0,0,-1))
 shell=outer.cut(inner).intersect(box(500,500,Z-T,190,0,0))
+
+# De langsassen van alle pasveren lopen evenwijdig aan X. Bouw de houders
+# doorlopend en deel ze na het uitsparen, zodat de sleuven exact aansluiten.
+joint=P['joints']
+key_length,key_width,key_thickness=joint['key']
+depth,width,thickness=joint['socket']
+boss_length=2*(depth+joint['end_wall'])
+boss_width=width+2*joint['side_margin']
+keys=[]
+wall_y=joint['wall_y']
+wall_z=joint['wall_z']
+# Schuine aanloop vanaf de wand boven de steunlippen van het pasframe.
+inner_y=wall_y-joint['wall_boss_depth']/2
+outer_y=wall_y+joint['wall_boss_depth']/2
+bottom=C['frame_flange'][2]+C['frame_tab_thickness']+.1
+top=max(wall_z)+boss_width/2
+profile=[(outer_y,bottom),(inner_y,bottom+outer_y-inner_y),(inner_y,top),(outer_y,top)]
+assert min(wall_z)-width/2 > profile[1][1]+1
+for sign in (-1,1):
+    wall_boss=(cq.Workplane('YZ',origin=(SPLIT-boss_length/2,0,0))
+               .polyline([(sign*y,z) for y,z in profile]).close().extrude(boss_length))
+    shell=shell.union(wall_boss)
+    for z in wall_z:
+        shell=shell.cut(box(2*depth,thickness,width,SPLIT,sign*wall_y,z-width/2))
+        keys.append(box(key_length,key_thickness,key_width,SPLIT,sign*wall_y,z-key_width/2))
 
 # Photo-derived lower window stations. Side B makes room for the anchor recess.
 for side in ['A','B']:
@@ -135,19 +160,26 @@ def frame(wall):
 add('00_pasproef',frame(1.6),base=True,flip=True,include=False,note='Eerst volledig passen in 205 x 153 mm opening. Niet forceren; controleer ook hoekradius en dekdikte.')
 add('01_pasframe',frame(C['frame_wall']),base=True,flip=True,note='Los droogpassen; definitieve lengtepositie op echte romp bepalen vóór verlijmen. Flens intern op Z 0..2.')
 
-# Lower roof around the upper tier, split at the same station as the walls.
+# De deknaad verspringt ten opzichte van de wandnaad.
 low_roof=wire_solid(outline,T).translate((0,0,Z-T)).cut(cabinet_cut)
 plen=M['fore_roof_length']+C['upper_rear_slope_run']
 forebottom=fore_wire(plen,M['front_width'],Z)
 foretop=fore_wire(M['fore_roof_length'],M['front_width'],FZ)
 upper_outer=cq.Solid.makeLoft([forebottom,foretop],ruled=True)
 low_roof=low_roof.cut(wire_solid(offset_wire(fore_wire(plen,M['front_width']),W),8).translate((0,0,Z-4)))
+deck_split=C['deck_split_x']
+slot_bottom=Z-T-thickness
+for y in joint['deck_y']:
+    h=joint['deck_floor']+thickness
+    low_roof=low_roof.union(box(boss_length,boss_width,h,deck_split,y,Z-T-h))
+    low_roof=low_roof.cut(box(2*depth,width,thickness,deck_split,y,slot_bottom))
+    keys.append(box(key_length,key_width,key_thickness,deck_split,y,slot_bottom+(thickness-key_thickness)/2))
 low_roof_baseline=low_roof
 # Close the new pocket above; this ceiling belongs to the horizontal deck module.
 niche_ceiling=box(nx1-nx0+2*nw,120-(nb-nw),T,(nx0+nx1)/2,ns*ni,Z-T).intersect(outer)
 low_roof=low_roof.union(niche_ceiling)
-add('04_achterdek_voor',clip(low_roof,-1,SPLIT),base=True,note='V17: vlak printen. Ring rond hoger voordek plus plafond ankernis aan zijde B. Eerst zijraambeglazing plaatsen; nieuwe nis droogpassen.')
-add('05_achterdek_achter',clip(low_roof_baseline,SPLIT,L+1),base=True,note='Vlak printen. Meetbasis op Z=60 mm; U blijft open zoals origineel.')
+add('04_achterdek_voor',clip(low_roof,-1,deck_split),base=True,flip=True,note='V32: vlakke bovenzijde op bed. Ring rond hoger voordek plus plafond ankernis aan zijde B. Eerst zijraambeglazing plaatsen; nieuwe nis droogpassen.')
+add('05_achterdek_achter',clip(low_roof_baseline,deck_split,L+1),base=True,flip=True,note='V32: vlakke bovenzijde op bed. Meetbasis op Z=60 mm; U blijft open zoals origineel.')
 # An offset in horizontal sections is a controlled prototype wall choice on the sloping rear face.
 ib=offset_wire(fore_wire(plen,M['front_width'],Z-1),W)
 it=offset_wire(fore_wire(M['fore_roof_length'],M['front_width'],FZ+1),W)
@@ -213,7 +245,7 @@ for side in ['A','B']:
         upper=upper.union(band.intersect(region)).cut(recessed_cutter(cfg,sign))
 add('06_verhoogd_voordekhuis',upper,base=True,note='V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen.')
 forelid=aswp(upper_outer).intersect(box(500,500,T,190,0,FZ-T))
-add('07_voordak_163mm',forelid,base=True,flip=True,note='Vlakke bovenzijde op bed. Lengte bovenzijde 163 mm, breedte 180 mm; gemeten dakhoogte 86 mm.')
+add('07_voordak_160mm',forelid,base=True,flip=True,note='Vlakke bovenzijde op bed. Lengte bovenzijde 160 mm, breedte 180 mm; gemeten dakhoogte 86 mm.')
 
 # Measured front boxes. Back faces are trimmed to the analytic curved house wall; projections remain parametric.
 def case_on_fore(width,projection,height,y=0,notch=0):
@@ -459,8 +491,18 @@ if len(fs)>1:
     assert sum(q.Volume() for q in fs)-largest.Volume()<150
     floor=cq.Workplane(obj=largest)
 add('21_achtervloer_optioneel',floor,include=False,note='Optioneel: centrale U-vloer tussen de armen, met vrije uitsparingen onder kasten 18/19. Niet in assemblage opgenomen; de echte opbouw is open. Werkelijk pasframe eerst passen.')
-add('22_lijmstrip_4x',box(30,12,2),qty=4,include=False,note='Binnen langs lengtenaad onderdekhuis lijmen, vrij plaatsen/inkorten.')
-add('23_dek_lijmstrip_4x',box(24,8,2),qty=4,include=False,note='Onder de deknaden, vrij plaatsen vóór montage.')
+# Eén printbestand voor alle acht veren. Elke positie krijgt een eigen solid.
+key_name='22_pasveer_8x'
+add(key_name,keys[0],base=True,qty=len(keys),print_shape=box(*joint['key']),
+    note='Achtmaal vlak printen. Vier voor 02/03 en vier voor 04/05. Eerst droogpassen.')
+for n,key in enumerate(keys[1:],2):
+    parts.append((f'{key_name}_{n}',key.val().mirror('XZ'),False,True))
+
+# Proefblok met horizontale sleuf in dezelfde printstand als de dekplaten.
+coupon=box(boss_length/2,boss_width,T+thickness+joint['deck_floor'],boss_length/4)
+coupon=coupon.cut(box(depth+1,width,thickness,(depth-1)/2,0,T))
+add('00_pasblok',coupon,qty=2,include=False,
+    note='Tweemaal printen. Test met één pasveer 22. De kopvlakken moeten elkaar raken.')
 
 # Readback and dimensional checks.
 assembly=cq.Compound.makeCompound([s for n,s,r,b in parts]);ab=assembly.BoundingBox()
@@ -468,13 +510,13 @@ validation['measured_dimensions']=dict(length=L,front_width=M['front_width'],for
 validation['datum']='Z=0 is rompdek/onderrand huis; pasframe-insteek tot Z=-6. Exportassen: X naar achteren, Y naar foto-links, Z omhoog. Cross_sections gebruiken interne Y-as met tegengesteld teken.'
 validation['assembly_bounds']=[ab.xmin,ab.xmax,ab.ymin,ab.ymax,ab.zmin,ab.zmax]
 validation['assembly_size']=[ab.xlen,ab.ylen,ab.zlen]
-validation['frame_position_status']='PROVISIONAL X=160; slide fit to actual hull before gluing'
+validation['frame_position_status']='PROVISIONAL X=135; slide fit to actual hull before gluing'
 validation['status']='Geometry checked; no physical fit or print/slicer layer validation yet'
 # Actual geometric probes verify the station widths, including the right notch measurement.
 def intervals_at(x):
     probe=outer.intersect(box(.002,500,1,x,0,10)).solids().vals()
     return sorted([(s.BoundingBox().ymin,s.BoundingBox().ymax) for s in probe])
-validation['cross_sections']={str(x):intervals_at(x) for x in [100,280,302.5,307.5,320,325,335,350,370,380]}
+validation['cross_sections']={str(x):intervals_at(x) for x in [100,255,277.5,282.5,295,300,310,325,345,355]}
 validation['bridge_revision']=bridge_report
 validation['simplification']=dict(solid_front_windbreak_restored_from='v12',other_railings=False,roof_equipment=False,lifebuoys=False,roof_rim=False,mast_bore=False)
 validation['front_revision']=dict(full_height_groove=True,groove_radius=C['front_center_notch_radius'],groove_backing=C['front_groove_backing'],groove_height=M['front_center_box'][2],railing_gap_width=C['front_railing_gap_width'],railing_gap_bottom=FZ,railing_gap_top=FZ+16,dimensions_status='groove and gap detail sizes are photographic assumptions')
@@ -482,7 +524,7 @@ validation['side_windows']=dict(A=SIDE['A'],B=SIDE['B'],same_layout_confirmed_by
 validation['anchor_niche']=dict(**N,cavity_top=Z-T,backing_bottom=N['sill_top']-N['sill_thickness'],frame_flange_clearance=N['sill_top']-N['sill_thickness']-C['frame_flange'][2])
 validation['funnel_revision']=dict(parts=funnel_records,connector=dict(flat_plate=True,plate_thickness=B['plate_thickness'],arm_depth=B['arm_width'],platform_width=B['platform_width'],platform_depth=B['platform_depth'],rounded_platform=True),status='Photographic prototype; radii and dimensions not measured')
 validation['left_stair_transition']=stair_record
-validation['aft_shape_revision']=dict(source='referentiefoto\'s echte opbouw (IMG_0297..0299)',flat_block_at_deck_height=True,block_cut_for_stepped_cabinet_from_x=cut_start,details_17_18_19_and_door_restored=True,door_on_straight_back_wall=dict(center_internal_y=dyc,width=A['door_width']),straight_U_back_wall_x=UX,U_corner_radius=C['U_corner_radius'],notch=dict(x=[S['notch_x'],nt],internal_y=[S['notch_y'],rheadinner],corner_radius=C['notch_corner_radius']),arm_inner_taper=dict(start_x=S['taper_x'],left_end_inner_y=S['left_end_inner'],right_end_inner_y=S['right_end_inner']),arm_end_radius=C['end_radius'],front_box_corner_radius=C['front_box_corner_radius'],detail_dimensions='notch, taper and radii from photo ratios or chosen by user; measured v17 dimensions unchanged')
+validation['aft_shape_revision']=dict(source='referentiefoto\'s echte opbouw (IMG_0297..0299)',flat_block_at_deck_height=True,block_cut_for_stepped_cabinet_from_x=cut_start,details_17_18_19_and_door_restored=True,door_on_straight_back_wall=dict(center_internal_y=dyc,width=A['door_width']),straight_U_back_wall_x=UX,U_corner_radius=C['U_corner_radius'],notch=dict(x=[S['notch_x'],nt],internal_y=[S['notch_y'],rheadinner],corner_radius=C['notch_corner_radius']),arm_inner_taper=dict(start_x=S['taper_x'],left_end_inner_y=S['left_end_inner'],right_end_inner_y=S['right_end_inner']),arm_end_radius=C['end_radius'],front_box_corner_radius=C['front_box_corner_radius'],detail_dimensions='notch, taper and radii from photo ratios or chosen by user; v32 dimensions')
 validation['collisions']=[]
 for i,(an,a,_,_) in enumerate(parts):
     ba=a.BoundingBox()
@@ -491,7 +533,7 @@ for i,(an,a,_,_) in enumerate(parts):
         if min(ba.xmax,bb.xmax)-max(ba.xmin,bb.xmin)<=.001 or min(ba.ymax,bb.ymax)-max(ba.ymin,bb.ymin)<=.001 or min(ba.zmax,bb.zmax)-max(ba.zmin,bb.zmin)<=.001:continue
         volume=a.intersect(b).Volume()
         if volume>.05:validation['collisions'].append(dict(a=an,b=bn,volume_mm3=round(volume,5)))
-(ROOT/'controle.json').write_text(json.dumps(dict(validation=validation,parts=records),ensure_ascii=False,indent=2))
+(ROOT/'controle.json').write_text(json.dumps(dict(validation=validation,parts=records,assembly=[dict(part=n,roof=r,measured_base=b) for n,_,r,b in parts]),ensure_ascii=False,indent=2))
 cq.exporters.export(assembly,str(ROOT/f"STEP/SL109_{P['version']}_assemblage.step"))
 with (ROOT/'onderdelen.csv').open('w') as f:
     w=csv.writer(f);w.writerow(['onderdeel','aantal','X_mm','Y_mm','Z_mm','volume_cm3','printstand','in_assemblage','opmerking'])

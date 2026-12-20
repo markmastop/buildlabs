@@ -1,12 +1,12 @@
 onderdeel,aantal,X_mm,Y_mm,Z_mm,volume_cm3,printstand,in_assemblage,opmerking
-02_onderdekhuis_voor,1,190.0,180.0,57.6,67.3153,onderzijde op bed,True,V29: beide boegraampjes staan 75 mm uit de hartlijn en zijn 14 × 15 mm in vooraanzicht. Rechtop printen.
-03_onderdekhuis_achter,1,195.0,189.0,57.6,95.8439,onderzijde op bed,True,"V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen."
+02_onderdekhuis_voor,1,190.0,180.0,57.6,69.8242,onderzijde op bed,True,V29: beide boegraampjes staan 75 mm uit de hartlijn en zijn 14 × 15 mm in vooraanzicht. Rechtop printen.
+03_onderdekhuis_achter,1,170.0,189.0,57.6,92.4573,onderzijde op bed,True,"V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen."
 00_pasproef,1,212.0,160.0,8.0,14.8557,bovenzijde op bed,False,Eerst volledig passen in 205 x 153 mm opening. Niet forceren; controleer ook hoekradius en dekdikte.
 01_pasframe,1,212.0,160.0,8.0,19.3101,bovenzijde op bed,True,Los droogpassen; definitieve lengtepositie op echte romp bepalen vóór verlijmen. Flens intern op Z 0..2.
-04_achterdek_voor,1,190.0,180.0,2.4,10.3695,onderzijde op bed,True,V17: vlak printen. Ring rond hoger voordek plus plafond ankernis aan zijde B. Eerst zijraambeglazing plaatsen; nieuwe nis droogpassen.
-05_achterdek_achter,1,195.0,189.0,2.4,53.4592,onderzijde op bed,True,Vlak printen. Meetbasis op Z=60 mm; U blijft open zoals origineel.
-06_verhoogd_voordekhuis,1,183.0,180.0,23.6,47.3755,onderzijde op bed,True,"V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen."
-07_voordak_163mm,1,164.846,180.0,2.4,67.5679,bovenzijde op bed,True,"Vlakke bovenzijde op bed. Lengte bovenzijde 163 mm, breedte 180 mm; gemeten dakhoogte 86 mm."
+04_achterdek_voor,1,205.0,180.0,6.4,19.1036,bovenzijde op bed,True,V32: vlakke bovenzijde op bed. Ring rond hoger voordek plus plafond ankernis aan zijde B. Eerst zijraambeglazing plaatsen; nieuwe nis droogpassen.
+05_achterdek_achter,1,155.0,189.0,6.4,37.5022,bovenzijde op bed,True,V32: vlakke bovenzijde op bed. Meetbasis op Z=60 mm; U blijft open zoals origineel.
+06_verhoogd_voordekhuis,1,180.0,180.0,23.6,47.0923,onderzijde op bed,True,"V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen."
+07_voordak_160mm,1,161.846,180.0,2.4,66.2719,bovenzijde op bed,True,"Vlakke bovenzijde op bed. Lengte bovenzijde 160 mm, breedte 180 mm; gemeten dakhoogte 86 mm."
 08_middenblok_65x25x55,1,27.366,65.0,55.0,17.2952,onderzijde op bed,True,"V18: gemeten 65 breed x 25 uitsteek x 55 hoog, staande hoeken R6. Verticale groef over volle hoogte, voorlopig R4 met 2 mm gesloten rug. Holle onderzijde op bed; groef niet vullen."
 09_klein_blok_links_25x15x30,1,18.389,25.0,30.0,3.4767,onderzijde op bed,True,"V18: gemeten breedte 25, uitsteek 15 en hoogte 30 mm, staande hoeken R6. Links van middenblok zoals foto; onderkant Z=0 aangenomen."
 10_stuurhut_met_raamopeningen,1,98.25,136.8,55.0,35.0857,onderzijde op bed,True,"V17: wand 55 hoog, voet 90 lang, breedte 136. Extra hoogte onder ramen; glasvormen behouden. Rechte deur, apart schuin raam en compactere zijramen. Dunne kozijnen; geen donkere ondervlakjes. Voet op bed. Alle detailmaten foto-inschattingen."
@@ -14,9 +14,9 @@ onderdeel,aantal,X_mm,Y_mm,Z_mm,volume_cm3,printstand,in_assemblage,opmerking
 12_lichtkap_deksel,1,57.857,124.857,2.0,13.4654,onderzijde op bed,True,V17: kaal 2 mm kapdeksel zonder rand of uitrusting. VLAKKE ONDERZIJDE op bed. Na beglazing op 11 lijmen.
 13_windscherm_L,1,67.921,84.0,16.0,3.7644,onderzijde op bed,True,"Vlakke onderrand op bed, tegen stuurhutdakplint lijmen. Breedte aangepast aan 180 mm dak."
 13_windscherm_R,1,67.921,84.0,16.0,3.7644,onderzijde op bed,True,"Vlakke onderrand op bed, tegen stuurhutdakplint lijmen. Breedte aangepast aan 180 mm dak."
-15_schoorsteen_roosters_L,1,80.75,32.6,133.781,41.2129,onderzijde op bed,True,"V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
+15_schoorsteen_roosters_L,1,80.75,32.6,133.781,41.2073,onderzijde op bed,True,"V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
 14_schoorsteenvoet_L,1,94.0,34.0,2.0,1.6069,onderzijde op bed,True,"V30: voetplaat met achterplateau, 94 mm lang en 2 mm dik. Plateau steekt 9 mm voorbij de dekarm. Vlak op het printbed."
-15_schoorsteen_roosters_R,1,80.75,34.6,133.781,42.321,onderzijde op bed,True,"V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
+15_schoorsteen_roosters_R,1,80.75,34.6,133.781,42.3222,onderzijde op bed,True,"V25: recht onderstuk, knik op 58 mm boven de voet. Boven de knik loopt de buitenwand naar de mast en de achterwand naar de boeg. Twee integrale hoekroosters. Bovenzijde open. Brede onderrand op bed."
 14_schoorsteenvoet_R,1,94.0,36.0,2.0,1.6393,onderzijde op bed,True,"V30: voetplaat met achterplateau, 94 mm lang en 2 mm dik. Plateau steekt 9 mm voorbij de dekarm. Vlak op het printbed."
 16_dwarsverbinding_met_platform,1,40.0,120.36,5.7,8.6339,onderzijde op bed,True,"V31: loopstrook 17 mm diep, afgerond middenbordes 45 × 40 mm. Plaat 3,2 mm dik. Vlak op het printbed."
 20_rooster_bovenhuis_1,1,12.0,13.0,0.91,0.1085,voorgeorienteerd; zie opmerking,True,Los rooster; locatie en maat uit fotoprototype aangenomen. Vlakke rug op bed.
@@ -28,5 +28,5 @@ onderdeel,aantal,X_mm,Y_mm,Z_mm,volume_cm3,printstand,in_assemblage,opmerking
 18_achterkast_laag,1,22.58,44.0,22.0,7.1658,onderzijde op bed,True,"Onder de twee kleine ramen, tegen de rechte achterwand. Afgeronde kast met twee deurpanelen; hol, onderrand op bed. Foto-aannames 44 x 22 x 22."
 19_achterkast_schuin,1,20.53,10.0,32.0,3.5313,onderzijde op bed,True,"Achterfoto RECHTS, tegen smalle arm en rechte achterwand. Schuin dak; onderrand op bed. Fotomaten 20 lang x 10 breed, hoogte 32 naar 25 mm."
 21_achtervloer_optioneel,1,114.7,79.7,2.4,19.0407,onderzijde op bed,False,"Optioneel: centrale U-vloer tussen de armen, met vrije uitsparingen onder kasten 18/19. Niet in assemblage opgenomen; de echte opbouw is open. Werkelijk pasframe eerst passen."
-22_lijmstrip_4x,4,30.0,12.0,2.0,0.72,onderzijde op bed,False,"Binnen langs lengtenaad onderdekhuis lijmen, vrij plaatsen/inkorten."
-23_dek_lijmstrip_4x,4,24.0,8.0,2.0,0.384,onderzijde op bed,False,"Onder de deknaden, vrij plaatsen vóór montage."
+22_pasveer_8x,8,17.0,5.0,2.0,0.17,voorgeorienteerd; zie opmerking,True,Achtmaal vlak printen. Vier voor 02/03 en vier voor 04/05. Eerst droogpassen.
+00_pasblok,2,11.0,9.0,6.4,0.5099,onderzijde op bed,False,Tweemaal printen. Test met één pasveer 22. De kopvlakken moeten elkaar raken.

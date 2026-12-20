@@ -9,7 +9,7 @@ VERSION=json.loads((R/'CAD/parameters.json').read_text())['version']
 d=json.loads((R/'controle.json').read_text());rechecks=[]
 for r in d['parts']:
  name=r['part']
- stl_dir, step_dir = ('pasmal', 'pasmal') if name == '00_pasproef' else ('STL', 'STEP')
+ stl_dir, step_dir = ('pasmal', 'pasmal') if name.startswith('00_') else ('STL', 'STEP')
  m=trimesh.load_mesh(R/stl_dir/(name+'.stl'),process=True)
  s=cq.importers.importStep(str(R/step_dir/(name+'.step')))
  assert len(s.solids().vals())==1 and s.val().isValid(),name
@@ -17,20 +17,26 @@ for r in d['parts']:
  delta=abs(s.val().Volume()-m.volume)/m.volume
  assert delta<.005,(name,delta)
  assert max(m.extents[:2])<=246,(name,m.extents)
- if name=='07_voordak_163mm':
-  b=s.faces('<Z').val().BoundingBox();assert abs(b.xlen-163)<.03 and abs(b.ylen-180)<.03,(b.xlen,b.ylen)
+ if name=='22_pasveer_8x':
+  assert r['qty']==8 and np.allclose(m.extents,[17,5,2])
+ if name=='00_pasblok':
+  assert r['qty']==2 and np.allclose(m.extents,[11,9,6.4])
+  slot=cq.Workplane('XY').box(8.998,5.498,2.498).translate((4.5,4.5,3.65)).val()
+  assert s.val().intersect(slot).Volume()<.0001
+ if name=='07_voordak_160mm':
+  b=s.faces('<Z').val().BoundingBox();assert abs(b.xlen-160)<.03 and abs(b.ylen-180)<.03,(b.xlen,b.ylen)
  if name=='08_middenblok_65x25x55':assert np.allclose(m.extents[1:],[65,55],atol=.01)
  if name=='09_klein_blok_links_25x15x30':assert np.allclose(m.extents[1:],[25,30],atol=.01)
  rechecks.append(dict(part=name,STL_closed=True,STL_one_component=True,STEP_readback_valid=True,STEP_STL_volume_difference_fraction=round(delta,8)))
-assembled=[r for r in d['parts'] if r['assembled']]
+assembled=d['assembly']
 sh=cq.importers.importStep(str(R/f"STEP/SL109_{VERSION}_assemblage.step")).solids().vals()
-assert len(sh)==len(assembled)==27
+assert len(sh)==len(assembled)==35
 byname={r['part']:s for r,s in zip(assembled,sh)}
 for s in sh:assert s.isValid()
-for name,z in [('04_achterdek_voor',60),('05_achterdek_achter',60),('07_voordak_163mm',86)]:assert abs(byname[name].BoundingBox().zmax-z)<.001
+for name,z in [('04_achterdek_voor',60),('05_achterdek_achter',60),('07_voordak_160mm',86)]:assert abs(byname[name].BoundingBox().zmax-z)<.001
 assert abs(byname['01_pasframe'].BoundingBox().zmin+6)<.001
 assert abs(byname['02_onderdekhuis_voor'].BoundingBox().xmin)<.001
-assert abs(byname['03_onderdekhuis_achter'].BoundingBox().xmax-385)<.001
+assert abs(byname['03_onderdekhuis_achter'].BoundingBox().xmax-360)<.001
 # After the explicit export Y reflection, the small box must be on photo-left (positive Y).
 small=byname['09_klein_blok_links_25x15x30'].BoundingBox();assert small.ymin>0
 # V18: lower-house shape follows the real moulded part. All probes on the reloaded
@@ -42,15 +48,47 @@ def occupied(solid,x,y,z,r=.3):
  return solid.intersect(cq.Workplane('XY').sphere(r).translate((x,y,z)).val()).Volume()>.01
 house=byname['03_onderdekhuis_achter'];deck=byname['05_achterdek_achter']
 assembly_parts=list(byname.values())
+# Controleer maat B en de gemonteerde veren na het teruglezen van de STEP.
+bounds=cq.Compound.makeCompound(sh).BoundingBox()
+assert np.allclose([bounds.xmin,bounds.xmax,bounds.ylen],[-25,369,189],atol=.001)
+assert abs(byname['06_verhoogd_voordekhuis'].BoundingBox().xmax-180)<.001
+assert st['UX']==245 and st['L']==360
+assert abs(byname['01_pasframe'].BoundingBox().center.x-135)<.001
+assert byname['01_pasframe'].distance(house) < .001
+assert byname['01_pasframe'].distance(byname['02_onderdekhuis_voor']) < .001
+key_checks=[]
+for name,key in byname.items():
+    if not name.startswith('22_pasveer_'):
+        continue
+    wall=key.BoundingBox().center.z<33
+    if wall:
+        first,second=byname['02_onderdekhuis_voor'],house
+    else:
+        first,second=byname['04_achterdek_voor'],deck
+    assert first.distance(second)<.001
+    seam=190 if wall else 205
+    assert abs(first.BoundingBox().xmax-seam)<.001 and abs(second.BoundingBox().xmin-seam)<.001
+    bb=key.BoundingBox()
+    sizes=[17,2,5] if wall else [17,5,2]
+    assert np.allclose([bb.xlen,bb.ylen,bb.zlen],sizes,atol=.001)
+    assert abs(bb.center.x-seam)<.001
+    # De volledige sleuf moet vrij zijn, met materiaal achter beide uiteinden.
+    clear=cq.Workplane('XY').box(17.998,sizes[1]+.498,sizes[2]+.498).val().translate(bb.center)
+    for half,sign in [(first,-1),(second,1)]:
+        assert half.intersect(clear).Volume()<.0001
+        assert abs(half.distance(key)-.25)<.001
+        assert occupied(half,seam+sign*9.5,bb.center.y,bb.center.z,.2)
+    key_checks.append(dict(name=name,center_mm=[round(n,3) for n in bb.center.toTuple()],clearance_per_side_mm=.25))
+assert len(key_checks)==8 and sum(k['center_mm'][0]==190 for k in key_checks)==4
 # The broad block is flat at deck height ahead of the stair cut-out; as in v17 its aft part
 # holds the separate stepped cabinet with stair (17). Cabinets 18/19 stand in the U.
 a=p['aft'];cut_start=st['UX']+a['step_start_offset']
 assert {'17_achterkast_getrapt','18_achterkast_laag','19_achterkast_schuin'}<=set(byname)
-for xx in [275,285]:
+for xx in [st['UX']+5,st['UX']+15]:
  assert occupied(deck,xx,-(st['yiR']+8),59),(xx,'flat block deck missing')
  assert not any(occupied(s,xx,-(st['yiR']+8),61.5) for s in assembly_parts),(xx,'something on the flat block')
 step=byname['17_achterkast_getrapt'];sy0=st['rib']-a['step_gap']-a['stair_width']
-for xx in [300,320]:
+for xx in [st['UX']+30,st['UX']+50]:
  assert not any(occupied(s,xx,-(st['yiR']+8),30) for s in (house,deck)),(xx,'block not cut for cabinet 17')
 assert occupied(step,cut_start+4,-(st['yiR']+8),58),'cabinet 17 top step missing'
 assert occupied(step,cut_start+4,-(sy0+7),52.8),'stair high end missing'
@@ -72,13 +110,13 @@ for zz in [5,30,59]:
 assert occupied(deck,st['notch_x']-3,-ny,59,.25),'block ahead of notch missing'
 # Inner side of both arms tapers outward over the last part.
 for yy,inside in [(st['yiL']-2,False),(st['left_end_inner']-3,True),(st['rheadinner']+2,False),(st['right_end_inner']+3,True)]:
- assert occupied(deck,383,-yy,59)==inside,(yy,'arm end taper')
+ assert occupied(deck,st['L']-2,-yy,59)==inside,(yy,'arm end taper')
 for yy in [st['yiL']-1,st['rheadinner']+1]:
  assert occupied(deck,st['taper_x']-5,-yy,59),(yy,'arm before taper changed')
 # R8 arm ends (an R5 corner would still hold material at this probe).
 for yy in [st['lout']+1.5,st['rtaper']-1.5]:
- assert not occupied(deck,383.5,-yy,59,.2),(yy,'arm end corner not R8')
- assert occupied(deck,380,-yy,59,.2),(yy,'arm end wall missing')
+ assert not occupied(deck,st['L']-1.5,-yy,59,.2),(yy,'arm end corner not R8')
+ assert occupied(deck,st['L']-5,-yy,59,.2),(yy,'arm end wall missing')
 # R6 standing corners on both front boxes.
 rf=c['front_box_corner_radius'];assert rf==6
 for name,y_out in [('08_middenblok_65x25x55',32.5),('09_klein_blok_links_25x15x30',57.5)]:
@@ -165,7 +203,7 @@ nose_points=[
 def outer_wall_y(x):
  if x<nose_radius:
   return next(ya+(yb-ya)*(x-xa)/(xb-xa) for (xa,ya),(xb,yb) in zip(nose_points,nose_points[1:]) if xa<=x<=xb)
- return half_width-max(0,x-163)*2.5/107
+ return half_width-max(0,x-160)*2.5/85
 
 assert p['sides']['A']['fore_window']==p['sides']['B']['fore_window'],'bow windows not mirrored'
 side_report=[]
@@ -218,8 +256,8 @@ for label in ['A','B']:
    pr=cq.Workplane('XY').sphere(.18).translate((xx,-sign*(yy-3),zz)).val()
    assert solid.intersect(pr).Volume()>.02,(label,xx,'missing sloped return')
  side_report.append(dict(side=label,lower_openings=1+len(cfg['lower_windows']),front_opening=fore,closed_upper_recesses=2,backing_present_at_three_stations_per_recess=True,before_joint=1+sum(w['x']<190 for w in cfg['lower_windows']),after_joint=2))
-assert [q['x'] for q in p['sides']['A']['lower_windows']]==[74,121,145,183,196,236]
-assert [q['x'] for q in p['sides']['B']['lower_windows']]==[48,202,240]
+assert [q['x'] for q in p['sides']['A']['lower_windows']]==[74,121,145,183,196,223.5]
+assert [q['x'] for q in p['sides']['B']['lower_windows']]==[48,202,227.5]
 assert p['sides']['A']['upper_recesses']==p['sides']['B']['upper_recesses']
 # Front groove must continue vertically through top and bottom, with an intact
 # backing at every height; the old horizontal under-arch fails these probes.
@@ -358,7 +396,8 @@ pr=cq.Workplane('XY').box(29,160,20,centered=(False,True,False)).translate((97.2
 assert roofpart.intersect(pr).Volume()<.001,'hood still extends over enlarged aft ledge'
 # Roof/bulkhead contact is a surface, not overlapping material; build tested every pair already.
 assert d['validation']['collisions']==[]
-rep={'parts':rechecks,'assembly_solids':len(sh),'checks':{'no_unintended_volume_collisions':True,'all_print_footprints_under_246_mm':True,'fore_roof_top_face_163_by_180':True,'roof_heights_60_and_86':True,'insertion_depth_6':True,'small_front_box_photo_left':True,'v18_lower_house_follows_real_moulding':True,'rounded_funnel_corners':True,'funnel_tubes_open':True,'connector_flat_widened_platform':True},'limits':'No physical print/fit, no Bambu Studio layer-by-layer slicer check.'}
+rep={'parts':rechecks,'assembly_solids':len(sh),'checks':{'no_unintended_volume_collisions':True,'all_print_footprints_under_246_mm':True,'fore_roof_top_face_160_by_180':True,'roof_heights_60_and_86':True,'insertion_depth_6':True,'small_front_box_photo_left':True,'v18_lower_house_follows_real_moulding':True,'rounded_funnel_corners':True,'funnel_tubes_open':True,'connector_flat_widened_platform':True},'limits':'No physical print/fit, no Bambu Studio layer-by-layer slicer check.'}
+rep['pasveren']=key_checks
 rep['funnel_foot_support']=foot_support
 rep['funnel_side_profiles']=funnel_side_profiles
 rep['side_window_readback']=side_report

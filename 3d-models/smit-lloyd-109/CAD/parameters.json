@@ -1,10 +1,10 @@
 {
-  "version": "v31",
-  "status": "Printbaar fotoprototype met een diepere dwarsbrug en afgerond middenbordes",
+  "version": "v32",
+  "status": "Printprototype met onderdekhuis van 360 mm, voordak van 160 mm en acht pasveren",
   "measured": {
-    "length": 385,
+    "length": 360,
     "front_width": 180,
-    "fore_roof_length": 163,
+    "fore_roof_length": 160,
     "aft_deck_height": 60,
     "fore_roof_height": 86,
     "U_width": 80,
@@ -47,8 +47,8 @@
     "right_arm_inner_taper": 7,
     "right_shoulder_lateral_shift": 3,
     "end_radius": 8,
-    "rear_taper_start": 330,
-    "frame_center_x": 160,
+    "rear_taper_start": 305,
+    "frame_center_x": 135,
     "frame_center_y": 0,
     "opening": [
       205,
@@ -67,7 +67,7 @@
     "frame_insert_depth": 6,
     "frame_tab_x": [
       105,
-      230
+      205
     ],
     "frame_tab_y": 80,
     "frame_tab_width": 20,
@@ -78,12 +78,13 @@
     "front_center_notch_radius": 4,
     "fore_nose_segments": 96,
     "front_railing_gap_width": 12,
-    "front_groove_backing": 2
+    "front_groove_backing": 2,
+    "deck_split_x": 205
   },
   "upper": {
     "reference_file": "inputs/SL109_v4_assemblage.step",
     "bridge_z_shift": 15,
-    "funnel_center_x": 342,
+    "funnel_center_x": 317,
     "funnel_height": 134,
     "left_funnel_y": -80,
     "right_funnel_y": 72.5,
@@ -108,10 +109,10 @@
     "funnel_grille_rib_relief": 0.75,
     "funnel_inner_grille_bottom_width": 14,
     "funnel_inner_grille_top_width": 11.5,
-    "funnel_inner_grille_x": 366,
+    "funnel_inner_grille_x": 341,
     "funnel_facet_margin": 0.5,
     "funnel_platform": {
-      "start_x": 360,
+      "start_x": 335,
       "deck_overhang": 9,
       "rear_corner_radius": 4,
       "inner_y": {
@@ -172,7 +173,7 @@
     "Rechter kleine inkeping: 10 mm lang; tussenstap Y=51,5 mm (v6, zodat het trapkastfront vrij blijft zoals de achterfoto). Niet nagemeten.",
     "Achterste hoeken R5 en lichte eindtapsheid zijn foto-inschattingen.",
     "Achterste schuine wand van het hogere voordek loopt 20 mm terug over 26 mm hoogte, uit eerdere fotostudie.",
-    "Pasframe voorlopig op X=160 mm, Y=0; nog niet ten opzichte van de echte rompopening gemeten. Eerst droogpassen en pas daarna verlijmen.",
+    "Pasframe voorlopig op X=135 mm, Y=0; nog niet ten opzichte van de echte rompopening gemeten. Eerst droogpassen en pas daarna verlijmen.",
     "Blokjes vóór de dekhuiswand: gemeten uitsteekmaten, breedtes en hoogtes; onderkant op Z=0 en onderlinge afstand zijn aannames.",
     "Ramen, deuren, stuurhut, daklichtkap, schoorstenen, roosters en achterkasten zijn fotodetails, niet maatvast bevestigd.",
     "Geen mast meegeleverd; gat voor 3 mm messing mast blijft behouden.",
@@ -275,7 +276,8 @@
     "v28: op het gemarkeerde vooraanzicht wijst de eigenaar het rechter boegraampje aan (zijde A). Het hart gaat van 80 naar 55 mm uit de hartlijn. De verplaatsing is geschat met de foto's; opening 14 × 15 mm, onderkant Z33.",
     "v29: het nieuwe vooraanzicht (foto van 3 december) toont beide boegraampjes op gelijke afstand van de hartlijn. Het hart staat aan beide zijden op 75 mm uit de hartlijn. Dit is een foto-inschatting. De openingen zijn 14 × 15 mm met onderkant op Z33.",
     "v30: beide voetplaten eindigen als een vlak plateau, 12 mm achter de schoorsteen en 9 mm voorbij de dekarm. De plaat is 2 mm dik en heeft achterhoeken R4. In achteraanzicht is het vlak links 28 mm breed en rechts 24 mm. De maten volgen het goedgekeurde proefmodel.",
-    "v31: de dwarsbrug tussen de schoorstenen krijgt een 17 mm diepe loopstrook en een naar achteren afgerond middenbordes van 45 mm breed en 40 mm diep. De onderzijde ligt op Z168. De maten volgen het goedgekeurde proefmodel."
+    "v31: de dwarsbrug tussen de schoorstenen krijgt een 17 mm diepe loopstrook en een naar achteren afgerond middenbordes van 45 mm breed en 40 mm diep. De onderzijde ligt op Z168. De maten volgen het goedgekeurde proefmodel.",
+    "v32: maat B, 360 mm van ronding tot uiteinden en 160 mm aan de dakrand. De schuine wand loopt 20 mm uit. De laatste zijramen schuiven 12,5 mm naar voren, de achterbouw en het voorlopige pasframe 25 mm. Wandnaad X190, deknaad X205. Pasveren en sleuven fysiek te testen."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
@@ -372,7 +374,7 @@
           "corner_radius": 0.6
         },
         {
-          "x": 236,
+          "x": 223.5,
           "width": 8,
           "height": 15,
           "bottom": 33,
@@ -426,7 +428,7 @@
           "corner_radius": 0.6
         },
         {
-          "x": 240,
+          "x": 227.5,
           "width": 8,
           "height": 15,
           "bottom": 33,
@@ -591,5 +593,32 @@
       "bottom": 33,
       "corner_radius": 0.6
     }
+  },
+  "joints": {
+    "key": [
+      17,
+      5,
+      2
+    ],
+    "socket": [
+      9,
+      5.5,
+      2.5
+    ],
+    "end_wall": 2,
+    "wall_y": 84.3,
+    "wall_boss_depth": 6.4,
+    "wall_z": [
+      16,
+      26
+    ],
+    "deck_y": [
+      -66,
+      -22,
+      22,
+      66
+    ],
+    "side_margin": 1.75,
+    "deck_floor": 1.5
   }
 }

@@ -1,6 +1,6 @@
 # Pasmal Smit-Lloyd 109 voor de Bambu Lab P2S
 
-De vlakke mal volgt de v18-voetafdruk uit `CAD/voetafdruk.py`: 410 × 189 mm
+De vlakke mal volgt de v32-voetafdruk uit `CAD/voetafdruk.py`: 385 × 189 mm
 inclusief het voorblok. De achteruitsparing heeft de asymmetrische armen, de
 knikken, de inkeping, de rechte U-bodem en de schuine, afgeronde armuiteinden
 van v18. De naad tussen de
@@ -11,19 +11,23 @@ Houd achter de dekarmen rekening met 9 mm overstek voor de v30-schoorsteenplatea
 | Printbestand | Buitenmaten |
 | --- | --- |
 | [Voorste helft](01_dekmal_voor.stl) | 215 × 180 × 2,9 mm |
-| [Achterste helft](02_dekmal_achter.stl) | 195 × 189 × 2,9 mm |
+| [Achterste helft](02_dekmal_achter.stl) | 170 × 189 × 2,9 mm |
 | [Losse pasproef voor de dekopening](00_pasproef.stl) | 212 × 160 × 8 mm inclusief flens |
 
-Het Bambu Studio-project [`pasmallen.3mf`](pasmallen.3mf) bevat nog de vorige
-dekmal van 380 × 200 mm. Vervang daarin de twee dekmalhelften door de STL's
-hierboven voordat je het project gebruikt.
+Het Bambu Studio-project [pasmallen.3mf](pasmallen.3mf) bevat de pasproef
+voor de rompopening, de twee dekmalhelften van v32 en de hoogtemal met voet.
+
+Voor de aparte proef van de deksleuven print je twee [pasblokken](00_pasblok.stl)
+en één [pasveer 22](../STL/22_pasveer_8x.stl). Schuif de blokken met de
+veer ertussen tegen elkaar. Controleer of de kopvlakken aansluiten en de veer
+weer loskomt. Gebruik de veer daarna in de opbouw.
 
 1. Print de twee helften vlak zoals ze openen, op 100% schaal. Gebruik
    bijvoorbeeld PLA, laaghoogte 0,2 mm, drie wanden en 15% vulling. De vlakke
    helften hebben geen supports nodig. Print ze ieder op een eigen plaat.
 2. Leg de rechte naden tegen elkaar met de verhoogde markeringen boven.
    Lijn de buitenranden bij de naad uit en plak de helften op een vlakke
-   ondergrond met schilderstape aan elkaar. Controleer 410 mm totaal.
+   ondergrond met schilderstape aan elkaar. Controleer 385 mm totaal.
 3. Test de losse pasproef in de opening van 205 × 153 mm met de insteekrand
    omlaag. Die rand meet 204 × 152 mm en steekt 6 mm onder de flens uit.
 4. Plaats de mal boven de pasproef met het voorblok naar de boeg. De vier

@@ -1,4 +1,4 @@
-"""Bouw de vlakke dekmal van 410 × 189 mm uit de voetafdruk van het onderdekhuis."""
+"""Bouw de vlakke dekmal van 385 × 189 mm uit de voetafdruk van het onderdekhuis."""
 from pathlib import Path
 import math
 import json
@@ -24,7 +24,7 @@ A = parameters["aft"]
 U = parameters["upper"]
 B = parameters["bridge"]
 
-# De omtrek komt uit dezelfde module als CAD/build.py, in v18-coördinaten:
+# De omtrek komt uit dezelfde module als CAD/build.py, in modelcoördinaten:
 # X=0 is de punt van de neus, Y=0 de hartlijn. Daarna schuift alles naar
 # voren met de uitsteek van het grote voorblok, zodat X=0 op de mal de
 # voorste punt van het voorblok is.

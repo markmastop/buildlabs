@@ -1,4 +1,13 @@
-SMIT-LLOYD 109 — V31 / PRINTBAAR FOTOPROTOTYPE
+SMIT-LLOYD 109 — V32 / PRINTBAAR FOTOPROTOTYPE
+
+V32 — MAAT B EN PASVEREN
+V32 volgt de door de bouwer bevestigde maten van variant B op modelschaal
+1:50. Het voordekhuis meet 160 mm aan de dakrand en 180 mm aan de voet.
+De 65 mm tussen de voet en de U plus de 115 mm lange armen brengen het
+onderdekhuis op 360 mm. De achterbouw schuift 25 mm naar voren, de laatste
+zijramen 12,5 mm. Het pasframe ligt voorlopig op X135. Het voorblok steekt
+25 mm uit en de plateaus 9 mm. De totale lengte komt op 394 mm.
+X loopt vanaf de ronde voorwand naar achteren. De lengtes van v32 gelden.
 
 V31 — DWARSBRUG MET AFGEROND MIDDENBORDES
 Onderdeel 16 krijgt een 17 mm diepe loopstrook en een afgerond bordes
@@ -62,11 +71,11 @@ heten nu 15_schoorsteen_roosters_L/R.
 
 SINDS V18 — ONDERDEKHUIS VOLGT DE ECHTE OPBOUW
 Referentiefoto's van de echte opbouw (images/referentie/IMG_0297..0299) bepalen
-de vorm van het onderdekhuis. De gemeten maten uit v17 blijven gelden.
+de vorm van het onderdekhuis. De lengtes volgen nu v32.
 - Het blok aan de brede arm is een vlak blok op dekhoogte 60, deel van 03/05.
-  Achter X288 is het blok uitgespaard voor de getrapte kast met trap (17),
+  Achter X263 is het blok uitgespaard voor de getrapte kast met trap (17),
   zoals in v17.
-- De U-bodem is een rechte achterwand op X270 met binnenhoeken R2; de schuine
+- De U-bodem is een rechte achterwand op X245 met binnenhoeken R2; de schuine
   hoekwangen vervallen. De deur met patrijspoort zit nu op die rechte wand,
   naast het blok. De twee kleine ramen blijven.
 - Kasten 18 (onder de ramen) en 19 (schuin dak, tegen de smalle arm) staan
@@ -80,7 +89,7 @@ de vorm van het onderdekhuis. De gemeten maten uit v17 blijven gelden.
   montagevlak van voetplaten 14. Sinds v30 steken de plateaus achter de armen uit.
 Inkeping, schuine armuiteinden en stralen zijn foto-inschattingen, niet gemeten.
 De dekmal in pasmal/ volgt dezelfde voetafdruk.
-De kijkversie biedt V31 / Vergelijk v30 vanuit dezelfde kijkrichting.
+De kijkversie biedt V32 / Vergelijk v31 vanuit dezelfde kijkrichting.
 
 STUURHUT (SINDS V17)
 De goedgekeurde proefmaten zijn in CAD verwerkt:
@@ -107,7 +116,7 @@ schoorstenen, achtertrap, vier kleine nissen van 8 mm en ankernis circa 24 mm
 uitsluitend aan zijde B. Geen extra relingen, boeien, radar of antennes toegevoegd.
 
 MAATSTATUS
-Gemeten: onderbouwlengte 385; voordekbreedte 180; voordeklengte 163;
+Gemeten: onderdekhuislengte 360; voordekbreedte 180; voordaklengte 160;
 hoogtes vanaf onderkant 60 en 86; U-breedte 80 en diepte 115 mm.
 Gemeten voorblok 65 breed x 25 uitsteek x 55 hoog, klein blok 25 x 15 x 30.
 Zie meetmaten.csv en CAD/metingen.json voor de overige gemeten maten.
@@ -118,10 +127,11 @@ De huidige totaalmaten staan in controle.json: dit model heeft geen hoofdmast.
 Het bovenwerk wordt niet zomaar herschaald om een onbevestigde schatting te halen.
 
 BESTANDEN
-31 unieke STL-bestanden, 31 STEP-partbestanden en SL109_v31_assemblage.step
-met 27 gemonteerde solids. onderdelen.csv geeft aantallen, afmetingen en printstand.
-Print 22 en 23 elk viermaal: 35 noodzakelijke prints inclusief deze lijmstrips;
-met pasproef 00 en optionele vloer 21 in totaal 37 prints.
+29 STL- en 29 STEP-bestanden in de onderdeelmappen, inclusief vloer 21.
+De map pasmal bevat nog twee STL/STEP-paren voor de romp en de pasveer,
+plus vier losse STL's voor de dekmal en hoogtemal. De assemblage
+SL109_v32_assemblage.step bevat 35 delen. Print voor de opbouw 01 t/m 20
+volgens onderdelen.csv en acht veren 22. Dat zijn samen 35 prints.
 CAD/build.py en bridge.py plus parameters.json vormen de parametrische bron.
 Benodigd voor herbouw: Python, CadQuery 2.8, trimesh en numpy; daarna
 python CAD/build.py, pasmal/maak_pasmal.py, CAD/maataanzichten.py,
@@ -132,10 +142,14 @@ PRINTVOLGORDE / ORIENTATIE
 1. Print eerst pasmal/00_pasproef.stl met de flenszijde op het bed (voorgeoriënteerd). Pas in de echte
    rechte dekopening 205 x 153. Nominaal 0,5 mm ruimte rondom, zonder garantie
    voor verf, printerafwijking of een niet helemaal rechthoekige opening.
+   Print ook tweemaal pasmal/00_pasblok.stl en eenmaal 22_pasveer_8x.stl.
+   Verwijder bramen. Schuif de veer van 17 × 5 × 2 in beide blokjes. De vlakken
+   moeten sluiten en met de hand weer loskomen. Bewaar de veer voor montage.
+   De blokjes testen de deksleuf. Pas ook de rechtop geprinte wandsleuven droog.
 2. Daarna 01_pasframe; bovenzijde/flens op het bed (voorgeoriënteerd). Insteekdiepte 6 mm.
-   Zijn positie in de opbouw is voorlopig; in de romp droogpassen voor verlijmen.
+   Zijn hart ligt voorlopig op X135, Y0, in de romp droogpassen voor verlijmen.
 3. 02/03 onderdekhuis, 06 verhoogd dekhuis en 08/09 voorblokjes: onderzijde op bed.
-   04/05 dekplaten vlak printen; 04 heeft nu het plafond van de ankernis.
+   04/05 met de vlakke bovenzijde op het bed en de houders omhoog. 04 heeft nu het plafond van de ankernis.
    07 met de vlakke bovenzijde op het bed. Onderdelen zijn verdeeld voor een 256 x 256 bed;
    de gecontroleerde maximale voetafdruk is 246 mm, dus marge voor een rand.
 4. 10 stuurhut: onderzijde op bed, rechtop. 17 echte raamopeningen; twee buitenste voorruiten draaien mee. Deuronderpanelen
@@ -148,7 +162,7 @@ PRINTVOLGORDE / ORIENTATIE
    Het vlakke facet achteraan aan de binnenkant hoort zo: het volgt de armrand.
 7. 16 dwarsverbinding: vlakke onderzijde op bed. 17/18/19 achtertrap en kasten:
    onderzijde op bed. De gladde schuine trap staat naast de kast met twee panelen.
-8. De vijf 20-roosters vlak printen; 22 en 23 elk viermaal vlak printen.
+8. De vijf 20-roosters vlak printen; 22 achtmaal vlak printen, inclusief de proefveer.
    21 is een optionele achtervloer. Alle afzonderlijke bestanden staan op Z=0.
 
 RICHTINSTELLINGEN
@@ -158,8 +172,15 @@ op elkaar afstemmen. Gebruik steunmateriaal alleen waar de eigen slicercontrole
 het nodig maakt; verwijderbaar steunen, raamopeningen en lijmvlakken vrijhouden.
 
 MONTAGE
-- Eerst alles droogpassen. Lijm 02/03 in elkaars verlengde met strips 22 aan
-  de binnenzijde. Lijm 04/05 onderling met strips 23 en plaats op de wanden.
+- Controleer de sleuven op bramen en steunmateriaal. Elke sleuf is
+  5,5 × 2,5 en 9 diep. De veer steekt bij centreren 8,5 in elke helft.
+- Pas 02 en 03 droog met twee veren per zijde onder de ramen. Zet de veren
+  op de smalle kant. Schuif de delen in lengterichting tegen elkaar op X190.
+- Leg 04 en 05 omgekeerd op een vlakke plaat. Plaats vier veren plat in
+  de houders en schuif de delen tegen elkaar op X205, 15 achter de wandnaad.
+- Controleer of beide naden sluiten en de buitenvlakken gelijk liggen. Lijm
+  de veren en kopvlakken spaarzaam. Houd de sleufbodems vrij van overtollige
+  lijm. Laat de twee samengestelde delen eerst vlak uitharden.
 - Plaats het nisplafond van 04 precies op de nieuwe rug/wangen van 02,
   en controleer binnenin de vrije ruimte boven pasframe 01.
 - Zet 06 en 07 op de gemeten hoogtes 60/86; lijm de voorblokjes 08/09 tegen
@@ -188,4 +209,4 @@ Controleer de laagweergave voor een volledige print; begin met de pasproef.
 
 Referentiefoto's zijn meegeleverd voor de eigen vergelijking. Oudere
 VERSCHILLEN-bestanden beschrijven de geschiedenis; dit document en de actuele
-parameters beschrijven v31. Niet alle vroegere details zijn nog aanwezig.
+parameters beschrijven v32. Niet alle vroegere details zijn nog aanwezig.

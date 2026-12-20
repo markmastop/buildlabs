@@ -80,7 +80,7 @@ def build_variants(old_variants):
             pool.setdefault(p['name'], []).append(p)
     prev_parts = {p['name']: p for p in resolved[previous]}
     controle = json.loads((R / 'controle.json').read_text())
-    assembled = [p for p in controle['parts'] if p['assembled']]
+    assembled = controle['assembly']
     solids = cq.importers.importStep(str(R / f'STEP/SL109_{VERSION}_assemblage.step')).solids().vals()
     assert len(solids) == len(assembled)
     current, reused, changed = [], {}, []
@@ -109,24 +109,24 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v30', 'v31'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v31', 'v32'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v29=variants.v29.map(p=>('ref' in p)?variants.v30[p.ref]:p);",
-         "variants.v30=variants.v30.map(p=>('ref' in p)?variants.v31[p.ref]:p);"),
-        ('data-variant="v30" aria-pressed="true">V30</button>', 'data-variant="v31" aria-pressed="true">V31</button>'),
-        ('data-variant="v29" aria-pressed="false">Vergelijk v29</button>', 'data-variant="v30" aria-pressed="false">Vergelijk v30</button>'),
-        ("'Vorige versie v29 · voetplaten zonder achterplateaus'", "'Vorige versie v30 · smallere dwarsbrug'"),
-        ("'V29 · voetplaten zonder achterplateaus'", "'V30 · smallere dwarsbrug'"),
-        ("'Plateaus achter beide schoorstenen · voorbeeldromp uitsluitend visueel, niet opgemeten'",
-         "'Afgeronde dwarsbrug tussen de schoorstenen · voorbeeldromp uitsluitend visueel, niet opgemeten'"),
-        ("variant='v30'", "variant='v31'"),
-        ("variant==='v30'", "variant==='v31'"),
-        ('Volledige opbouw v30', 'Volledige opbouw v31'),
-        ('Smit-Lloyd 109 volledig model v30', 'Smit-Lloyd 109 volledig model v31'),
-        ('Smit Lloyd 109 Volledig V30', 'Smit Lloyd 109 Volledig V31'),
-        ('sl109-volledig-v30', 'sl109-volledig-v31'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v(?:30|31)\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v31. De dwarsbrug heeft een afgerond middenbordes. Vergelijk met v30."'),
+        ("variants.v30=variants.v30.map(p=>('ref' in p)?variants.v31[p.ref]:p);",
+         "variants.v31=variants.v31.map(p=>('ref' in p)?variants.v32[p.ref]:p);"),
+        ('data-variant="v31" aria-pressed="true">V31</button>', 'data-variant="v32" aria-pressed="true">V32</button>'),
+        ('data-variant="v30" aria-pressed="false">Vergelijk v30</button>', 'data-variant="v31" aria-pressed="false">Vergelijk v31</button>'),
+        ("'Vorige versie v30 · smallere dwarsbrug'", "'Vorige versie v31 · onderdekhuis van 385 mm'"),
+        ("'V30 · smallere dwarsbrug'", "'V31 · onderdekhuis van 385 mm'"),
+        ("'Afgeronde dwarsbrug tussen de schoorstenen · voorbeeldromp uitsluitend visueel, niet opgemeten'",
+         "'Onderdekhuis 360 mm · acht pasveren · voorbeeldromp op geschatte maten'"),
+        ("variant='v31'", "variant='v32'"),
+        ("variant==='v31'", "variant==='v32'"),
+        ('Volledige opbouw v31', 'Volledige opbouw v32'),
+        ('Smit-Lloyd 109 volledig model v31', 'Smit-Lloyd 109 volledig model v32'),
+        ('Smit Lloyd 109 Volledig V31', 'Smit Lloyd 109 Volledig V32'),
+        ('sl109-volledig-v31', 'sl109-volledig-v32'),
+        (re.compile(r'aria-label="Volledige draaibare opbouw v(?:31|32)\.[^"]*"'),
+         'aria-label="Volledige draaibare opbouw v32. Onderdekhuis van 360 mm met pasveren. Vergelijk met v31."'),
     ]
 
 

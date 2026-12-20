@@ -1,4 +1,6 @@
-ACTIEVE VERSIE: V31
+ACTIEVE VERSIE: V32
+v32: maat B, 360 mm van ronding tot uiteinden en 160 mm aan de dakrand. De schuine wand loopt 20 mm uit. De laatste zijramen schuiven 12,5 mm naar voren, de achterbouw en het voorlopige pasframe 25 mm. Wandnaad X190, deknaad X205. Pasveren en sleuven fysiek te testen.
+De genummerde eerdere versies beschrijven de ontwerphistorie.
 V31 verdiept de dwarsbrug en rondt het middenbordes af.
 V30 verlengde beide schoorsteenvoeten met een achterplateau.
 V29 zette beide boegraampjes op gelijke afstand van de hartlijn.
@@ -13,7 +15,7 @@ V27 zet het nisraampje in de achterste zijwang. V26 maakte beide boegraampjes bi
 - Rechter kleine inkeping: 10 mm lang; tussenstap Y=51,5 mm (v6, zodat het trapkastfront vrij blijft zoals de achterfoto). Niet nagemeten.
 - Achterste hoeken R5 en lichte eindtapsheid zijn foto-inschattingen.
 - Achterste schuine wand van het hogere voordek loopt 20 mm terug over 26 mm hoogte, uit eerdere fotostudie.
-- Pasframe voorlopig op X=160 mm, Y=0; nog niet ten opzichte van de echte rompopening gemeten. Eerst droogpassen en pas daarna verlijmen.
+- Pasframe voorlopig op X=135 mm, Y=0; nog niet ten opzichte van de echte rompopening gemeten. Eerst droogpassen en pas daarna verlijmen.
 - Blokjes vóór de dekhuiswand: gemeten uitsteekmaten, breedtes en hoogtes; onderkant op Z=0 en onderlinge afstand zijn aannames.
 - Ramen, deuren, stuurhut, daklichtkap, schoorstenen, roosters en achterkasten zijn fotodetails, niet maatvast bevestigd.
 - Geen mast meegeleverd; gat voor 3 mm messing mast blijft behouden.

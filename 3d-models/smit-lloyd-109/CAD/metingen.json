@@ -8,11 +8,11 @@
   },
   "orientation": "Links en rechts zoals op de eerste bovenfoto; afgerond brede deel onderaan, twee uitlopers bovenaan. Geen bakboord/stuurboord-toewijzing bevestigd.",
   "main_body": {
-    "A_overall_length": 385,
-    "A_definition": "Afgeronde voorzijde tot verste uiteinde; volgens meetinstructie exclusief kleine uitstekende kastje, niet afzonderlijk bevestigd",
+    "A_overall_length": 360,
+    "A_definition": "V32, bevestigd door gebruiker. Van de ronde voorwand tot de uiteinden van de armen, exclusief voorblok en plateaus.",
     "B_maximum_width": 180,
-    "D_rounded_front_section_length": 163,
-    "D_definition": "Van de voorste ronding tot de zichtbare rechte dwarsrand"
+    "D_rounded_front_section_length": 160,
+    "D_definition": "V32, variant B. Bovenaan van de ronde voorzijde tot de achterste dakrand."
   },
   "vertical": {
     "reference": "Onderkant / steunvlak op rompdek",

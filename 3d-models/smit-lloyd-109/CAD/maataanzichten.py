@@ -25,7 +25,7 @@ STYLE = ('text{font-family:Arial,sans-serif;fill:#173042}.dim{stroke:#b22b30;str
 
 def load_parts(names=None):
     controle = json.loads((R / 'controle.json').read_text())
-    assembled = [p['part'] for p in controle['parts'] if p['assembled']]
+    assembled = [p['part'] for p in controle['assembly']]
     solids = cq.importers.importStep(str(R / f'STEP/SL109_{VERSION}_assemblage.step')).solids().vals()
     assert len(solids) == len(assembled)
     meshes = []
@@ -130,6 +130,11 @@ def main():
              dimension(945, round(zt), 945, zdeck),
              f'<text x="957.0" y="{(zt + zdeck) / 2 - 12:.1f}" font-size="24">{fmt(zmax)}</text>',
              f'<path d="M65,{zdeck}H910" stroke="#176c94" stroke-dasharray="8 5"/>']
+    for length, row, label in [(P['measured']['length'], 588, 'onderdekhuis'),
+                               (P['measured']['fore_roof_length'], 172, 'dakrand')]:
+        end = round(x0 + SCALE * length)
+        extra.append(dimension(round(x0), row, end, row))
+        extra.append(f'<text x="{(x0 + end) / 2}" y="{row-9}" text-anchor="middle" font-size="19">{length} {label}</text>')
     footer = (f'Hoogte boven rompdek {fmt(zmax)} · inclusief insteekrand {fmt(zmax - zmin)}',
               f'Blauwe lijn: rompdek Z=0 · insteekdiepte {fmt(insert)} onder dek · zonder mast.')
     (R / f'beelden/zijaanzicht-maten-{VERSION}.svg').write_text(drawing('zijaanzicht', svg_body(side), extra, footer))

@@ -1,9 +1,9 @@
 {
   "validation": {
     "measured_dimensions": {
-      "length": 385,
+      "length": 360,
       "front_width": 180,
-      "fore_roof_top_length": 163,
+      "fore_roof_top_length": 160,
       "aft_roof_z": 60,
       "fore_roof_z": 86,
       "U_width": 80.0,
@@ -18,18 +18,18 @@
     "datum": "Z=0 is rompdek/onderrand huis; pasframe-insteek tot Z=-6. Exportassen: X naar achteren, Y naar foto-links, Z omhoog. Cross_sections gebruiken interne Y-as met tegengesteld teken.",
     "assembly_bounds": [
       -25.0,
-      394.0,
+      369.0,
       -91.50000000000003,
-      97.5,
+      97.50000000000001,
       -6.0,
       195.7812501
     ],
     "assembly_size": [
-      419.0,
-      189.00000000000003,
+      394.0,
+      189.00000000000006,
       201.7812501
     ],
-    "frame_position_status": "PROVISIONAL X=160; slide fit to actual hull before gluing",
+    "frame_position_status": "PROVISIONAL X=135; slide fit to actual hull before gluing",
     "status": "Geometry checked; no physical fit or print/slicer layer validation yet",
     "cross_sections": {
       "100": [
@@ -38,7 +38,7 @@
           90.0
         ]
       ],
-      "280": [
+      "255": [
         [
           -87.5,
           -62.5
@@ -48,7 +48,7 @@
           87.5
         ]
       ],
-      "302.5": [
+      "277.5": [
         [
           -92.50199999999997,
           -62.5
@@ -58,7 +58,7 @@
           88.50040000000006
         ]
       ],
-      "307.5": [
+      "282.5": [
         [
           -97.5,
           -62.5
@@ -68,7 +68,7 @@
           90.50040000000004
         ]
       ],
-      "320": [
+      "295": [
         [
           -97.5,
           -62.5
@@ -82,7 +82,7 @@
           91.00005000000003
         ]
       ],
-      "325": [
+      "300": [
         [
           -97.5,
           -62.5
@@ -96,7 +96,7 @@
           90.75005000000002
         ]
       ],
-      "335": [
+      "310": [
         [
           -97.5,
           -62.5
@@ -106,27 +106,27 @@
           90.5
         ]
       ],
-      "350": [
+      "325": [
         [
           -97.5,
           -63.749750000000006
         ],
         [
-          55.37482499999997,
+          55.37482499999999,
           90.5
         ]
       ],
-      "370": [
+      "345": [
         [
           -97.5,
           -68.74975
         ],
         [
-          58.87482499999997,
+          58.87482499999999,
           90.5
         ]
       ],
-      "380": [
+      "355": [
         [
           -96.9122411050613,
           -71.3379879213821
@@ -586,7 +586,7 @@
             "corner_radius": 0.6
           },
           {
-            "x": 236,
+            "x": 223.5,
             "width": 8,
             "height": 15,
             "bottom": 33,
@@ -640,7 +640,7 @@
             "corner_radius": 0.6
           },
           {
-            "x": 240,
+            "x": 227.5,
             "width": 8,
             "height": 15,
             "bottom": 33,
@@ -724,9 +724,9 @@
           "label": "L",
           "inner_facet": {
             "margin": 0.5,
-            "grille_center_x": 366,
+            "grille_center_x": 341,
             "grille_origin": [
-              365.87873218748183,
+              340.87873218748183,
               -68.23507125007266
             ],
             "direction": [
@@ -734,7 +734,7 @@
               -0.24253562503633297
             ]
           },
-          "center_x": 342,
+          "center_x": 317,
           "internal_center_y": -80,
           "base_z": 62,
           "height": 134,
@@ -754,9 +754,9 @@
           "label": "R",
           "inner_facet": {
             "margin": 0.5,
-            "grille_center_x": 366,
+            "grille_center_x": 341,
             "grille_origin": [
-              365.91380983412387,
+              340.91380983412387,
               58.66751523357785
             ],
             "direction": [
@@ -764,7 +764,7 @@
               0.17238033175224823
             ]
           },
-          "center_x": 342,
+          "center_x": 317,
           "internal_center_y": 72.5,
           "base_z": 62,
           "height": 134,
@@ -793,8 +793,8 @@
     },
     "left_stair_transition": {
       "kind": "inclined_stair_beside_cabinet",
-      "start_x": 288.15,
-      "end_x": 329.15000000000003,
+      "start_x": 263.15,
+      "end_x": 304.15000000000003,
       "height_start": 60,
       "height_end": 0,
       "stair_width": 14,
@@ -809,18 +809,18 @@
     "aft_shape_revision": {
       "source": "referentiefoto's echte opbouw (IMG_0297..0299)",
       "flat_block_at_deck_height": true,
-      "block_cut_for_stepped_cabinet_from_x": 288,
+      "block_cut_for_stepped_cabinet_from_x": 263,
       "details_17_18_19_and_door_restored": true,
       "door_on_straight_back_wall": {
         "center_internal_y": 3.5,
         "width": 18
       },
-      "straight_U_back_wall_x": 270,
+      "straight_U_back_wall_x": 245,
       "U_corner_radius": 2,
       "notch": {
         "x": [
-          318,
-          330
+          293,
+          305
         ],
         "internal_y": [
           39.5,
@@ -829,13 +829,13 @@
         "corner_radius": 3
       },
       "arm_inner_taper": {
-        "start_x": 345,
+        "start_x": 320,
         "left_end_inner_y": -72.5,
         "right_end_inner_y": 61.5
       },
       "arm_end_radius": 8,
       "front_box_corner_radius": 6,
-      "detail_dimensions": "notch, taper and radii from photo ratios or chosen by user; measured v17 dimensions unchanged"
+      "detail_dimensions": "notch, taper and radii from photo ratios or chosen by user; v32 dimensions"
     },
     "collisions": []
   },
@@ -848,7 +848,7 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 67.3153,
+      "volume_cm3": 69.8242,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
@@ -859,11 +859,11 @@
       "part": "03_onderdekhuis_achter",
       "qty": 1,
       "print_mm": [
-        195.0,
+        170.0,
         189.0,
         57.6
       ],
-      "volume_cm3": 95.8439,
+      "volume_cm3": 92.4573,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
@@ -904,41 +904,41 @@
       "part": "04_achterdek_voor",
       "qty": 1,
       "print_mm": [
-        190.0,
+        205.0,
         180.0,
-        2.4
+        6.4
       ],
-      "volume_cm3": 10.3695,
-      "orientation": "onderzijde op bed",
+      "volume_cm3": 19.1036,
+      "orientation": "bovenzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V17: vlak printen. Ring rond hoger voordek plus plafond ankernis aan zijde B. Eerst zijraambeglazing plaatsen; nieuwe nis droogpassen."
+      "note": "V32: vlakke bovenzijde op bed. Ring rond hoger voordek plus plafond ankernis aan zijde B. Eerst zijraambeglazing plaatsen; nieuwe nis droogpassen."
     },
     {
       "part": "05_achterdek_achter",
       "qty": 1,
       "print_mm": [
-        195.0,
+        155.0,
         189.0,
-        2.4
+        6.4
       ],
-      "volume_cm3": 53.4592,
-      "orientation": "onderzijde op bed",
+      "volume_cm3": 37.5022,
+      "orientation": "bovenzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "Vlak printen. Meetbasis op Z=60 mm; U blijft open zoals origineel."
+      "note": "V32: vlakke bovenzijde op bed. Meetbasis op Z=60 mm; U blijft open zoals origineel."
     },
     {
       "part": "06_verhoogd_voordekhuis",
       "qty": 1,
       "print_mm": [
-        183.0,
+        180.0,
         180.0,
         23.6
       ],
-      "volume_cm3": 47.3755,
+      "volume_cm3": 47.0923,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
@@ -946,19 +946,19 @@
       "note": "V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen."
     },
     {
-      "part": "07_voordak_163mm",
+      "part": "07_voordak_160mm",
       "qty": 1,
       "print_mm": [
-        164.846,
+        161.846,
         180.0,
         2.4
       ],
-      "volume_cm3": 67.5679,
+      "volume_cm3": 66.2719,
       "orientation": "bovenzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "Vlakke bovenzijde op bed. Lengte bovenzijde 163 mm, breedte 180 mm; gemeten dakhoogte 86 mm."
+      "note": "Vlakke bovenzijde op bed. Lengte bovenzijde 160 mm, breedte 180 mm; gemeten dakhoogte 86 mm."
     },
     {
       "part": "08_middenblok_65x25x55",
@@ -1073,7 +1073,7 @@
         32.6,
         133.781
       ],
-      "volume_cm3": 41.2129,
+      "volume_cm3": 41.2073,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
@@ -1103,7 +1103,7 @@
         34.6,
         133.781
       ],
-      "volume_cm3": 42.321,
+      "volume_cm3": 42.3222,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
@@ -1276,34 +1276,211 @@
       "note": "Optioneel: centrale U-vloer tussen de armen, met vrije uitsparingen onder kasten 18/19. Niet in assemblage opgenomen; de echte opbouw is open. Werkelijk pasframe eerst passen."
     },
     {
-      "part": "22_lijmstrip_4x",
-      "qty": 4,
+      "part": "22_pasveer_8x",
+      "qty": 8,
       "print_mm": [
-        30.0,
-        12.0,
+        17.0,
+        5.0,
         2.0
       ],
-      "volume_cm3": 0.72,
-      "orientation": "onderzijde op bed",
-      "assembled": false,
+      "volume_cm3": 0.17,
+      "orientation": "voorgeorienteerd; zie opmerking",
+      "assembled": true,
       "roof": false,
-      "measured_base": false,
-      "note": "Binnen langs lengtenaad onderdekhuis lijmen, vrij plaatsen/inkorten."
+      "measured_base": true,
+      "note": "Achtmaal vlak printen. Vier voor 02/03 en vier voor 04/05. Eerst droogpassen."
     },
     {
-      "part": "23_dek_lijmstrip_4x",
-      "qty": 4,
+      "part": "00_pasblok",
+      "qty": 2,
       "print_mm": [
-        24.0,
-        8.0,
-        2.0
+        11.0,
+        9.0,
+        6.4
       ],
-      "volume_cm3": 0.384,
+      "volume_cm3": 0.5099,
       "orientation": "onderzijde op bed",
       "assembled": false,
       "roof": false,
       "measured_base": false,
-      "note": "Onder de deknaden, vrij plaatsen vóór montage."
+      "note": "Tweemaal printen. Test met één pasveer 22. De kopvlakken moeten elkaar raken."
+    }
+  ],
+  "assembly": [
+    {
+      "part": "02_onderdekhuis_voor",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "03_onderdekhuis_achter",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "01_pasframe",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "04_achterdek_voor",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "05_achterdek_achter",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "06_verhoogd_voordekhuis",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "07_voordak_160mm",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "08_middenblok_65x25x55",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "09_klein_blok_links_25x15x30",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "10_stuurhut_met_raamopeningen",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "11_stuurhutdak_lichtkap",
+      "roof": true,
+      "measured_base": false
+    },
+    {
+      "part": "12_lichtkap_deksel",
+      "roof": true,
+      "measured_base": false
+    },
+    {
+      "part": "13_windscherm_L",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "13_windscherm_R",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "15_schoorsteen_roosters_L",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "14_schoorsteenvoet_L",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "15_schoorsteen_roosters_R",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "14_schoorsteenvoet_R",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "16_dwarsverbinding_met_platform",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "20_rooster_bovenhuis_1",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "20_rooster_bovenhuis_2",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "20_rooster_bovenhuis_3",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "20_rooster_bovenhuis_4",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "20_rooster_bovenhuis_5",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "17_achterkast_getrapt",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "18_achterkast_laag",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "19_achterkast_schuin",
+      "roof": false,
+      "measured_base": false
+    },
+    {
+      "part": "22_pasveer_8x",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "22_pasveer_8x_2",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "22_pasveer_8x_3",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "22_pasveer_8x_4",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "22_pasveer_8x_5",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "22_pasveer_8x_6",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "22_pasveer_8x_7",
+      "roof": false,
+      "measured_base": true
+    },
+    {
+      "part": "22_pasveer_8x_8",
+      "roof": false,
+      "measured_base": true
     }
   ]
 }
