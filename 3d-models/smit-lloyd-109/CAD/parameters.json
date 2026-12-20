@@ -1,6 +1,6 @@
 {
-  "version": "v32",
-  "status": "Printprototype met onderdekhuis van 360 mm, voordak van 160 mm en acht pasveren",
+  "version": "v33",
+  "status": "Printprototype met een raampje in beide zijwangen van de ankernis",
   "measured": {
     "length": 360,
     "front_width": 180,
@@ -277,7 +277,8 @@
     "v29: het nieuwe vooraanzicht (foto van 3 december) toont beide boegraampjes op gelijke afstand van de hartlijn. Het hart staat aan beide zijden op 75 mm uit de hartlijn. Dit is een foto-inschatting. De openingen zijn 14 × 15 mm met onderkant op Z33.",
     "v30: beide voetplaten eindigen als een vlak plateau, 12 mm achter de schoorsteen en 9 mm voorbij de dekarm. De plaat is 2 mm dik en heeft achterhoeken R4. In achteraanzicht is het vlak links 28 mm breed en rechts 24 mm. De maten volgen het goedgekeurde proefmodel.",
     "v31: de dwarsbrug tussen de schoorstenen krijgt een 17 mm diepe loopstrook en een naar achteren afgerond middenbordes van 45 mm breed en 40 mm diep. De onderzijde ligt op Z168. De maten volgen het goedgekeurde proefmodel.",
-    "v32: maat B, 360 mm van ronding tot uiteinden en 160 mm aan de dakrand. De schuine wand loopt 20 mm uit. De laatste zijramen schuiven 12,5 mm naar voren, de achterbouw en het voorlopige pasframe 25 mm. Wandnaad X190, deknaad X205. Pasveren en sleuven fysiek te testen."
+    "v32: maat B, 360 mm van ronding tot uiteinden en 160 mm aan de dakrand. De schuine wand loopt 20 mm uit. De laatste zijramen schuiven 12,5 mm naar voren, de achterbouw en het voorlopige pasframe 25 mm. Wandnaad X190, deknaad X205. Pasveren en sleuven fysiek te testen.",
+    "v33: het bestaande raampje in de achterste zijwang is op verzoek gespiegeld in de voorste zijwang van de ankernis."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
@@ -334,7 +335,7 @@
     "gusset_thickness": 0.8
   },
   "sides": {
-    "basis": "A: een boegraam en zes zijramen. B: een boegraam, drie zijramen en een raampje in de achterste zijwang van de ankernis. Posities uit fotoverhoudingen.",
+    "basis": "A: een boegraam en zes zijramen. B: een boegraam, drie zijramen en in beide zijwangen van de ankernis een raampje. Posities uit fotoverhoudingen.",
     "A": {
       "internal_sign": 1,
       "lower_windows": [
@@ -584,7 +585,7 @@
     "sill_top": 5,
     "sill_thickness": 2,
     "ceiling_z": 60,
-    "description": "V27: smal raam in de achterste zijwang van de ankernis aan zijde B, naar het detailbeeld 02_ankernis_detail.png.",
+    "description": "V33: beide zijwangen van de ankernis aan zijde B hebben dezelfde raamopening.",
     "nominal_depth": 24,
     "window": {
       "center_y": 78,

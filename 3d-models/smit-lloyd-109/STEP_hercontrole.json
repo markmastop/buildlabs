@@ -5,7 +5,7 @@
       "STL_closed": true,
       "STL_one_component": true,
       "STEP_readback_valid": true,
-      "STEP_STL_volume_difference_fraction": 1.2e-07
+      "STEP_STL_volume_difference_fraction": 1.4e-07
     },
     {
       "part": "03_onderdekhuis_achter",
@@ -241,6 +241,7 @@
     "solid_front_windbreak_restored_with_central_gap": true,
     "other_railings_roof_equipment_lifebuoys_removed": true,
     "anchor_niche_closed_back_sill_ceiling_and_open_aft_return_window": true,
+    "anchor_niche_open_fore_return_window": true,
     "anchor_niche_clears_existing_frame": true,
     "rounder_front_52mm_flat_and_angled_outer_panes": true,
     "tall_narrow_door_and_forward_trapezoid": true,
@@ -475,7 +476,7 @@
     "sill_top": 5,
     "sill_thickness": 2,
     "ceiling_z": 60,
-    "description": "V27: smal raam in de achterste zijwang van de ankernis aan zijde B, naar het detailbeeld 02_ankernis_detail.png.",
+    "description": "V33: beide zijwangen van de ankernis aan zijde B hebben dezelfde raamopening.",
     "nominal_depth": 24,
     "window": {
       "center_y": 78,
@@ -487,7 +488,16 @@
     "cavity_top": 57.6,
     "backing_bottom": 3,
     "frame_flange_clearance": 1,
+    "fore_return_window_readback": {
+      "center_x": 85.0,
+      "center_y": 78,
+      "width": 8,
+      "height": 15,
+      "open_after_step_readback": true,
+      "former_backing_opening_closed": true
+    },
     "aft_return_window_readback": {
+      "center_x": 155.0,
       "center_y": 78,
       "width": 8,
       "height": 15,

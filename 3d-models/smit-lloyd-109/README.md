@@ -4,9 +4,14 @@ Printbare bovenbouw voor een RC-model van de Smit-Lloyd 109, gereconstrueerd
 uit foto's en eigen metingen. De opbouw past met een los pasframe in de
 dekopening van een bestaande romp en blijft afneembaar.
 
-Status: versie 32, printbaar prototype. Geometrie digitaal gecontroleerd
+Status: versie 33, printbaar prototype. Geometrie digitaal gecontroleerd
 (gesloten meshes, STEP opnieuw ingelezen, botsingen, symmetrie); nog geen
 fysieke pasproef of laagcontrole in Bambu Studio.
+
+V33 voegt in de voorste zijwang van de ankernis aan zijde B een tweede
+raampje toe. Beide openingen zijn 8 × 15 mm, met het hart op Y78 en
+de onderkant op Z33. Wie v32 al print, heeft voor deze wijziging alleen
+[onderdeel 02](STL/02_onderdekhuis_voor.stl) nodig.
 
 V32 volgt de door de bouwer bevestigde maten van variant B op modelschaal
 1:50. Het voordekhuis meet 160 mm aan de dakrand en 180 mm aan de voet.
@@ -100,7 +105,7 @@ blijven gelden:
 ## Openen
 
 - [`index.html`](index.html): overzicht met 3D-model, maten, downloads en checklist.
-- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v32, vergelijken met v31).
+- [`bekijken.html`](bekijken.html): volledige 3D-kijkversie (v33, vergelijken met v32).
 - [`HANDLEIDING.txt`](HANDLEIDING.txt): printen en montage, stap voor stap.
 
 ## Maten
@@ -119,15 +124,15 @@ Details: [`meetmaten.csv`](meetmaten.csv), [`AANNAMES.txt`](AANNAMES.txt),
 |---|---|
 | `CAD/` | Bewerkbare bron: `build.py` met `parameters.json` en `metingen.json`; `voetafdruk.py` (omtrek onderdekhuis, ook voor de dekmal), `validate.py` (controles), `maataanzichten.py` en `kijkmodel.py` (tekeningen en kijkmodellen) |
 | `inputs/` | Nodig om de CAD opnieuw te bouwen (v4-bron) |
-| `STEP/` | 29 losse delen + `SL109_v32_assemblage.step` |
+| `STEP/` | 29 losse delen + `SL109_v33_assemblage.step` |
 | `STL/` | 29 printbestanden; `onderdelen.csv` geeft aantal, maat en printstand |
 | `pasmal/` | Pasblok en pasproef (STL + STEP), twee dekmalhelften en twee hoogtemaldelen (STL), Bambu-project voor de romp en hoogtemal |
 | `images/` | Foto's per detail, gebruikt bij de reconstructie |
-| `SHA256SUMS.txt` | Controlesommen van het v32-printpakket |
+| `SHA256SUMS.txt` | Controlesommen van het v33-printpakket |
 
 Voor de opbouw zijn 35 prints nodig uit 28 unieke bestanden. De optionele achtervloer, proeven en mallen komen daar apart bij.
 
-Het volledige printpakket (`Smit-Lloyd-109_v32_printpakket.zip`)
+Het volledige printpakket (`Smit-Lloyd-109_v33_printpakket.zip`)
 bevat dezelfde STL- en STEP-bestanden en blijft buiten Git; verspreid het via
 GitHub Releases als dat nodig is.
 
@@ -140,7 +145,7 @@ GitHub Releases als dat nodig is.
 
 ## Maatcontrole
 
-[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v32.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v32.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
+[Bovenaanzicht met maten](beelden/bovenaanzicht-maten-v33.svg) en [zijaanzicht met maten](beelden/zijaanzicht-maten-v33.svg) staan ook op de projectpagina. Afmetingen in mm; geen afdruk op schaal. De positie van het pasframe is voorlopig. Oude wijzigingsverslagen en het oude kijkmodel zijn opgeruimd. `inputs/` bevat noodzakelijke bouwafhankelijkheden en blijft behouden.
 
 ## Visuele voorbeeldromp
 

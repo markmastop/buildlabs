@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v32. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v33. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -146,9 +146,12 @@ blank=box(nx1-nx0+2*nw,120-(nb-nw),Z-T-(N['sill_top']-N['sill_thickness']),(nx0+
 void=box(nx1-nx0,120-nb,Z-T-N['sill_top']+1,(nx0+nx1)/2,ns*(nb+120)/2,N['sill_top'])
 shell=shell.union(blank).cut(void)
 win=N['window']
-niche_window=box(nw+4,win['width'],win['height'],nx1+nw/2,ns*win['center_y'],win['bottom']).edges('|X').fillet(win['corner_radius'])
-shell=shell.cut(niche_window)
-add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V29: beide boegraampjes staan 75 mm uit de hartlijn en zijn 14 × 15 mm in vooraanzicht. Rechtop printen.')
+# Spiegel het raampje in beide zijwangen, in het midden van de nisdiepte.
+for return_x in (nx0-nw/2, nx1+nw/2):
+    niche_window = box(nw+4, win['width'], win['height'], return_x,
+                       ns*win['center_y'], win['bottom']).edges('|X').fillet(win['corner_radius'])
+    shell = shell.cut(niche_window)
+add('02_onderdekhuis_voor',clip(shell,-1,SPLIT),base=True,note='V33: in elke zijwang van de ankernis een raam van 8 × 15 mm. Rechtop printen.')
 add('03_onderdekhuis_achter',clip(shell_baseline,SPLIT,L+1),base=True,note='V18: vlak blok aan de brede arm, achteraan uitgespaard voor trap en kast 17; rechte U-bodem met R2 en deur, armuiteinden R8 die binnen schuin naar buiten lopen. Twee kleine ramen per zijde achter de naad. Rechtop printen.')
 
 # Fitting ring, independent of the house. Its flange is inside the lower house (Z 0..2), insertion Z -6..0.
@@ -520,7 +523,7 @@ validation['cross_sections']={str(x):intervals_at(x) for x in [100,255,277.5,282
 validation['bridge_revision']=bridge_report
 validation['simplification']=dict(solid_front_windbreak_restored_from='v12',other_railings=False,roof_equipment=False,lifebuoys=False,roof_rim=False,mast_bore=False)
 validation['front_revision']=dict(full_height_groove=True,groove_radius=C['front_center_notch_radius'],groove_backing=C['front_groove_backing'],groove_height=M['front_center_box'][2],railing_gap_width=C['front_railing_gap_width'],railing_gap_bottom=FZ,railing_gap_top=FZ+16,dimensions_status='groove and gap detail sizes are photographic assumptions')
-validation['side_windows']=dict(A=SIDE['A'],B=SIDE['B'],same_layout_confirmed_by_user=False,anchor_one_side_confirmed_by_user=True,lower_count=dict(A=7,B=4),upper_recess_count_per_side=2,lower_joint_distribution=dict(A=[5,2],B=[2,2]),dimension_status='photo estimates, not measured')
+validation['side_windows']=dict(A=SIDE['A'],B=SIDE['B'],same_layout_confirmed_by_user=False,anchor_one_side_confirmed_by_user=True,lower_count=dict(A=7,B=4),niche_return_windows=2,upper_recess_count_per_side=2,lower_joint_distribution=dict(A=[5,2],B=[2,2]),dimension_status='photo estimates, not measured')
 validation['anchor_niche']=dict(**N,cavity_top=Z-T,backing_bottom=N['sill_top']-N['sill_thickness'],frame_flange_clearance=N['sill_top']-N['sill_thickness']-C['frame_flange'][2])
 validation['funnel_revision']=dict(parts=funnel_records,connector=dict(flat_plate=True,plate_thickness=B['plate_thickness'],arm_depth=B['arm_width'],platform_width=B['platform_width'],platform_depth=B['platform_depth'],rounded_platform=True),status='Photographic prototype; radii and dimensions not measured')
 validation['left_stair_transition']=stair_record

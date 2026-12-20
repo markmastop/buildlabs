@@ -1,4 +1,9 @@
-SMIT-LLOYD 109 — V32 / PRINTBAAR FOTOPROTOTYPE
+SMIT-LLOYD 109 — V33 / PRINTBAAR FOTOPROTOTYPE
+
+V33 — TWEE RAAMPJES IN DE ANKERNIS
+Onderdeel 02 heeft in elke zijwang van de ankernis aan zijde B een
+raampje van 8 × 15 mm met onderkant op Z33. Houd beide openingen vrij
+bij het printen en controleer ze vóór je het plafond van de nis monteert.
 
 V32 — MAAT B EN PASVEREN
 V32 volgt de door de bouwer bevestigde maten van variant B op modelschaal
@@ -89,7 +94,7 @@ de vorm van het onderdekhuis. De lengtes volgen nu v32.
   montagevlak van voetplaten 14. Sinds v30 steken de plateaus achter de armen uit.
 Inkeping, schuine armuiteinden en stralen zijn foto-inschattingen, niet gemeten.
 De dekmal in pasmal/ volgt dezelfde voetafdruk.
-De kijkversie biedt V32 / Vergelijk v31 vanuit dezelfde kijkrichting.
+De kijkversie biedt V33 / Vergelijk v32 vanuit dezelfde kijkrichting.
 
 STUURHUT (SINDS V17)
 De goedgekeurde proefmaten zijn in CAD verwerkt:
@@ -130,7 +135,7 @@ BESTANDEN
 29 STL- en 29 STEP-bestanden in de onderdeelmappen, inclusief vloer 21.
 De map pasmal bevat nog twee STL/STEP-paren voor de romp en de pasveer,
 plus vier losse STL's voor de dekmal en hoogtemal. De assemblage
-SL109_v32_assemblage.step bevat 35 delen. Print voor de opbouw 01 t/m 20
+SL109_v33_assemblage.step bevat 35 delen. Print voor de opbouw 01 t/m 20
 volgens onderdelen.csv en acht veren 22. Dat zijn samen 35 prints.
 CAD/build.py en bridge.py plus parameters.json vormen de parametrische bron.
 Benodigd voor herbouw: Python, CadQuery 2.8, trimesh en numpy; daarna
@@ -209,4 +214,4 @@ Controleer de laagweergave voor een volledige print; begin met de pasproef.
 
 Referentiefoto's zijn meegeleverd voor de eigen vergelijking. Oudere
 VERSCHILLEN-bestanden beschrijven de geschiedenis; dit document en de actuele
-parameters beschrijven v32. Niet alle vroegere details zijn nog aanwezig.
+parameters beschrijven v33. Niet alle vroegere details zijn nog aanwezig.

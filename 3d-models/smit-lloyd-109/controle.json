@@ -682,6 +682,7 @@
         "A": 7,
         "B": 4
       },
+      "niche_return_windows": 2,
       "upper_recess_count_per_side": 2,
       "lower_joint_distribution": {
         "A": [
@@ -705,7 +706,7 @@
       "sill_top": 5,
       "sill_thickness": 2,
       "ceiling_z": 60,
-      "description": "V27: smal raam in de achterste zijwang van de ankernis aan zijde B, naar het detailbeeld 02_ankernis_detail.png.",
+      "description": "V33: beide zijwangen van de ankernis aan zijde B hebben dezelfde raamopening.",
       "nominal_depth": 24,
       "window": {
         "center_y": 78,
@@ -848,12 +849,12 @@
         180.0,
         57.6
       ],
-      "volume_cm3": 69.8242,
+      "volume_cm3": 69.5848,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V29: beide boegraampjes staan 75 mm uit de hartlijn en zijn 14 × 15 mm in vooraanzicht. Rechtop printen."
+      "note": "V33: in elke zijwang van de ankernis een raam van 8 × 15 mm. Rechtop printen."
     },
     {
       "part": "03_onderdekhuis_achter",

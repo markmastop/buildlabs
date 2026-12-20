@@ -346,8 +346,8 @@ for yy in [20,40,60]:
  if yy==20:assert abs(x-33)<.02
  if yy==40:assert 33.65<x<34.1
  if yy==60:assert 38.8<x<39.7
-# One-sided anchor recess on reloaded STEP, with a solid backing and a window
-# in the aft return. The opposite hull wall must remain present.
+# One-sided anchor recess on reloaded STEP, with a solid backing and matching
+# windows in both returns. The opposite hull wall must remain present.
 n=p['anchor_niche'];house=byname['02_onderdekhuis_voor'];deck=byname['04_achterdek_voor'];allparts=list(byname.values())
 assert n['side']=='B' and n['export_side_y']==1
 assert (n['x_front'],n['x_rear'])==(86,154)
@@ -366,12 +366,15 @@ for xx in [n['x_front']-1,n['x_rear']+1]:
  pr=cq.Workplane('XY').sphere(.3).translate((xx,75,30)).val();assert house.intersect(pr).Volume()>.08,'anchor side return missing'
 window=n['window']
 assert (window['width'],window['height'],window['bottom'])==(8,15,33)
-return_x=n['x_rear']+n['backing']/2
-opening=cq.Workplane('XY').box(n['backing']+2,window['width']-.2,window['height']-1.4,centered=(True,True,False)).translate((return_x,window['center_y'],window['bottom']+.7)).val()
-assert all(part.intersect(opening).Volume()<.001 for part in allparts),'window through aft return blocked'
-for yy,zz in [(73.5,40.5),(82.5,40.5),(78,32.5),(78,48.5)]:
- pr=cq.Workplane('XY').sphere(.22).translate((return_x,yy,zz)).val()
- assert house.intersect(pr).Volume()>.03,'frame around return window missing'
+returns = {'fore': n['x_front']-n['backing']/2, 'aft': n['x_rear']+n['backing']/2}
+for end, return_x in returns.items():
+    center = (return_x, window['center_y'], window['bottom']+window['height']/2)
+    opening = (cq.Workplane('XY').box(n['backing']+2, window['width']-.2, window['height']-1.4)
+               .translate(center).val())
+    assert all(part.intersect(opening).Volume()<.001 for part in allparts), (end, 'window blocked')
+    for yy,zz in [(73.5,40.5),(82.5,40.5),(78,32.5),(78,48.5)]:
+        pr=cq.Workplane('XY').sphere(.22).translate((return_x,yy,zz)).val()
+        assert house.intersect(pr).Volume()>.03, (end, 'frame around return window missing')
 former_opening=cq.Workplane('XY').box(8,1,15).translate((147,n['back_y']-1,40.5)).val()
 assert abs(house.intersect(former_opening).Volume()-former_opening.Volume())<.001,'former backing window still open'
 assert house.intersect(byname['01_pasframe']).Volume()<.001
@@ -414,6 +417,7 @@ rep['checks']['rectangular_doors_with_separate_sloping_forward_windows']=True
 rep['checks']['solid_front_windbreak_restored_with_central_gap']=True
 rep['checks']['other_railings_roof_equipment_lifebuoys_removed']=True
 rep['checks']['anchor_niche_closed_back_sill_ceiling_and_open_aft_return_window']=True
+rep['checks']['anchor_niche_open_fore_return_window']=True
 rep['checks']['anchor_niche_clears_existing_frame']=True
 rep['checks']['rounder_front_52mm_flat_and_angled_outer_panes']=True
 rep['checks']['tall_narrow_door_and_forward_trapezoid']=True
@@ -423,8 +427,11 @@ rep['checks']['added_wall_height_below_unchanged_glass_heights']=True
 rep['checks']['small_recess_depth_doubled_to_8_mm']=True
 rep['checks']['anchor_nominal_depth_doubled_to_24_mm']=True
 rep['anchor_niche']=d['validation']['anchor_niche']
-rep['anchor_niche']['aft_return_window_readback']=dict(center_y=window['center_y'],width=window['width'],height=window['height'],open_after_step_readback=True,former_backing_opening_closed=True)
 rep['v18_shape']=shape_report
+for end, return_x in returns.items():
+    rep['anchor_niche'][end+'_return_window_readback']=dict(
+        center_x=return_x,center_y=window['center_y'],width=window['width'],height=window['height'],
+        open_after_step_readback=True,former_backing_opening_closed=True)
 (R/'STEP_hercontrole.json').write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n')
 files=[p for p in sorted(R.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.name!='SHA256SUMS.txt' and not p.name.endswith('printpakket.zip') and p.name!='.DS_Store']
 (R/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(R))+'\n' for p in files))

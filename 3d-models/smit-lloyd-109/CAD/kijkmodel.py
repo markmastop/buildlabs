@@ -109,24 +109,24 @@ def build_variants(old_variants):
 # Teksten in de viewer die per versie meeschuiven. Een tekst moet aanwezig zijn, oud of al
 # bijgewerkt (bij opnieuw draaien binnen dezelfde versie).
 def texts(previous):
-    assert (previous, VERSION) == ('v31', 'v32'), 'werk de viewerteksten bij voor deze versiestap'
+    assert (previous, VERSION) == ('v32', 'v33'), 'werk de viewerteksten bij voor deze versiestap'
     return [
-        ("variants.v30=variants.v30.map(p=>('ref' in p)?variants.v31[p.ref]:p);",
-         "variants.v31=variants.v31.map(p=>('ref' in p)?variants.v32[p.ref]:p);"),
-        ('data-variant="v31" aria-pressed="true">V31</button>', 'data-variant="v32" aria-pressed="true">V32</button>'),
-        ('data-variant="v30" aria-pressed="false">Vergelijk v30</button>', 'data-variant="v31" aria-pressed="false">Vergelijk v31</button>'),
-        ("'Vorige versie v30 · smallere dwarsbrug'", "'Vorige versie v31 · onderdekhuis van 385 mm'"),
-        ("'V30 · smallere dwarsbrug'", "'V31 · onderdekhuis van 385 mm'"),
-        ("'Afgeronde dwarsbrug tussen de schoorstenen · voorbeeldromp uitsluitend visueel, niet opgemeten'",
-         "'Onderdekhuis 360 mm · acht pasveren · voorbeeldromp op geschatte maten'"),
-        ("variant='v31'", "variant='v32'"),
-        ("variant==='v31'", "variant==='v32'"),
-        ('Volledige opbouw v31', 'Volledige opbouw v32'),
-        ('Smit-Lloyd 109 volledig model v31', 'Smit-Lloyd 109 volledig model v32'),
-        ('Smit Lloyd 109 Volledig V31', 'Smit Lloyd 109 Volledig V32'),
-        ('sl109-volledig-v31', 'sl109-volledig-v32'),
-        (re.compile(r'aria-label="Volledige draaibare opbouw v(?:31|32)\.[^"]*"'),
-         'aria-label="Volledige draaibare opbouw v32. Onderdekhuis van 360 mm met pasveren. Vergelijk met v31."'),
+        ("variants.v31=variants.v31.map(p=>('ref' in p)?variants.v32[p.ref]:p);",
+         "variants.v32=variants.v32.map(p=>('ref' in p)?variants.v33[p.ref]:p);"),
+        ('data-variant="v32" aria-pressed="true">V32</button>', 'data-variant="v33" aria-pressed="true">V33</button>'),
+        ('data-variant="v31" aria-pressed="false">Vergelijk v31</button>', 'data-variant="v32" aria-pressed="false">Vergelijk v32</button>'),
+        ("'Vorige versie v31 · onderdekhuis van 385 mm'", "'Vorige versie v32 · één nisraampje'"),
+        ("'V31 · onderdekhuis van 385 mm'", "'V32 · één nisraampje'"),
+        ("'Onderdekhuis 360 mm · acht pasveren · voorbeeldromp op geschatte maten'",
+         "'Twee raampjes in de ankernis aan zijde B · voorbeeldromp op geschatte maten'"),
+        ("variant='v32'", "variant='v33'"),
+        ("variant==='v32'", "variant==='v33'"),
+        ('Volledige opbouw v32', 'Volledige opbouw v33'),
+        ('Smit-Lloyd 109 volledig model v32', 'Smit-Lloyd 109 volledig model v33'),
+        ('Smit Lloyd 109 Volledig V32', 'Smit Lloyd 109 Volledig V33'),
+        ('sl109-volledig-v32', 'sl109-volledig-v33'),
+        (re.compile(r'aria-label="Volledige draaibare opbouw v(?:32|33)\.[^"]*"'),
+         'aria-label="Volledige draaibare opbouw v33. Raampjes in beide zijwangen van de ankernis. Vergelijk met v32."'),
     ]
 
 
