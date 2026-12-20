@@ -1,6 +1,6 @@
 {
-  "version": "v33",
-  "status": "Printprototype met een raampje in beide zijwangen van de ankernis",
+  "version": "v34",
+  "status": "Printprototype met beide voorste inhammen 14 mm verder naar achteren",
   "measured": {
     "length": 360,
     "front_width": 180,
@@ -278,7 +278,8 @@
     "v30: beide voetplaten eindigen als een vlak plateau, 12 mm achter de schoorsteen en 9 mm voorbij de dekarm. De plaat is 2 mm dik en heeft achterhoeken R4. In achteraanzicht is het vlak links 28 mm breed en rechts 24 mm. De maten volgen het goedgekeurde proefmodel.",
     "v31: de dwarsbrug tussen de schoorstenen krijgt een 17 mm diepe loopstrook en een naar achteren afgerond middenbordes van 45 mm breed en 40 mm diep. De onderzijde ligt op Z168. De maten volgen het goedgekeurde proefmodel.",
     "v32: maat B, 360 mm van ronding tot uiteinden en 160 mm aan de dakrand. De schuine wand loopt 20 mm uit. De laatste zijramen schuiven 12,5 mm naar voren, de achterbouw en het voorlopige pasframe 25 mm. Wandnaad X190, deknaad X205. Pasveren en sleuven fysiek te testen.",
-    "v33: het bestaande raampje in de achterste zijwang is op verzoek gespiegeld in de voorste zijwang van de ankernis."
+    "v33: het bestaande raampje in de achterste zijwang is op verzoek gespiegeld in de voorste zijwang van de ankernis.",
+    "v34: de voorste inhammen in het verhoogde voordekhuis liggen aan beide zijden tussen X30 en X58. De verschuiving van 14 mm naar achteren is een goedgekeurde fotoschatting."
   ],
   "export_axes": "X naar achteren; Y naar links op eerste bovenfoto (voorzijde onderaan); Z omhoog",
   "aft": {
@@ -384,7 +385,7 @@
       ],
       "upper_recesses": [
         {
-          "x": 30,
+          "x": 44,
           "width": 28,
           "height": 16,
           "bottom": 65,
@@ -438,7 +439,7 @@
       ],
       "upper_recesses": [
         {
-          "x": 30,
+          "x": 44,
           "width": 28,
           "height": 16,
           "bottom": 65,

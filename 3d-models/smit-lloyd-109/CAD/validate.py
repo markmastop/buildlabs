@@ -255,7 +255,15 @@ for label in ['A','B']:
   for zz in [win['bottom']+.5,win['bottom']+win['height']-.5]:
    pr=cq.Workplane('XY').sphere(.18).translate((xx,-sign*(yy-3),zz)).val()
    assert solid.intersect(pr).Volume()>.02,(label,xx,'missing sloped return')
- side_report.append(dict(side=label,lower_openings=1+len(cfg['lower_windows']),front_opening=fore,closed_upper_recesses=2,backing_present_at_three_stations_per_recess=True,before_joint=1+sum(w['x']<190 for w in cfg['lower_windows']),after_joint=2))
+ # Voorste inham van X30 tot X58. Test beide randen bij de mond
+ # en de wand waar in v33 nog de inham zat.
+ recess=cfg['upper_recesses'][0]
+ assert (recess['x'],recess['width'],recess['height'],recess['depth_y'])==(44,28,16,8)
+ for xx,closed in [(24,True),(29.5,True),(30.5,False),(57.5,False),(58.5,True)]:
+  probe=cq.Workplane('XY').sphere(.12).translate((xx,-sign*(outer_wall_y(xx)-.5),73)).val()
+  volume=solid.intersect(probe).Volume()
+  assert (volume>.007 if closed else volume<.0001),(label,xx,'voorste inham')
+ side_report.append(dict(side=label,lower_openings=1+len(cfg['lower_windows']),front_opening=fore,closed_upper_recesses=2,front_recess_x_mm=[30,58],backing_present_at_three_stations_per_recess=True,before_joint=1+sum(w['x']<190 for w in cfg['lower_windows']),after_joint=2))
 assert [q['x'] for q in p['sides']['A']['lower_windows']]==[74,121,145,183,196,223.5]
 assert [q['x'] for q in p['sides']['B']['lower_windows']]==[48,202,227.5]
 assert p['sides']['A']['upper_recesses']==p['sides']['B']['upper_recesses']

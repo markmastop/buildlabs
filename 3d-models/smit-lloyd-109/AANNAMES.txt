@@ -1,4 +1,5 @@
-ACTIEVE VERSIE: V33
+ACTIEVE VERSIE: V34
+V34 verplaatst de twee voorste inhammen van X16–44 naar X30–58. De positie is een goedgekeurde schatting op basis van de zijfoto’s.
 V33 spiegelt het raam van de achterste zijwang in de voorste zijwang van de ankernis. Beide openingen meten 8 × 15 mm met hart op Y78 en onderkant op Z33.
 v32: maat B, 360 mm van ronding tot uiteinden en 160 mm aan de dakrand. De schuine wand loopt 20 mm uit. De laatste zijramen schuiven 12,5 mm naar voren, de achterbouw en het voorlopige pasframe 25 mm. Wandnaad X190, deknaad X205. Pasveren en sleuven fysiek te testen.
 De genummerde eerdere versies beschrijven de ontwerphistorie.

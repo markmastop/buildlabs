@@ -595,7 +595,7 @@
         ],
         "upper_recesses": [
           {
-            "x": 30,
+            "x": 44,
             "width": 28,
             "height": 16,
             "bottom": 65,
@@ -649,7 +649,7 @@
         ],
         "upper_recesses": [
           {
-            "x": 30,
+            "x": 44,
             "width": 28,
             "height": 16,
             "bottom": 65,
@@ -939,12 +939,12 @@
         180.0,
         23.6
       ],
-      "volume_cm3": 47.0923,
+      "volume_cm3": 47.7784,
       "orientation": "onderzijde op bed",
       "assembled": true,
       "roof": false,
       "measured_base": true,
-      "note": "V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen."
+      "note": "V34: voorste inham links en rechts van X30 tot X58, 16 mm hoog en 8 mm diep. Achterste nis met 5 mm naar voren hellende zijden. Beide nissen hebben een gesloten achterwand"
     },
     {
       "part": "07_voordak_160mm",

@@ -1,4 +1,4 @@
-"""Smit-Lloyd 109 v33. Millimetres. Measured lower house plus photographic upperwork.
+"""Smit-Lloyd 109 v34. Millimetres. Measured lower house plus photographic upperwork.
 Run with CadQuery 2.8: python CAD/build.py. All editable dimensions: parameters.json.
 See metingen.json for measurement definitions. No claim of historical drawing accuracy.
 """
@@ -246,7 +246,7 @@ for side in ['A','B']:
         shift=abs(cfg.get('top_shift_x',0))
         region=box(cfg['width']+2*W+2*shift,70,cfg['height']+2*W,cfg['x'],sign*90,cfg['bottom']-W)
         upper=upper.union(band.intersect(region)).cut(recessed_cutter(cfg,sign))
-add('06_verhoogd_voordekhuis',upper,base=True,note='V20: achterste nis (reddingsvlot) als parallellogram, bovenrand 5 mm naar voren. V17: twee gesloten nissen per kant; diepte 8 mm in Y, schuine aansluitingen 2,5 mm. Achterwand integraal, voorste nis volgt ronding. Foto-inschattingen. Open schaal rechtop printen.')
+add('06_verhoogd_voordekhuis',upper,base=True,note='V34: voorste inham links en rechts van X30 tot X58, 16 mm hoog en 8 mm diep. Achterste nis met 5 mm naar voren hellende zijden. Beide nissen hebben een gesloten achterwand')
 forelid=aswp(upper_outer).intersect(box(500,500,T,190,0,FZ-T))
 add('07_voordak_160mm',forelid,base=True,flip=True,note='Vlakke bovenzijde op bed. Lengte bovenzijde 160 mm, breedte 180 mm; gemeten dakhoogte 86 mm.')
 
