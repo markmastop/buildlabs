@@ -2,17 +2,17 @@
 
 [Open het 3D-model](index.html) · [Bekijk de meettekening](index.html#meten)
 
-## Vormstudie v1
+## Vormstudie v2
 
-Het hoefijzer zit midden in de grille met de opening omlaag. De eerste versie
-reconstrueert de doorlopende voorrand, het holle profiel van de boog, de
-overgang naar de bredere voeten en de drie bevestigingspunten aan de achterkant.
+Het hoefijzer zit midden in de grille met de opening omlaag. Als de verdikte
+uiteinden plat op tafel liggen, loopt de achterrand vanaf de verdikking
+vloeiend op tot **10 mm boven de tafel** bij het midden van de boog.
 De vorm is symmetrisch gemodelleerd. De intacte flank dient als voorbeeld voor
 de beschadigde kant. Breuken, putjes en reparaties zijn weggelaten.
 
 De beoogde schaal is **1:1**. Het kijkmodel gebruikt centimeters. De opgegeven
 150 mm is geïnterpreteerd als de totale hoogte A. De eigenaar heeft de
-hartafstand C van 56 mm bevestigd. De overige maten zijn voorlopig.
+hartafstand C van 56 mm en de ruimte E van 10 mm bevestigd. De overige maten zijn voorlopig.
 Er is nog geen printset en de passing in de bestaande grille is niet getest.
 
 ## Maten en onderbouwing
@@ -22,10 +22,17 @@ Er is nog geen printset en de passing in de bestaande grille is niet getest.
 | A · Totale hoogte | 150 mm | Opgave van de eigenaar, opgevat als de afstand van de kruin tot de onderkant van de voeten |
 | B · Grootste buitenbreedte | ca. 85 mm | Verhouding tussen breedte en hoogte op de foto van de achterkant |
 | C · Hartafstand onderste gaten | 56 mm | Opgave van de eigenaar, elk hart ligt 28 mm uit de middenlijn |
-| D · Diepte bij de boog | ca. 47 mm | Schatting uit de zijaanzichten |
+| D · Diepte bij de boog | ca. 47 mm | Van achterrand tot voorrand, geschat uit de zijaanzichten |
+| E · Ruimte onder de boog | 10 mm | Loodrecht van de tafel tot de achterrand midden onder de boog, met beide verdikte uiteinden plat op tafel |
 | Opening tussen de voeten | ca. 32 mm | Foto met de rolmaat over de uiteinden |
 | Hart bovenste gat | ca. 9 mm onder de kruin | Op de symmetrieas van de boog |
 | Harten onderste gaten | ca. 15,5 mm boven de onderkant | Symmetrisch om de as van de boog |
+
+In v1 kwam de boog bij deze meetstand circa 18,6 mm los door de hoek van
+de voeten. In v2 vormen de twee voeten samen het steunvlak. De verdikking
+eindigt in het model op 39 mm vanaf de uiteinden. Vanaf daar volgt de achterrand
+over 111 mm een parabool die zonder knik op het steunvlak aansluit. Dit verloop
+is een ontwerpkeuze. Alleen de eindmaat E is gemeten.
 
 De rolmaat ligt niet overal in hetzelfde vlak als de gemeten rand. Perspectief
 en schade beïnvloeden de aflezing. De wanddikte en de drie blinde gaten
@@ -34,8 +41,10 @@ Gebruik de schattingen niet als boormal.
 
 ## Digitale controle
 
-De buitenmaten van het kijkmodel zijn afgerond 150 × 85 × 47 mm
-(hoogte × breedte × diepte). De controle van de driehoeken vond geen open
+De buitenmaten van het kijkmodel zijn afgerond 150 × 85 × 57 mm
+(hoogte × breedte × totale diepte). De totale diepte in de meetstand is
+D + E. Beide voeten liggen op hetzelfde vlak. De afstand tot de achterrand
+loopt aan beide kanten van 0 naar 10 mm. De controle van de driehoeken vond geen open
 randen of inconsistent gerichte aangrenzende vlakken. Doorsneden door de
 drie gaten bevestigen dat ze in het model blind eindigen. De onderste
 gatcentra liggen in het model 56 mm uit elkaar.

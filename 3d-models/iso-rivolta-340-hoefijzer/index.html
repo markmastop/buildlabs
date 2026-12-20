@@ -84,7 +84,7 @@ a { color: var(--polar); }
 <div class="wrap">
   <a class="bl-home" href="../../index.html" aria-label="Terug naar het Build Labs-overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Build Labs</a>
   <header>
-    <div class="eyebrow">Iso Rivolta 340 · Vormstudie v1</div>
+    <div class="eyebrow">Iso Rivolta 340 · Vormstudie v2</div>
     <h1>Hoefijzer uit de <span>grille</span></h1>
     <p class="lede">Het hoefijzer zit met de opening omlaag in het midden van de grille. De boog steekt naar voren en loopt uit in twee holle benen met schuine uiteinden. Draai het model om de drie montagegaten aan de achterkant te bekijken.</p>
   </header>
@@ -109,9 +109,10 @@ a { color: var(--polar); }
     <div class="spec"><dt>B · Buitenbreedte</dt><dd>≈ 85<small>mm</small></dd></div>
     <div class="spec"><dt>C · Hart op hart</dt><dd>56<small>mm</small></dd></div>
     <div class="spec"><dt>D · Diepte boog</dt><dd>≈ 47<small>mm</small></dd></div>
+    <div class="spec"><dt>E · Onder de boog</dt><dd>10<small>mm</small></dd></div>
   </dl>
 
-  <p class="note"><strong>Vormstudie v1 · beoogde schaal 1:1.</strong> De opgegeven 150 mm is als totale hoogte gebruikt. De twee onderste gaten liggen 56 mm hart op hart. De breedte en diepte zijn geschat uit de foto’s van het origineel. Het model toont de vorm zonder breukschade. De passing in de grille is nog niet getest.</p>
+  <p class="note"><strong>Vormstudie v2 · beoogde schaal 1:1.</strong> Als de verdikte uiteinden plat op tafel liggen, loopt de achterrand vanaf de verdikking vloeiend op tot 10 mm boven de tafel. De breedte en de diepte van de boog zijn geschat uit de foto’s. De passing in de grille is nog niet getest.</p>
 
   <section id="meten">
     <h2>Het hoefijzer opmeten</h2>
@@ -133,19 +134,24 @@ a { color: var(--polar); }
         <text x="170" y="41">B · Buitenbreedte</text>
         <text x="170" y="350">C · 56 mm hart op hart</text>
       </svg>
-      <svg viewBox="0 0 310 376" role="img" aria-label="Zijkant. D is de diepte bij de boog, van de achterrand tot de voorrand.">
+      <svg id="zijkant" viewBox="0 0 310 376" role="img" aria-label="Zijkant. De verdikte uiteinden liggen plat tegen de tafellijn links. E is de 10 mm ruimte onder de boog. D is de diepte van de boog zelf, van achterrand tot voorrand.">
         <text class="aanzicht" x="155" y="21">Zijkant</text>
-        <path class="onderdeel" d="M116 66L194 67Q197 94 188 130Q180 180 179 241L181 245L184 290L128 304L116 248Q113 160 116 66Z"/>
-        <path d="M116 248L181 245" fill="none" stroke="var(--muted)"/>
-        <path class="hulp" d="M116 66V40M194 67V40M116 104H79M194 104H231"/>
-        <path class="maat" d="M116 47H194"/>
-        <text x="155" y="41">D · Diepte bij de boog</text>
+        <!-- 238 tekeneenheden = 150 mm. De achterrand raakt het tafelvlak bij de verdikking. -->
+        <path d="M107 53V316" stroke="var(--polar)" stroke-width="1.5"/>
+        <text transform="translate(96 216) rotate(-90)">Tafelvlak</text>
+        <path class="onderdeel" d="M122.87 66L197.44 67.35C195 99 180 124 175 163Q169 206 171 242L173 245L166.46 290L107 304V242.12Q107 154.06 122.87 66Z"/>
+        <path d="M107 242.12L173 245" fill="none" stroke="var(--muted)"/>
+        <path class="hulp" d="M122.87 66V40M197.44 67.35V40M117 104H79M190 104H231"/>
+        <path class="maat" d="M122.87 47H197.44"/>
+        <text x="160" y="41">D · Diepte bij de boog</text>
+        <path class="maat" d="M107 66H122.87" style="stroke-width:1"/>
+        <text x="60" y="70">E · 10 mm</text>
         <text x="58" y="98">Achter</text><text x="246" y="98">Voor</text>
-        <text x="155" y="350">Meet haaks op de achterrand</text>
+        <text x="155" y="350">E · Ruimte tussen tafel en boog</text>
       </svg>
     </div>
   </section>
-  <p class="note">Meet A en B aan de achterkant. Meet D bij de boog, haaks op het vlak dat tegen de grille ligt. Voor een pasproef zijn ook de hoogte van de gaten, de diameters, de boordieptes en de schroefdraad nodig. <a href="README.md">Maten en bronnen</a></p>
+  <p class="note">Meet A en B aan de achterkant. Druk beide verdikte uiteinden plat op tafel en meet E loodrecht van het tafelblad tot de achterrand midden onder de boog. Meet D vanaf die rand tot de voorrand. <a href="README.md">Maten en bronnen</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -188,7 +194,7 @@ a { color: var(--polar); }
     [4.25, 0.74,  2.70, 0.43, 3.94, 0.62],
     [4.24,-0.73,  2.66,-0.76, 3.94, 0.68],
     [4.17,-2.16,  2.54,-2.13, 3.97, 0.73],
-    [4.03,-3.56,  2.37,-3.55, 4.04, 0.77],
+    [4.03,-3.60,  2.37,-3.60, 4.04, 0.77],
     [3.82,-4.62,  2.17,-4.62, 4.10, 0.89],
     [3.64,-5.30,  2.03,-5.30, 4.15, 0.93],
     [3.40,-6.43,  1.81,-6.39, 4.21, 0.98],
@@ -234,7 +240,9 @@ a { color: var(--polar); }
     const binnenLip = 19, buitenLip = aantal-1;
     const voet = 2*stappen, boog = einde/2 - stappen;
     const hol = i => (i >= voet && i < boog) || (i >= einde-boog && i < einde-voet);
-    const achterrand = y => Math.max(0, -y-3.6)*.17;
+    // De verdikte voeten liggen op z = 0. De parabool begint daar met helling nul.
+    const overgang = -3.60, ruimteBoog = 1.0; // E in cm
+    const achterrand = y => ruimteBoog * (Math.max(0, y-overgang) / (stations[0][1]-overgang)) ** 2;
     function punt(x,y,z,licht=1) {
       kleuren.push(licht, licht, licht);
       posities.push(x,y,z);
@@ -245,13 +253,15 @@ a { color: var(--polar); }
     }
     for (let i=0; i<=einde; i++) {
       const [x,y,u,v,d,k] = doorsnede(i);
-      const afschuining = T.MathUtils.smoothstep(-y, 3.6, 7.5);
-      const schouder = T.MathUtils.smoothstep(-y, 3.55, 3.8);
+      const afschuining = T.MathUtils.smoothstep(-y, -overgang, 7.5);
+      const schouder = T.MathUtils.smoothstep(-y, -overgang, -overgang+.25);
+      // D blijft de lokale diepte. Behoud het dikteverloop van de voeten uit v1.
+      const voorrand = achterrand(y) + d + .13*schouder - .17*Math.max(0, overgang-y);
       profiel(k).forEach(([q,z],j) => {
         const rand = Math.sign(x)*schouder*.15*(1-q);
         const hoogte = y+(v-y)*q;
         const rug = achterrand(hoogte);
-        punt(x+(u-x)*q+rand, hoogte+.84*afschuining*z, rug+(d-rug+.13*schouder)*z,
+        punt(x+(u-x)*q+rand, hoogte+.84*afschuining*z, rug+(voorrand-rug)*z,
           j>binnenLip && j<buitenLip ? .14 : 1);
       });
     }
