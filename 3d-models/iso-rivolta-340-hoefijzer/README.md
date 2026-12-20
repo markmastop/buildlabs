@@ -11,7 +11,8 @@ De vorm is symmetrisch gemodelleerd. De intacte flank dient als voorbeeld voor
 de beschadigde kant. Breuken, putjes en reparaties zijn weggelaten.
 
 De beoogde schaal is **1:1**. Het kijkmodel gebruikt centimeters. De opgegeven
-150 mm is geïnterpreteerd als de totale hoogte A. De andere maten zijn voorlopig.
+150 mm is geïnterpreteerd als de totale hoogte A. De eigenaar heeft de
+hartafstand C van 56 mm bevestigd. De overige maten zijn voorlopig.
 Er is nog geen printset en de passing in de bestaande grille is niet getest.
 
 ## Maten en onderbouwing
@@ -20,7 +21,7 @@ Er is nog geen printset en de passing in de bestaande grille is niet getest.
 |---|---:|---|
 | A · Totale hoogte | 150 mm | Opgave van de eigenaar, opgevat als de afstand van de kruin tot de onderkant van de voeten |
 | B · Grootste buitenbreedte | ca. 85 mm | Verhouding tussen breedte en hoogte op de foto van de achterkant |
-| C · Hartafstand onderste gaten | ca. 57 mm | Afstand tussen de twee gatcentra op dezelfde foto |
+| C · Hartafstand onderste gaten | 56 mm | Opgave van de eigenaar, elk hart ligt 28 mm uit de middenlijn |
 | D · Diepte bij de boog | ca. 47 mm | Schatting uit de zijaanzichten |
 | Opening tussen de voeten | ca. 32 mm | Foto met de rolmaat over de uiteinden |
 | Hart bovenste gat | ca. 9 mm onder de kruin | Op de symmetrieas van de boog |
@@ -36,8 +37,8 @@ Gebruik de schattingen niet als boormal.
 De buitenmaten van het kijkmodel zijn afgerond 150 × 85 × 47 mm
 (hoogte × breedte × diepte). De controle van de driehoeken vond geen open
 randen of inconsistent gerichte aangrenzende vlakken. Doorsneden door de
-drie gaten bevestigen dat ze in het model blind eindigen. De maatvoering
-van de bevestiging moet nog aan het origineel worden gecontroleerd.
+drie gaten bevestigen dat ze in het model blind eindigen. De onderste
+gatcentra liggen in het model 56 mm uit elkaar.
 
 ## Bestanden en bronnen
 
@@ -55,9 +56,9 @@ van de bevestiging moet nog aan het origineel worden gecontroleerd.
 
 ## Volgende stappen
 
-1. Controleer A t/m D op het origineel volgens de [meettekening](index.html#meten).
+1. Controleer A, B en D op het origineel volgens de [meettekening](index.html#meten).
    Meet de diepte ook aan de voeten en controleer de hoek van het aanlegvlak.
-2. Meet de positie, richting, diameter, schroefdraad en diepte van de drie gaten.
+2. Meet de hoogte, richting, diameter, schroefdraad en diepte van de drie gaten.
    Controleer de wanddikte aan beide zijden.
 3. Werk de bevestiging uit in CAD en controleer eerst met een pasmal of de
    hartafstanden kloppen op de bestaande grille.

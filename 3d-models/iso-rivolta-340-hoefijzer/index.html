@@ -107,16 +107,16 @@ a { color: var(--polar); }
   <dl class="specs">
     <div class="spec"><dt>A · Totale hoogte</dt><dd>150<small>mm</small></dd></div>
     <div class="spec"><dt>B · Buitenbreedte</dt><dd>≈ 85<small>mm</small></dd></div>
-    <div class="spec"><dt>C · Hart op hart</dt><dd>≈ 57<small>mm</small></dd></div>
+    <div class="spec"><dt>C · Hart op hart</dt><dd>56<small>mm</small></dd></div>
     <div class="spec"><dt>D · Diepte boog</dt><dd>≈ 47<small>mm</small></dd></div>
   </dl>
 
-  <p class="note"><strong>Vormstudie v1 · beoogde schaal 1:1.</strong> De opgegeven 150 mm is als totale hoogte gebruikt. De overige maten zijn schattingen uit elf foto’s van het originele onderdeel. Het model toont de vorm zonder breukschade. De drie gaten zijn schematisch weergegeven. De passing in de grille is nog niet getest.</p>
+  <p class="note"><strong>Vormstudie v1 · beoogde schaal 1:1.</strong> De opgegeven 150 mm is als totale hoogte gebruikt. De twee onderste gaten liggen 56 mm hart op hart. De breedte en diepte zijn geschat uit de foto’s van het origineel. Het model toont de vorm zonder breukschade. De passing in de grille is nog niet getest.</p>
 
   <section id="meten">
     <h2>Het hoefijzer opmeten</h2>
     <div class="tekeningen">
-      <svg viewBox="0 0 310 376" role="img" aria-label="Achterkant. A is de totale hoogte, B de grootste buitenbreedte en C de hartafstand tussen de twee onderste gaten.">
+      <svg viewBox="0 0 310 376" role="img" aria-label="Achterkant. A is de totale hoogte, B de grootste buitenbreedte en C de hartafstand van 56 mm tussen de twee onderste gaten.">
         <defs>
           <marker id="pijl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="var(--hull)" d="M0 0 8 4 0 8Z"/></marker>
           <path id="holte" d="M162 72Q116 81 110 124Q99 194 112 259Q114 270 123 268Q130 268 129 258C119 207 118 142 134 109Q143 91 162 86Z"/>
@@ -125,13 +125,13 @@ a { color: var(--polar); }
         <path class="onderdeel" d="M117 304L143 302C128 221 123 166 137 118Q145 90 170 90Q195 90 203 118C217 166 212 221 197 302L223 304L238 238C244 175 241 115 219 89Q202 66 170 66Q138 66 121 89C99 115 96 175 102 238Z"/>
         <g fill="var(--sheet)" stroke="var(--muted)">
           <use href="#holte"/><use href="#holte" transform="translate(340 0) scale(-1 1)"/>
-          <circle cx="170" cy="80" r="4.6"/><circle cx="125" cy="279" r="4.6"/><circle cx="215" cy="279" r="4.6"/>
+          <circle cx="170" cy="80" r="4.6"/><circle cx="125.57" cy="279" r="4.6"/><circle cx="214.43" cy="279" r="4.6"/>
         </g>
-        <path class="hulp" d="M170 66H55M117 304H55M100 178V40M240 178V40M125 279V334M215 279V334"/>
-        <path class="maat" d="M62 66V304"/><path class="maat" d="M100 47H240"/><path class="maat" d="M125 326H215"/>
+        <path class="hulp" d="M170 66H55M117 304H55M100 178V40M240 178V40M125.57 279V334M214.43 279V334"/>
+        <path class="maat" d="M62 66V304"/><path class="maat" d="M100 47H240"/><path class="maat" d="M125.57 326H214.43"/>
         <text transform="translate(51 185) rotate(-90)">A · Totale hoogte</text>
         <text x="170" y="41">B · Buitenbreedte</text>
-        <text x="170" y="350">C · Hart op hart</text>
+        <text x="170" y="350">C · 56 mm hart op hart</text>
       </svg>
       <svg viewBox="0 0 310 376" role="img" aria-label="Zijkant. D is de diepte bij de boog, van de achterrand tot de voorrand.">
         <text class="aanzicht" x="155" y="21">Zijkant</text>
@@ -145,7 +145,7 @@ a { color: var(--polar); }
       </svg>
     </div>
   </section>
-  <p class="note">Meet A, B en C aan de achterkant. Meet D bij de boog, haaks op het vlak dat tegen de grille ligt. Voor een pasproef zijn ook de positie van het bovenste gat, de boordieptes en de schroefdraad nodig. <a href="README.md">Maten en bronnen</a></p>
+  <p class="note">Meet A en B aan de achterkant. Meet D bij de boog, haaks op het vlak dat tegen de grille ligt. Voor een pasproef zijn ook de hoogte van de gaten, de diameters, de boordieptes en de schroefdraad nodig. <a href="README.md">Maten en bronnen</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -316,8 +316,9 @@ a { color: var(--polar); }
       }
     }
     montagevlak(boog,einde-boog,0,6.6);
-    montagevlak(0,voet,-2.85,-5.95);
-    montagevlak(einde-voet,einde,2.85,-5.95);
+    const hartafstand = 5.6; // C in cm
+    montagevlak(0,voet,-hartafstand/2,-5.95);
+    montagevlak(einde-voet,einde,hartafstand/2,-5.95);
 
     const vorm = new T.BufferGeometry();
     vorm.setAttribute('position', new T.Float32BufferAttribute(posities, 3));
