@@ -84,10 +84,12 @@ a { color: var(--polar); }
 <div class="wrap">
   <a class="bl-home" href="../../index.html" aria-label="Terug naar het Build Labs-overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Build Labs</a>
   <header>
-    <div class="eyebrow">Iso Rivolta 340 · Vormstudie v2</div>
+    <div class="eyebrow">Iso Rivolta 340 · Printprototype v3</div>
     <h1>Hoefijzer uit de <span>grille</span></h1>
     <p class="lede">Het hoefijzer zit met de opening omlaag in het midden van de grille. De boog steekt naar voren en loopt uit in twee holle benen met schuine uiteinden. Draai het model om de drie montagegaten aan de achterkant te bekijken.</p>
   </header>
+
+  <p class="note"><a href="print/iso-rivolta-340-hoefijzer-v3.stl" download>Download STL v3</a> · <strong>Pasprint op schaal 1:1</strong> · Eén stuk van 85,1 × 150 × 57 mm. Laat de twee voeten op het printbed liggen met de zichtzijde omhoog. Gebruik ondersteuning vanaf het printbed. <a href="#pasprint">Printinstellingen</a></p>
 
   <section class="model" aria-label="Hoefijzer in 3D">
     <div class="viewer">
@@ -112,7 +114,13 @@ a { color: var(--polar); }
     <div class="spec"><dt>E · Onder de boog</dt><dd>10<small>mm</small></dd></div>
   </dl>
 
-  <p class="note"><strong>Vormstudie v2 · beoogde schaal 1:1.</strong> Als de verdikte uiteinden plat op tafel liggen, loopt de achterrand vanaf de verdikking vloeiend op tot 10 mm boven de tafel. De breedte en de diepte van de boog zijn geschat uit de foto’s. De passing in de grille is nog niet getest.</p>
+  <p class="note">Als de verdikte uiteinden plat op tafel liggen, loopt de achterrand vanaf de verdikking vloeiend op tot 10 mm boven de tafel. De breedte en de diepte van de boog zijn geschat uit de foto’s. De drie blinde gaten hebben een voorlopige diameter van 5,5 mm en geen schroefdraad. De passing in de grille is nog niet getest.</p>
+
+  <section id="pasprint">
+    <h2>Pasprint op de Bambu Lab P2S</h2>
+    <p>Open de STL op 100% in millimeters. De achterkant met de gaten wijst al naar beneden. Voor de proefslice gebruikten we Generic PLA, een nozzle van 0,4 mm, lagen van 0,16 mm, 4 wanden en 15% vulling.</p>
+    <p class="note"><strong>Ondersteuning</strong> · Kies Normaal (automatisch), stijl Snug, alleen vanaf het printbed, met een drempelhoek van 30°. Schakel ondersteuning van bruggen uit. Controleer na het printen vooral het bovenste gat op achtergebleven steunmateriaal. Bambu Studio schat het verbruik op 99 g en de printtijd op 3 uur en 31 minuten.</p>
+  </section>
 
   <section id="meten">
     <h2>Het hoefijzer opmeten</h2>
@@ -156,52 +164,30 @@ a { color: var(--polar); }
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script>
-(() => {
-  const T = window.THREE;
-  const canvas = document.getElementById('stage');
-  const status = document.getElementById('status');
-  const preview = document.documentElement.classList.contains('kaart');
-  let renderer;
-  try {
-    if (!T?.OrbitControls) throw new Error();
-    renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  } catch {
-    canvas.hidden = document.querySelector('.hint').hidden = true;
-    return;
-  }
-  status.hidden = true;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.outputEncoding = T.sRGBEncoding;
-  const scene = new T.Scene();
-  const camera = new T.OrthographicCamera(-7, 7, 7, -7, .1, 120);
-  const controls = new T.OrbitControls(camera, canvas);
-  controls.enablePan = false;
-  controls.minZoom = .65;
-  controls.maxZoom = 5;
+<script id="hoefijzer-model">
+  // Eén bron voor de 3D-weergave en de STL in print/.
+  function maakHoefijzer(T) {
+    // Halve contour in cm, van de kruin naar de voet, afgeleid van de achteraanzichtfoto.
+    // Buitenrand (x, y), binnenrand (x, y), diepte en overgang van holle lip naar smalle rug.
+    const stations = [
+      [0,    7.50,  0,    5.95, 4.70, 0],
+      [0.74, 7.43,  0.63, 5.88, 4.68, 0.02],
+      [1.73, 7.18,  1.24, 5.64, 4.62, 0.06],
+      [2.62, 6.66,  1.79, 5.20, 4.51, 0.12],
+      [3.30, 5.89,  2.12, 4.58, 4.36, 0.21],
+      [3.76, 4.77,  2.40, 3.68, 4.20, 0.33],
+      [4.03, 3.46,  2.56, 2.69, 4.04, 0.45],
+      [4.18, 2.10,  2.66, 1.55, 3.97, 0.54],
+      [4.25, 0.74,  2.70, 0.43, 3.94, 0.62],
+      [4.24,-0.73,  2.66,-0.76, 3.94, 0.68],
+      [4.17,-2.16,  2.54,-2.13, 3.97, 0.73],
+      [4.03,-3.60,  2.37,-3.60, 4.04, 0.77],
+      [3.82,-4.62,  2.17,-4.62, 4.10, 0.89],
+      [3.64,-5.30,  2.03,-5.30, 4.15, 0.93],
+      [3.40,-6.43,  1.81,-6.39, 4.21, 0.98],
+      [3.12,-7.50,  1.60,-7.35, 4.28, 1]
+    ];
 
-  // Halve contour in cm, van de kruin naar de voet, afgeleid van de achteraanzichtfoto.
-  // Buitenrand (x, y), binnenrand (x, y), diepte en overgang van holle lip naar smalle rug.
-  const stations = [
-    [0,    7.50,  0,    5.95, 4.70, 0],
-    [0.74, 7.43,  0.63, 5.88, 4.68, 0.02],
-    [1.73, 7.18,  1.24, 5.64, 4.62, 0.06],
-    [2.62, 6.66,  1.79, 5.20, 4.51, 0.12],
-    [3.30, 5.89,  2.12, 4.58, 4.36, 0.21],
-    [3.76, 4.77,  2.40, 3.68, 4.20, 0.33],
-    [4.03, 3.46,  2.56, 2.69, 4.04, 0.45],
-    [4.18, 2.10,  2.66, 1.55, 3.97, 0.54],
-    [4.25, 0.74,  2.70, 0.43, 3.94, 0.62],
-    [4.24,-0.73,  2.66,-0.76, 3.94, 0.68],
-    [4.17,-2.16,  2.54,-2.13, 3.97, 0.73],
-    [4.03,-3.60,  2.37,-3.60, 4.04, 0.77],
-    [3.82,-4.62,  2.17,-4.62, 4.10, 0.89],
-    [3.64,-5.30,  2.03,-5.30, 4.15, 0.93],
-    [3.40,-6.43,  1.81,-6.39, 4.21, 0.98],
-    [3.12,-7.50,  1.60,-7.35, 4.28, 1]
-  ];
-
-  function maakHoefijzer() {
     const spiegel = ([x,y,u,v,d,k]) => [-x,y,-u,v,d,k];
     const rijen = [...stations.slice(1).reverse().map(spiegel), ...stations];
     const stappen = 10;
@@ -338,6 +324,30 @@ a { color: var(--polar); }
     vorm.center();
     return vorm;
   }
+</script>
+<script>
+(() => {
+  const T = window.THREE;
+  const canvas = document.getElementById('stage');
+  const status = document.getElementById('status');
+  const preview = document.documentElement.classList.contains('kaart');
+  let renderer;
+  try {
+    if (!T?.OrbitControls) throw new Error();
+    renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch {
+    canvas.hidden = document.querySelector('.hint').hidden = true;
+    return;
+  }
+  status.hidden = true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  const scene = new T.Scene();
+  const camera = new T.OrthographicCamera(-7, 7, 7, -7, .1, 120);
+  const controls = new T.OrbitControls(camera, canvas);
+  controls.enablePan = false;
+  controls.minZoom = .65;
+  controls.maxZoom = 5;
 
   // Lichtvlakken van een virtuele studio in de spiegeling van het gepolijste metaal.
   // De camera is orthografisch, dus alle kijkstralen lopen evenwijdig aan de z-as.
@@ -378,7 +388,7 @@ a { color: var(--polar); }
         #include <encodings_fragment>
       }`
   });
-  const model = new T.Mesh(maakHoefijzer(), materiaal);
+  const model = new T.Mesh(maakHoefijzer(T), materiaal);
   scene.add(model);
 
   const knoppen = document.querySelectorAll('[data-view]');

@@ -20,7 +20,7 @@ Mappen die nog niet nodig zijn, mogen ontbreken.
 | [ortelius](ortelius/index.html) | Printprototype v6 (romp en opbouw v5, aandrijving v6), met relingen, dekuitrusting en helikopters |
 | [smit-lloyd-109](smit-lloyd-109/index.html) | Printbaar prototype (v31) |
 | [porsche-911-targa-1971](porsche-911-targa-1971/index.html) | Visueel ontwerpvoorstel en eerste 3D-vormstudie 1:10 (gelijkenis nog te beoordelen) |
-| [Iso Rivolta 340 · Hoefijzer](iso-rivolta-340-hoefijzer/index.html) | Vormstudie v2 · 150 mm hoog · 10 mm ruimte onder de boog · onderste montagegaten 56 mm hart op hart · [meettekening](iso-rivolta-340-hoefijzer/index.html#meten) |
+| [Iso Rivolta 340 · Hoefijzer](iso-rivolta-340-hoefijzer/index.html) | Printprototype v3 · 150 mm hoog · [1 STL](iso-rivolta-340-hoefijzer/print/iso-rivolta-340-hoefijzer-v3.stl) · 10 mm ruimte onder de boog · onderste montagegaten 56 mm hart op hart · digitaal gesliced, passing nog te testen · [meettekening](iso-rivolta-340-hoefijzer/index.html#meten) |
 | [porsche-911-f-model-dash-subwoofer](porsche-911-f-model-dash-subwoofer/index.html) | Printklaar (v2.5.1) |
 | [porsche-911-f-model-dash-double-front-speaker](porsche-911-f-model-dash-double-front-speaker/index.html) | Ontwerp klaar (v7) |
 | [EnergyDeck 7-inch behuizing](energydeck-7-inch/index.html) | Printprototype v9 voor het ELECROW CrowPanel Advance 7.0 (DIS02170A) |
