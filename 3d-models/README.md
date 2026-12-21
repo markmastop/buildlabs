@@ -26,5 +26,5 @@ Mappen die nog niet nodig zijn, mogen ontbreken.
 | [EnergyDeck 7-inch behuizing](energydeck-7-inch/index.html) | Printprototype v9 voor het ELECROW CrowPanel Advance 7.0 (DIS02170A) |
 | [EnergyDeck 5-inch behuizing](energydeck-5-inch/index.html) | Printprototype · STL + STEP |
 | [Zes geometrische workshopmodellen](workshopmodellen/index.html) | 6 STL · Blender |
-| [Stapelrand voor SOCKERBIT](sockerbit-stapelrand/index.html) | Concept v1 · 30 mm verhoging · open voorkant |
+| [Stapelrand voor SOCKERBIT](sockerbit-stapelrand/index.html) | Printprototype v1 · 30 mm verhoging · [1 STL](sockerbit-stapelrand/stapelrand-v1.stl) + 1 passtuk |
 | [Truma Therme-montageplaat](truma-therme-montageplaat/index.html) | Printprototype v17 · STL |
