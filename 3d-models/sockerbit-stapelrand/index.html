@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<link rel="stylesheet" href="../model-zoom.css">
+<script src="../model-zoom.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stapelrand voor SOCKERBIT · v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column like a shipyard drawing sheet — model viewer on top, spec strip, then the parts list grouped per system. */
+:root {
+  --ice: #edf2f5;
+  --sheet: #f8fafb;
+  --ink: #14212c;
+  --muted: #536472;
+  --rule: #d3dde4;
+  --hull: #b3261e;
+  --polar: #1f6f94;
+  --stage: #dfe8ee;
+  --display: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ice: #0d1720; --sheet: #142330; --ink: #e4ecf1; --muted: #93a6b4; --rule: #263a4a;
+  --hull: #e0574d; --polar: #6cb8d9; --stage: #0f1e2a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ice: #0d1720; --sheet: #142330; --ink: #e4ecf1; --muted: #93a6b4; --rule: #263a4a;
+  --hull: #e0574d; --polar: #6cb8d9; --stage: #0f1e2a; color-scheme: dark }
+
+body { background: var(--ice); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--polar); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 9vw, 76px); line-height: .9; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 span { color: var(--hull); }
+.lede { color: var(--muted); margin: 6px 0 0; }
+
+.viewer { background: var(--stage); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; position: relative; }
+#stage { width: 100%; display: block; touch-action: none; }
+.hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.controls button { font: 500 14px var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.controls button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.controls button[aria-pressed="true"] { border-color: var(--polar); }
+.controls button[aria-pressed="true"]::before { background: var(--polar); border-color: var(--polar); }
+.views button::before { display: none; }
+.controls button:disabled { opacity: .45; cursor: default; }
+[hidden] { display: none !important; }
+.controls button:focus-visible, input:focus-visible { outline: 2px solid var(--polar); outline-offset: 2px; }
+
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.spec { padding: 12px 12px 12px 0; display: grid; gap: 2px; }
+.spec dt { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.spec dd { margin: 0; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.spec dd small { font-family: var(--body); font-size: 13px; color: var(--muted); margin-left: 3px; }
+
+h2 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; margin: 0; }
+.note { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+.note strong { color: var(--ink); font-weight: 500; }
+@media (min-width: 760px) { .groups { grid-template-columns: 1fr 1fr; gap: 28px 36px; } }
+</style>
+<style>body{margin:0}.wrap>*{min-width:0}.viewer{height:clamp(360px,60vh,620px)}#stage{height:100%}.controls{margin-top:12px}.specs{margin:0}section p{margin:8px 0 0}</style>
+<style>.bl-home{justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:8px;width:max-content;margin:0 0 4px;padding:7px 14px 7px 11px;border:1px solid rgba(127,140,150,.45);border-radius:999px;font:500 14px/1 "IBM Plex Sans",system-ui,sans-serif;color:inherit;text-decoration:none;background:transparent;transition:border-color .15s,background .15s}.bl-home:hover{border-color:currentColor;background:rgba(127,140,150,.12)}.bl-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}.bl-home svg{width:15px;height:15px;flex:none}</style>
+<link rel="stylesheet" href="../kaart.css">
+<script src="../kaart.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <a class="bl-home" href="../../index.html" aria-label="Terug naar het Build Labs-overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Build Labs</a>
+  <header>
+    <div class="eyebrow">Werkplaats · Concept v1 · Schaal 1:1</div>
+    <h1>Stapelrand voor <span>SOCKERBIT</span></h1>
+    <p class="lede">De rode U rust op het rechte deel van de onderste bak. De bovenste bak staat 30 mm hoger en kan recht omhoog van de rand af. Aan de schuine voorkant blijft de hele opening vrij voor je printonderdelen.</p>
+  </header>
+  <section>
+    <div class="viewer">
+      <canvas id="stage" aria-label="Draaibaar model van twee bakken met een rode stapelrand"></canvas>
+      <span class="hint">Slepen om te draaien</span>
+    </div>
+    <div class="controls views">
+      <button data-view="stack" aria-pressed="true">Gestapeld</button>
+      <button data-view="side" aria-pressed="false">Zijaanzicht</button>
+      <button data-view="apart" aria-pressed="false">Uit elkaar</button>
+      <button data-view="frame" aria-pressed="false">Losse rand</button>
+      <button data-view="base" aria-pressed="false">Onderkant bak</button>
+    </div>
+    <div class="controls"><button id="stops" aria-pressed="false">Proef met twee nokjes</button></div>
+    <p id="caption" aria-live="polite"></p>
+  </section>
+  <dl class="specs">
+    <div class="spec"><dt>Verhoging</dt><dd>30 mm</dd></div>
+    <div class="spec"><dt>Rechte rand</dt><dd>145 mm</dd></div>
+    <div class="spec"><dt>Voet van de bak</dt><dd>150 × 220 mm</dd></div>
+    <div class="spec"><dt>Overstek voor</dt><dd>85 mm</dd></div>
+  </dl>
+  <section><h2>Waar draagt de bak?</h2>
+    <p>Alleen de smalle, rondom lopende voet raakt de rode rand. De twee zijden en de achterkant ondersteunen die voet. Het midden met het etiket ligt hoger. Twee optionele nokjes aan de binnenkant van de achterste voetrand kunnen de bak bij het naar voren schuiven opvangen.</p>
+  </section>
+  <section><h2>Hoe ver mag het gewicht naar voren?</h2>
+    <p>Vanaf de achterkant begint de voet op 10 mm en eindigt hij op 230 mm. Het midden ligt op 120 mm, slechts 25 mm achter het einde van de steun. Ligt het gezamenlijke zwaartepunt van bak en inhoud voorbij de steun, dan kan de bak voorover kantelen. Leg zware onderdelen achterin. De nokjes voorkomen kantelen niet.</p>
+  </section>
+  <div class="note"><strong>Concept v1 voor de open bak van 19 × 26 × 15 cm.</strong> De voetbreedte van 150 mm is gemeten. De breedte van het vlakke strookje rondom en de diepte van de uitsparing zijn nog geschat. Eerst een passtuk en een kantelproef met de beoogde inhoud. Er zijn nog geen printbestanden.</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const canvas = document.querySelector('#stage'), kaart = document.documentElement.classList.contains('kaart');
+const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(-20,20,20,-20,.1,300);
+const controls = new THREE.OrbitControls(camera,canvas);
+controls.enablePan=false;
+controls.minZoom=.5;
+controls.maxZoom=5;
+const zon = new THREE.DirectionalLight(0xfffaf3,.86);
+zon.position.set(-35,60,30);
+scene.add(zon,new THREE.HemisphereLight(0xffffff,0x8995a2,.88));
+const wit = new THREE.MeshStandardMaterial({color:0xf4f3ea,side:THREE.DoubleSide});
+const rood = new THREE.MeshStandardMaterial({color:0xc53124,side:THREE.DoubleSide});
+
+// Werkplaatsmaten in mm, scène in cm. Diepte z vanaf de achterrand.
+const B=145, G=10, F=220, E=150, A=185, H=163, D=8;
+const strook=9, verdieping=4; // Nog na te meten
+function punt(x,y,z){return [x/10,y/10,(z-130)/10]}
+function vlak(groep,rijen,materiaal,sluit=false){
+  const n=rijen[0].length, pos=[];
+  for(let i=1;i<rijen.length;i++){
+    const a=rijen[i-1], b=rijen[i];
+    for(let j=0;j<n-1+Number(sluit);j++){
+      const k=(j+1)%n;
+      pos.push(...a[j],...a[k],...b[k],...a[j],...b[k],...b[j]);
+    }
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geo.computeVertexNormals();
+  groep.add(new THREE.Mesh(geo,materiaal));
+}
+// Afgeronde omtrek met een extra punt op de knik van iedere zijwand.
+function omtrek(w,achter,voor,r,y,helling=false){
+  const rij=[];
+  function voeg(x,z){rij.push(punt(x,y-(helling?Math.max(0,z-B)*.52:0),z))}
+  for(let i=0;i<4;i++){
+    const x=(i===0||i===3?1:-1)*(w-r), z=i<2?voor-r:achter+r;
+    for(let j=0;j<=16;j++){
+      const t=(i+j/16)*Math.PI/2;
+      voeg(x+r*Math.cos(t),z+r*Math.sin(t));
+    }
+    if(i===1||i===3)voeg(i===1?-w:w,B);
+  }
+  return rij;
+}
+const bak=new THREE.Group(), rand=new THREE.Group(), nokjes=new THREE.Group();
+const w=E/2, eind=G+F, binnen=H/2, buiten=A/2;
+const voet=omtrek(w,G,eind,10,0);
+const kern=omtrek(w-strook-3,G+strook+3,eind-strook-3,6,verdieping);
+const wand=omtrek(binnen+2,9,251,14,150-D,true);
+const opening=omtrek(binnen,11,249,12,150,true);
+const vloer=omtrek(w-2,G+2,eind-2,9,7);
+vlak(bak,[kern.map(()=>punt(0,verdieping,120)),kern,
+  omtrek(w-strook,G+strook,eind-strook,5,0),voet,
+  omtrek(w+1,G,eind+1,11,3),wand,
+  omtrek(buiten,0,260,18,150-D,true),omtrek(buiten,0,260,18,150,true),
+  opening,vloer,vloer.map(()=>punt(0,7,120))],wit,true);
+const boven=bak.clone();
+scene.add(bak,boven,rand);
+rand.add(nokjes);
+// U-profiel met vrije buitenlip onderaan en zijgeleiding bovenaan.
+const profiel=[[65,30],[76,30],[76,33],[93,33],[95,31],[95,-6],
+  [93,-6],[93,0],[80,0],[80,-6],[78,-6],[78,0],[65,24]];
+function pad(x,y){
+  const z=x===65?28:x===76?8.5:x===78?16:x===80?14:buiten-x;
+  const r=Math.max(5,18+x-buiten);
+  const rij=[punt(-x,y,B)];
+  for(const s of [-1,1]){
+    for(let i=0;i<=24;i++){
+      const t=(s<0?i:24-i)*Math.PI/48;
+      rij.push(punt(s*(x-r+r*Math.cos(t)),y,z+r-r*Math.sin(t)));
+    }
+  }
+  rij.push(punt(x,y,B));
+  return rij;
+}
+const banen=profiel.map(([x,y])=>pad(x,y));
+vlak(rand,[...banen,banen[0]],rood);
+const driehoeken=THREE.ShapeUtils.triangulateShape(profiel.map(([x,y])=>new THREE.Vector2(x,y)),[]);
+for(const s of [-1,1]){
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(driehoeken.flatMap(ids=>ids.flatMap(i=>punt(s*profiel[i][0],profiel[i][1],B))),3));
+  geo.computeVertexNormals();
+  rand.add(new THREE.Mesh(geo,rood));
+  const nok=new THREE.Mesh(new THREE.BoxGeometry(1.6,.2,.3),rood);
+  nok.position.set(...punt(s*42,31,G+strook+5));
+  nokjes.add(nok);
+}
+nokjes.visible=false;
+const standen={
+  stack:[[1,.56,1.35],16.5,39,42,'Til de bovenste bak recht omhoog. De U ligt los over de rechte rand.'],
+  side:[[-1,0,0],16.5,38,31,'Links is achter. De blauwe lijn markeert het midden van de voet, de rode het einde van de steun.'],
+  apart:[[1,.55,1.35],23,53,42,'Van onder naar boven zie je de bak, het U-profiel en de tweede bak.'],
+  frame:[[.65,1,1],16,27,30,'De binnenste trede draagt de voet. De buitenste lip valt over de bakrand.'],
+  base:[[.35,-1,.3],6,36,35,'De vlakke strook rondom draagt het gewicht. Breedte en diepte van de uitsparing zijn voorlopig geschat.']
+};
+const lijnen=new THREE.Group();
+for(const z of [G+F/2,B]){
+  const geo=new THREE.BufferGeometry().setFromPoints([165,212].map(y=>new THREE.Vector3(...punt(-100,y,z))));
+  lijnen.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:z===B?0xb3261e:0x1f6f94})));
+}
+scene.add(lijnen);
+let stand='stack';
+function teken(){renderer.render(scene,camera)}
+function formaat(){
+  const breed=canvas.clientWidth, hoog=canvas.clientHeight;
+  if(!breed||!hoog)return;
+  renderer.setSize(breed,hoog,false);
+  const [,,h,b]=standen[stand], ratio=breed/hoog;
+  camera.top=Math.max(h,b/ratio)/2;
+  camera.bottom=-camera.top;
+  camera.right=camera.top*ratio;
+  camera.left=-camera.right;
+  camera.updateProjectionMatrix();
+  teken();
+}
+function toon(naam){
+  stand=naam;
+  const [richting,y,,,tekst]=standen[naam];
+  bak.visible=naam!=='frame';
+  boven.visible=!['frame','base'].includes(naam);
+  rand.visible=naam!=='base';
+  lijnen.visible=naam==='side';
+  rand.position.y=naam==='apart'?21:15;
+  boven.position.y=naam==='apart'?31:18;
+  controls.target.set(0,y,naam==='frame'?-5.8:0);
+  camera.position.set(...richting).normalize().multiplyScalar(80).add(controls.target);
+  camera.zoom=1;
+  controls.update();
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===naam)));
+  document.querySelector('#caption').textContent=tekst;
+  formaat();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>toon(b.dataset.view));
+document.querySelector('#stops').onclick=e=>{
+  nokjes.visible=!nokjes.visible;
+  e.currentTarget.setAttribute('aria-pressed',String(nokjes.visible));
+  toon('frame');
+};
+controls.addEventListener('change',teken);
+if(kaart){
+  controls.enableZoom=false;
+  startKaartrotatie(canvas,actief=>{
+    controls.autoRotate=actief;
+    renderer.setAnimationLoop(actief?()=>controls.update():null);
+  });
+}else voegModelzoomToe(controls,camera,canvas,()=>toon('stack'));
+new ResizeObserver(formaat).observe(canvas);
+toon('stack');
+</script>
+</body>
+</html>
