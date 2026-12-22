@@ -20,6 +20,7 @@ Mappen die nog niet nodig zijn, mogen ontbreken.
 | [ortelius](ortelius/index.html) | Printprototype v6 (romp en opbouw v5, aandrijving v6), met relingen, dekuitrusting en helikopters |
 | [smit-lloyd-109](smit-lloyd-109/index.html) | Printbaar prototype (v31) |
 | [porsche-911-targa-1971](porsche-911-targa-1971/index.html) | Visueel ontwerpvoorstel en eerste 3D-vormstudie 1:10 (gelijkenis nog te beoordelen) |
+| [Porsche 911 Targa op sokkel](porsche-911-targa-op-sokkel/index.html) | Printprototype v1 · auto 100 mm lang · ca. 1:40,7 · [3MF](porsche-911-targa-op-sokkel/print/3mf/porsche-911-targa-op-sokkel-v1.3mf) en STL · één geheel met sokkel van 112 × 56 mm · digitaal gesliced, nog niet fysiek geprint |
 | [Iso Rivolta 340 · Hoefijzer](iso-rivolta-340-hoefijzer/index.html) | Printprototype v3 · 150 mm hoog · [1 STL](iso-rivolta-340-hoefijzer/print/iso-rivolta-340-hoefijzer-v3.stl) · 10 mm ruimte onder de boog · onderste montagegaten 56 mm hart op hart · digitaal gesliced, passing nog te testen · [meettekening](iso-rivolta-340-hoefijzer/index.html#meten) |
 | [porsche-911-f-model-dash-subwoofer](porsche-911-f-model-dash-subwoofer/index.html) | Printklaar (v2.5.1) |
 | [porsche-911-f-model-dash-double-front-speaker](porsche-911-f-model-dash-double-front-speaker/index.html) | Ontwerp klaar (v7) |

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<link rel="stylesheet" href="../model-zoom.css">
+<script src="../model-zoom.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porsche 911 Targa op sokkel · v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column like a shipyard drawing sheet — model viewer on top, spec strip, then the parts list grouped per system. */
+:root {
+  --ice: #edf2f5;
+  --sheet: #f8fafb;
+  --ink: #14212c;
+  --muted: #536472;
+  --rule: #d3dde4;
+  --hull: #b3261e;
+  --polar: #1f6f94;
+  --stage: #dfe8ee;
+  --display: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ice: #0d1720; --sheet: #142330; --ink: #e4ecf1; --muted: #93a6b4; --rule: #263a4a;
+  --hull: #e0574d; --polar: #6cb8d9; --stage: #0f1e2a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ice: #0d1720; --sheet: #142330; --ink: #e4ecf1; --muted: #93a6b4; --rule: #263a4a;
+  --hull: #e0574d; --polar: #6cb8d9; --stage: #0f1e2a; color-scheme: dark }
+
+body { background: var(--ice); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--polar); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 9vw, 76px); line-height: .9; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 span { color: var(--hull); }
+.lede { color: var(--muted); margin: 6px 0 0; }
+
+.viewer { background: var(--stage); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; position: relative; }
+#stage { width: 100%; display: block; touch-action: none; }
+.hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.controls button { font: 500 14px var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.controls button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.controls button[aria-pressed="true"] { border-color: var(--polar); }
+.controls button[aria-pressed="true"]::before { background: var(--polar); border-color: var(--polar); }
+.views button::before { display: none; }
+.controls button:disabled { opacity: .45; cursor: default; }
+[hidden] { display: none !important; }
+.controls button:focus-visible, input:focus-visible { outline: 2px solid var(--polar); outline-offset: 2px; }
+
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.spec { padding: 12px 12px 12px 0; display: grid; gap: 2px; }
+.spec dt { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.spec dd { margin: 0; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.spec dd small { font-family: var(--body); font-size: 13px; color: var(--muted); margin-left: 3px; }
+
+h2 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; margin: 0; }
+.note { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+.note strong { color: var(--ink); font-weight: 500; }
+@media (min-width: 760px) { .groups { grid-template-columns: 1fr 1fr; gap: 28px 36px; } }
+</style>
+<style>body{margin:0}.wrap>*{min-width:0}.viewer{height:clamp(300px,53vw,530px)}#stage{height:100%}.controls{margin-top:12px}.specs{margin:0}section p{margin:8px 0 0}</style>
+<style>.bl-home{justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:8px;width:max-content;margin:0 0 4px;padding:7px 14px 7px 11px;border:1px solid rgba(127,140,150,.45);border-radius:999px;font:500 14px/1 "IBM Plex Sans",system-ui,sans-serif;color:inherit;text-decoration:none;background:transparent;transition:border-color .15s,background .15s}.bl-home:hover{border-color:currentColor;background:rgba(127,140,150,.12)}.bl-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}.bl-home svg{width:15px;height:15px;flex:none}</style>
+<link rel="stylesheet" href="../kaart.css">
+<script src="../kaart.js"></script>
+<style>.note a,section a{color:var(--polar)}.viewer img{width:100%;height:100%;object-fit:contain;display:block}.viewer img[hidden]{display:none}.note{overflow-wrap:anywhere}.hint{right:12px}.wrap{box-sizing:border-box}.downloads{display:flex;flex-wrap:wrap;gap:8px 18px}</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="bl-home" href="../../index.html" aria-label="Terug naar het Build Labs-overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Build Labs</a>
+  <header>
+    <div class="eyebrow">Printprototype v1 · schaal ca. 1:40,7</div>
+    <h1>Porsche 911 <span>Targa</span> op sokkel</h1>
+    <p class="lede">De open Targa uit 1971 is van bumper tot bumper 10 cm lang. Je print de auto, de vijfspaakswielen en de sokkel met het opschrift ‘911 Targa’ in één stuk.</p>
+  </header>
+  <div class="note downloads">
+    <strong>Printbestanden v1</strong>
+    <a href="print/3mf/porsche-911-targa-op-sokkel-v1.3mf" download>3MF voor Bambu Studio</a>
+    <a href="print/stl/porsche-911-targa-op-sokkel-v1.stl" download>STL in millimeters</a>
+  </div>
+  <section aria-label="3D-model">
+    <div class="viewer">
+      <img src="porsche-911-targa-op-sokkel-v1.png" alt="De oranje 911 Targa op de sokkel, schuin van voren gezien">
+      <canvas id="stage" hidden aria-label="Draaibare 911 Targa met open dak en vaste sokkel"></canvas>
+      <span class="hint">Voorbeeld van het printmodel</span>
+    </div>
+    <div class="controls views" hidden>
+      <button data-view="start" aria-pressed="true">Schuin voor</button>
+      <button data-view="side" aria-pressed="false">Zijkant</button>
+      <button data-view="rear" aria-pressed="false">Schuin achter</button>
+      <button data-view="top" aria-pressed="false">Bovenaanzicht</button>
+      <button id="spin" aria-pressed="false">Draaien</button>
+    </div>
+  </section>
+  <dl class="specs">
+    <div class="spec"><dt>Lengte auto</dt><dd>100 <small>mm</small></dd></div>
+    <div class="spec"><dt>Sokkel</dt><dd>112 × 56 <small>mm</small></dd></div>
+    <div class="spec"><dt>Totale hoogte</dt><dd>35,2 <small>mm</small></dd></div>
+    <div class="spec"><dt>Opschrift in reliëf</dt><dd>0,72 <small>mm</small></dd></div>
+  </dl>
+  <section><h2>Printen op de P2S</h2>
+    <p>Open één van de twee bestanden op 100% en laat de sokkel vlak op het bed liggen. Kies Generic PLA, een nozzle van 0,4 mm en het profiel 0,12 mm High Quality. Stel drie wanden en 15% vulling in en laat supports uit.</p>
+    <p>Bambu Studio schat 42 g PLA en 3 uur en 16 minuten. De digitale proefslice verliep zonder waarschuwingen. Controleer bij de eerste print de voorruit, wielkasten en letters.</p>
+  </section>
+  <section><h2>Van de grote Targa naar de miniatuur</h2>
+    <p>De carrosserie en wielbasis volgen het <a href="../porsche-911-targa-1971/index.html">1:10-model uit 1971</a>. Een verstevigde voorruit en een terugliggende onderkant verbinden het interieur en de wielen met de sokkel. De wielen staan vast. Je hebt geen chassis, assen of lijm nodig.</p>
+    <p><a href="cad/porsche-911-targa-op-sokkel-v1.py" download>CAD-bron v1</a> · <a href="porsche-911-targa-op-sokkel-v1.png">Afbeelding van de STL</a></p>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="porsche-911-targa-op-sokkel-v1.js"></script>
+<script>
+function toonTarga() {
+  const canvas = document.querySelector('#stage');
+  const kaart = document.documentElement.classList.contains('kaart');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, kaart ? 1.4 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-7, 7, 5, -5, .1, 100);
+  const buffer = Uint8Array.from(atob(targaMesh.data), c => c.charCodeAt(0)).buffer;
+  const vertices = new Int16Array(buffer, 0, targaMesh.count * 3);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(vertices, a => a / 1000), 3));
+  geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(buffer, vertices.byteLength), 1));
+  geometry.translate(0, -.4, -1.55);
+  geometry.rotateX(-Math.PI / 2);
+  geometry.rotateY(Math.PI);
+  const material = new THREE.MeshStandardMaterial({color:new THREE.Color(0xf18127).convertSRGBToLinear(), roughness:.8, flatShading:true});
+  const model = new THREE.Mesh(geometry, material);
+  scene.add(model);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8292a0,.45));
+  const key = new THREE.DirectionalLight(0xfff4e3,.83);
+  key.position.set(-4,7,3);
+  const rim = new THREE.DirectionalLight(0xffffff,.34);
+  rim.position.set(4,4,-5);
+  scene.add(key,rim);
+  if (!kaart) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    model.castShadow = model.receiveShadow = key.castShadow = true;
+    key.shadow.mapSize.set(2048,2048);
+    key.shadow.normalBias = .008;
+    key.shadow.bias = -.0002;
+    Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.1,far:22});
+    key.shadow.camera.updateProjectionMatrix();
+  }
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enablePan = false;
+  controls.minZoom = .65;
+  controls.maxZoom = 5;
+  controls.autoRotateSpeed = 1.35;
+  const views = {start:[-9,9,17], side:[0,1.7,20], rear:[13,9,15], top:[0,20,.001]};
+  const buttons = document.querySelectorAll('[data-view]');
+  const spin = document.querySelector('#spin');
+  const draw = () => renderer.render(scene,camera);
+  function rotate(on) {
+    controls.autoRotate = on;
+    spin.setAttribute('aria-pressed',String(on));
+    if (on) buttons.forEach(b => b.setAttribute('aria-pressed','false'));
+    renderer.setAnimationLoop(on ? () => controls.update() : null);
+  }
+  function view(name) {
+    rotate(false);
+    camera.position.set(...views[name]);
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    controls.update();
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
+    draw();
+  }
+  controls.addEventListener('change', draw);
+  controls.addEventListener('start', () => {
+    rotate(false);
+    buttons.forEach(b => b.setAttribute('aria-pressed','false'));
+  });
+  buttons.forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
+  spin.addEventListener('click', () => rotate(!controls.autoRotate));
+  if (kaart) startKaartrotatie(canvas,rotate);
+  else voegModelzoomToe(controls,camera,canvas,() => view('start'));
+  document.querySelector('.viewer img').hidden = true;
+  canvas.hidden = false;
+  document.querySelector('.views').hidden = kaart;
+  document.querySelector('.hint').textContent = 'Slepen om te draaien · knijpen of Ctrl/⌘ + scroll om te zoomen';
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const half = Math.max(6.7, 3.95*w/h);
+    Object.assign(camera,{left:-half,right:half,top:half*h/w,bottom:-half*h/w});
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);
+    draw();
+  }
+  view('start');
+  new ResizeObserver(resize).observe(canvas.parentElement);
+  resize();
+}
+if (window.THREE && THREE.OrbitControls && typeof targaMesh !== 'undefined') {
+  try { toonTarga(); }
+  catch (error) { console.warn('De 3D-weergave is niet beschikbaar.',error); }
+}
+</script>
+</body>
+</html>
