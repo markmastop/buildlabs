@@ -1,6 +1,4 @@
-"""Genereer de stapelrand uit één stuk en dezelfde geometrie voor de kijker. Maten in mm."""
-import base64
-import re
+"""Genereer de stapelrand uit één stuk. Maten in mm."""
 from pathlib import Path
 
 import manifold3d as m
@@ -82,11 +80,3 @@ def exporteer(deel, naam):
 
 
 bestand = exporteer(model, 'stapelrand-v2.stl')
-
-# Deel de exacte driehoeken met de zelfstandig te openen projectpagina.
-pagina = mapje / 'index.html'
-bron = pagina.read_text()
-payload = base64.b64encode(bestand.read_bytes()).decode()
-bron, aantal = re.subn("const stl = '[^']*';", f"const stl = '{payload}';", bron)
-assert aantal == 1
-pagina.write_text(bron)

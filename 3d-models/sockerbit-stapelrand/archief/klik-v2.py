@@ -1,7 +1,4 @@
 """Driedelige variant van stapelrand v2. CAD in mm, kijker in cm."""
-import base64
-import json
-import re
 from pathlib import Path
 
 import manifold3d as m
@@ -78,9 +75,7 @@ for dx in np.arange(0,16,.25):
     assert (rechts.translate((dx,0,0)) ^ paar).volume() < 1e-6
 assert (rechts.translate((2,0,0)) ^ tong).volume() > 0
 
-# Rotatie naar printstand. De kijker leest dezelfde STL's met de inverse rotatie.
 plaat = []
-weergave = []
 for deel, naam, draai, positie in zip(delen, ['links','rechts','achterbrug'],
         [(0,-90,0),(0,90,0),(90,0,0)], [(15,20),(68,20),(15,0)]):
     assert deel.status() == m.Error.NoError and len(deel.decompose()) == 1
@@ -94,7 +89,6 @@ for deel, naam, draai, positie in zip(delen, ['links','rechts','achterbrug'],
     test = trimesh.load_mesh(pad)
     assert test.is_volume and np.all(test.extents < 245) and test.bounds[0,2] == 0
     print(naam, test.extents, round(test.volume/1000,1), 'cm³')
-    weergave.append([base64.b64encode(pad.read_bytes()).decode(),np.linalg.inv(mat).round(8).flatten().tolist()])
     if naam == 'achterbrug':
         test.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[0,0,1]))
         test.apply_translation([164,28,0])
@@ -104,9 +98,3 @@ for deel, naam, draai, positie in zip(delen, ['links','rechts','achterbrug'],
 samen = trimesh.util.concatenate(plaat)
 assert np.all(samen.extents < 245)
 samen.export(mapje / 'klik-plaat-v2.stl')
-
-pagina = mapje / 'index.html'
-bron = pagina.read_text()
-bron, aantal = re.subn(r'const klikData = .*?;', 'const klikData = '+json.dumps(weergave)+';', bron)
-assert aantal == 1
-pagina.write_text(bron)

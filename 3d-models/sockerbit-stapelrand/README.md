@@ -1,10 +1,12 @@
 # Stapelrand voor SOCKERBIT
 
-[Open het 3D-model](index.html) · Printprototype v2 · Schaal 1:1
+[Download stapelrand-v3.stl](stapelrand-v3.stl) · [Draaibaar model](index.html) · [CAD-bron](stapelrand-v3.py)
 
-U-vormige tussenrand voor twee open SOCKERBIT-bakken van 19 × 26 × 15 cm (503.161.82). De voet van de bovenste bak staat 30 mm boven het rechte randvlak. De voorkant blijft open. De bak kan verticaal van de rand worden getild.
+Printprototype v3 op schaal 1:1 voor de open bak van 19 × 26 × 15 cm (503.161.82). Print één STL per tussenlaag. De verhoging is 30 mm en de voorkant blijft open. De bovenbak kan recht omhoog van de beugel af.
 
-**Print [klik-plaat-v2.stl](klik-plaat-v2.stl) één keer per beugel.** Beide zijframes en de achterbrug staan samen op de plaat. Print op 100% zonder supports.
+## Wat veranderde er na de print van v2?
+
+De eigenaar meldde bij de klikversie speling in de verbindingen, wringen en een losse passing op de bak. V3 bestaat uit één doorlopende U met twee diagonale hoekribben. De zijwanden lopen schuin uit naar een tweezijdige groef. De twee achterhaakjes, de open driehoeken aan de voorzijde, de opstaande rand van 3 mm en de twee nokjes van 2 mm zijn behouden.
 
 ## Maten en bronnen
 
@@ -21,58 +23,34 @@ De eigenaar leverde foto's, de IKEA-maatschets en de volgende metingen in mm. De
 | G · terugligging voet achter | 10 |
 | H · binnenbreedte boven | 163 |
 
-Lengte en hoogte volgen de nominale 260 en 150 mm. A en H geven 11 mm per zijde, 1 mm meer dan C. Het model gebruikt A en H voor de omtrekken. De helling, afrondingen, wandvorm en de positie van de knik zijn benaderd. Bij de uitvoering uit één stuk is de afstand tussen de buitenste geleidelippen 186 mm. De binnenste geleiders staan 160 mm uit elkaar, van buitenkant tot buitenkant.
+Lengte en hoogte volgen de nominale 260 en 150 mm. A en H geven 11 mm per zijde, 1 mm meer dan C. Het model gebruikt A en H voor de omtrekken. De helling, afrondingen, wandvorm en de positie van de knik zijn benaderd.
 
-## Constructie en passing
+## Passing
 
-De liggers lopen door tot 205 mm, met open driehoeken die de laatste 60 mm boven de schuine rand dragen. De achterste veertongen zijn 16 mm breed en 2,5 mm dik en staan 44 mm uit het midden. De schouder ligt 8,5 mm onder de oplegging en grijpt 2 mm naar binnen. Deze ontwerpkeuzes moeten nog op de echte achterlip en eventuele ribben worden gecontroleerd.
+- De buitenste geleidelippen staan 185,8 mm uit elkaar. De binnenste meten samen 162,1 mm buitenwerks. Elke zijgroef is 11,85 mm breed en 5 mm diep en loopt van 26 tot 145 mm vanaf de achterkant. Bij een gecentreerde bak resteert per zijde 0,4 mm buiten en 0,45 mm binnen.
+- Achter is de groef 12 mm breed. De haken grijpen 2 mm onder de achterlip met 0,5 mm verticale speling. De veertongen staan 44 mm uit het midden.
+- De voet loopt van 10 tot 230 mm. De liggers overlappen de voet over 7 mm per zijde en eindigen op 205 mm, met 25 mm overstek vooraan. De breedte van de contactstrook (9 mm) en de diepte van de uitsparing (4 mm) zijn geschat. Tussen de achtergeleider en de nokjes is 13,5 mm vrij.
 
-De voet van de bovenste bak loopt bij uitlijning van 10 tot 230 mm en overlapt de liggers over 9 mm per zijde bij de klikversie en 10 mm uit één stuk. De voet steekt 25 mm voorbij de armen. De contactstrook van 9 mm en verdieping van 4 mm zijn geschat. De achterhaakjes borgen de beugel op de onderste bak. De opstaande U van 3 mm begrenst de bovenbak achter en opzij. Binnen de U is 154 mm ruimte. Twee afgeronde nokjes van 16 × 4 × 2 mm liggen op 44 mm uit het midden in de uitsparing van de voet. Ze beperken beweging naar voren en laten verticaal optillen toe.
+## Printen en monteren
 
-Tussen de achtergeleider en de nokjes is 13,5 mm vrij. Met de geschatte voetvorm is er digitaal ruimte in de uitgelijnde stand. De werkelijke voetrand, helling en diepte bepalen of de bak vlak rust. De geleiders sluiten kantelen niet uit.
+Print de STL van 190 × 212 × 47 mm op 100% in de aangeleverde stand met de opstaande rand op het bed. Kies automatische supports, ook op het model. Gebruik voor de eerste v3 het standaardprofiel hieronder. Maak het draagvlak, de nokjes, de driehoeken en de spleten achter de haakjes vrij van steunmateriaal.
 
-## Klikversie v2
+Plaats de groeven over beide rechte zijranden en controleer of beide haken onder de lip vallen. Stop bij klemmen of wit uitslaan. Controleer met twee lege bakken op tafel of de bovenbak vlak staat en zonder haken kan worden opgetild. Test vervolgens met lichte inhoud op speling, wringen en kantelen, ook bij belasting voorin.
 
-- [Printplaat met alle drie de onderdelen](klik-plaat-v2.stl) · 149 × 216 × 33 mm. Print op 100% in de aangeleverde stand. De drie losse volumes blijven samen op één plaat. Bij een vraag van de slicer over de onderlinge positie kun je de indeling behouden.
-- Losse STL’s voor vervanging, gezien vanaf de open voorkant · [links](klik-links-v2.stl), [rechts](klik-rechts-v2.stl) en [achterbrug](klik-achterbrug-v2.stl). Deze drie zitten ook in de plaat. Print ze dus één keer.
-- [CAD-bron voor de klikversie](klik-v2.py) · de zijframes liggen met de buitenkant op het bed en de achterbrug met de achterkant. De kleuren in de kijker onderscheiden de onderdelen. De slice gebruikt één kleur.
+## Slicevergelijking per beugel
 
-### Montage en controles
+Bambu Studio 02.09.02.65, P2S, 0,4 mm nozzle, Generic PETG, één plaat per beugel. Standaard gebruikt 0,20 mm lagen, vier wanden en 15% vulling. Zuiniger gebruikt 0,24 mm, drie wanden en 10% vulling. De totaalschattingen omvatten ook het steunmateriaal.
 
-1. Leg de brug met de nokjes omhoog en de haakjes naar achteren. Houd de armen naar voren en de brede draagvlakken naar binnen. Schuif de frames van buiten naar binnen op de lipjes. Controleer alle vier de borgschouders.
-2. Haak de brug op de bak. De afgeschuinde binnenlippen van de zijframes moeten binnen de opening vallen. Controleer de achterhaakjes en de vlakke oplegging. Test eerst twee lege bakken en daarna lichte inhoud op tafel. Controleer de naden, het schuiven en de kantelneiging, vooral bij belasting voorin.
+| Uitvoering | Standaard | Zuiniger |
+|---|---:|---:|
+| v2 uit één stuk | 7 u 53 · 176,15 g | 6 u 54 · 161,49 g |
+| v2 klikset | 3 u 29 · 128,42 g | 2 u 55 · 107,81 g |
+| **v3 uit één stuk** | **4 u 35 · 127,56 g** | **4 u 04 · 119,22 g** |
 
-De vensters zijn 13,6 × 5,6 mm. Bij de doorgang is 0,3 mm nominale speling per kant voorzien ten opzichte van de benodigde 13 × 5 mm. De schouders grijpen 1 mm voorbij de vensters. De CAD-controle toetst de eindstand en de inschuifweg met een benaderde rotatie van 2,3° per veer. Klikwerking, veerkracht, laaghechting en stabiliteit zijn nog niet fysiek getest.
+Bij het standaardprofiel daalt het extra materiaal inclusief supports van 36,94 g voor v2 uit één stuk naar 10,23 g voor v3. De klikset gebruikte geen supports. V3 kost 1 uur 6 minuten meer dan de klikset en gebruikt 0,86 g minder PETG.
 
-### Vergelijking per complete beugel
+## Controle en bron
 
-Bambu Studio 02.09.02.65, P2S met 0,4 mm nozzle, Generic PETG. De schattingen zijn inclusief eventuele supports. Standaard gebruikt 0,20 mm, vier wanden en 15% vulling. Zuiniger gebruikt 0,24 mm, drie wanden en 10% vulling.
+De STL is digitaal gecontroleerd als één gesloten volume. De nominale bakrand en geschatte voet passen in het model. Werkelijke passing, stijfheid, veerkracht en belastbaarheid van v3 zijn nog niet fysiek getest.
 
-| Profiel | Uit één stuk | Drie klikdelen | Besparing |
-|---|---:|---:|---:|
-| Standaard | 176,15 g · 7 u 53 | 128,42 g · 3 u 29 | 47,73 g · 4 u 24 |
-| Zuiniger | 161,49 g · 6 u 54 | 107,81 g · 2 u 55 | 53,68 g · 3 u 59 |
-
-De standaardplaat leverde met automatische supports aan en uit dezelfde tijd en hetzelfde gewicht op. De slicer genereerde geen supports. Ook de lichtere liggers en open achterbrug dragen bij aan de besparing. De varianten hebben geen bewezen gelijke draagkracht.
-
-## Uit één stuk printen en testen
-
-| Bestand | Doel | PETG | Tijd |
-|---|---|---:|---:|
-| [stapelrand-v2.stl](stapelrand-v2.stl) | Complete U inclusief beide haakjes, 190 × 212 × 47 mm | 176 g | 7 u 53 min |
-
-De STL uit één stuk is als één gesloten volume gecontroleerd en lokaal gesliced in Bambu Studio voor de P2S. Schattingen inclusief ondersteuning bij Generic PETG, 0,4 mm nozzle, 0,20 mm Standard, vier wanden en automatische ondersteuning ook op het model. Print op 100% in de aangeleverde stand met de opstaande rand op het bed.
-
-1. Verwijder steunmateriaal, ook in de spleet achter de veertong. Plaats de beugel op de onderste bak. Controleer of de schouder onder de lip valt. Trek de tong naar achteren om te lossen. Stop bij klemmen of wit uitslaan.
-2. Plaats de bovenbak en controleer of de voet vlak tussen geleider en nok ligt. Controleer of beide liggers vlak rusten en beide haken sluiten.
-3. Test twee lege bakken op tafel en daarna lichte inhoud. Controleer op schuiven, doorbuigen en loskomen. Passing, veerkracht en belastbaarheid zijn nog niet fysiek bevestigd.
-
-## Printstanden voor de uitvoering uit één stuk
-
-Bambu Studio schat voor de volledige v2 in de aangeleverde stand 139 g voor het onderdeel en 37 g extra inclusief supports. Met dezelfde instellingen kost de gebruiksstand 209 g en 10 u 20 min, op de achterzijde 192 g en 7 u 36 min en op de zijkant 242 g en 8 u 32 min.
-
-Een tweede slice in de aangeleverde stand met lagen van 0,24 mm, drie wanden en 10% vulling komt op 161 g en 6 u 54 min. Daarvan is nog 36 g extra materiaal inclusief supports. Controleer de sterkte van de haakjes en liggers vóór gebruik.
-
-## Bron
-
-[stapelrand-v2.py](stapelrand-v2.py) genereert de STL uit één stuk en verwerkt de volledige STL in [de kijker](index.html). Draai met Python 3.14, manifold3d 4.0.0, numpy 2.6.0rc1 en trimesh 5.2.5.
+Voer stapelrand-v3.py uit met Python 3.14, manifold3d 4.0.0, numpy 2.6.0rc1 en trimesh 5.2.5 om de STL en ingebedde geometrie opnieuw te maken. De oudere v2-bestanden staan in de map archief.
