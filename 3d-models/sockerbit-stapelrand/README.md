@@ -1,6 +1,6 @@
 # Stapelrand voor SOCKERBIT
 
-[Open het 3D-model](index.html) · Printprototype v1 · Schaal 1:1
+[Open het 3D-model](index.html) · Printprototype v2 · Schaal 1:1
 
 U-vormige tussenrand voor twee open SOCKERBIT-bakken van 19 × 26 × 15 cm (503.161.82). De voet van de bovenste bak staat 30 mm boven het rechte randvlak. De voorkant blijft open. De bak kan verticaal van de rand worden getild.
 
@@ -25,21 +25,29 @@ Lengte en hoogte volgen de nominale 260 en 150 mm. A en H geven 11 mm per zijde,
 
 De liggers lopen door tot 205 mm, met open driehoeken die de laatste 60 mm boven de schuine rand dragen. De achterste veertongen zijn 16 mm breed en 2,5 mm dik en staan 44 mm uit het midden. De schouder ligt 8,5 mm onder de oplegging en grijpt 2 mm naar binnen. Deze ontwerpkeuzes moeten nog op de echte achterlip en eventuele ribben worden gecontroleerd.
 
-De voet van de bovenste bak loopt bij uitlijning van 10 tot 230 mm en overlapt de liggers over 10 mm per zijde. De voet steekt 25 mm voorbij de armen. De contactstrook van 9 mm en verdieping van 4 mm zijn geschat. Het draagvlak is vlak voor de printoriëntatie. De haakjes borgen alleen de beugel. De bovenbak kan schuiven en de hele stapel kan kantelen.
+De voet van de bovenste bak loopt bij uitlijning van 10 tot 230 mm en overlapt de liggers over 10 mm per zijde. De voet steekt 25 mm voorbij de armen. De contactstrook van 9 mm en verdieping van 4 mm zijn geschat. De achterhaakjes borgen de beugel op de onderste bak. De opstaande U van 3 mm begrenst de bovenbak achter en opzij. Binnen de U is 154 mm ruimte. Twee afgeronde nokjes van 16 × 4 × 2 mm liggen op 44 mm uit het midden in de uitsparing van de voet. Ze beperken beweging naar voren en laten verticaal optillen toe.
+
+Tussen de achtergeleider en de nokjes is 13,5 mm vrij. Met de geschatte voetvorm is er digitaal ruimte in de uitgelijnde stand. De werkelijke voetrand, helling en diepte bepalen of de bak vlak rust. De geleiders sluiten kantelen niet uit.
 
 ## Printen en testen
 
 | Bestand | Doel | PETG | Tijd |
 |---|---|---:|---:|
-| [haakproef-v1.stl](haakproef-v1.stl) | Optioneel passtuk, 28 mm breed | 14 g | 49 min |
-| [stapelrand-v1.stl](stapelrand-v1.stl) | Complete U inclusief beide haakjes, 190 × 212 × 44 mm | 152 g | 5 u 42 min |
+| [haakproef-v2.stl](haakproef-v2.stl) | Optioneel passtuk, 28 mm breed | 16 g | 58 min |
+| [stapelrand-v2.stl](stapelrand-v2.stl) | Complete U inclusief beide haakjes, 190 × 212 × 47 mm | 176 g | 7 u 53 min |
 
-Beide STL’s zijn als één gesloten volume gecontroleerd en lokaal gesliced in Bambu Studio voor de P2S. Schattingen inclusief ondersteuning bij Generic PETG, 0,4 mm nozzle, 0,20 mm Standard, vier wanden en automatische ondersteuning ook op het model. Print op 100% in de aangeleverde stand met het brede draagvlak op het bed.
+Beide STL’s zijn als één gesloten volume gecontroleerd en lokaal gesliced in Bambu Studio voor de P2S. Schattingen inclusief ondersteuning bij Generic PETG, 0,4 mm nozzle, 0,20 mm Standard, vier wanden en automatische ondersteuning ook op het model. Print op 100% in de aangeleverde stand met de opstaande rand op het bed.
 
 1. Verwijder steunmateriaal, ook in de spleet achter de veertong. Probeer het passtuk op beide haakposities. Controleer of de schouder onder de lip valt. Trek de tong naar achteren om te lossen. Stop bij klemmen of wit uitslaan.
-2. Pas de volledige beugel op de onderste bak. Controleer of beide liggers vlak rusten en beide haken sluiten.
+2. Test ook de bovenkant van het passtuk onder de achterste voetrand. Controleer of de voet vlak tussen geleider en nok ligt. Pas de volledige beugel op de onderste bak. Controleer of beide liggers vlak rusten en beide haken sluiten.
 3. Test twee lege bakken op tafel en daarna lichte inhoud. Controleer op schuiven, doorbuigen en loskomen. Passing, veerkracht en belastbaarheid zijn nog niet fysiek bevestigd.
+
+## Vergelijking voor de volgende printproef
+
+Bambu Studio schat voor de volledige v2 in de aangeleverde stand 139 g voor het onderdeel en 37 g extra inclusief supports. Met dezelfde instellingen kost de gebruiksstand 209 g en 10 u 20 min, op de achterzijde 192 g en 7 u 36 min en op de zijkant 242 g en 8 u 32 min.
+
+Een tweede slice in de aangeleverde stand met lagen van 0,24 mm, drie wanden en 10% vulling komt op 161 g en 6 u 54 min. Daarvan is nog 36 g extra materiaal inclusief supports. Controleer de sterkte van de haakjes en liggers vóór gebruik. Voor verdere besparing is een proef met afzonderlijk vlak geprinte zijframes en achterbrug zinvol. Daarbij moeten de verbindingen de kantelbelasting kunnen opnemen.
 
 ## Bron
 
-[stapelrand-v1.py](stapelrand-v1.py) genereert beide STL’s en verwerkt de volledige STL in [de kijker](index.html). Draai met Python 3.14, manifold3d 4.0.0, numpy 2.6.0rc1 en trimesh 5.2.5. De eerdere vormstudie was nog niet gepubliceerd, dus dit prototype blijft v1.
+[stapelrand-v2.py](stapelrand-v2.py) genereert beide STL’s en verwerkt de volledige STL in [de kijker](index.html). Draai met Python 3.14, manifold3d 4.0.0, numpy 2.6.0rc1 en trimesh 5.2.5.

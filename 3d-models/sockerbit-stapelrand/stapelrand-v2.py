@@ -30,9 +30,20 @@ def afgerond(x, achter, voor, r):
     return kern.offset(r, m.JoinType.Round, quality=48)
 
 
-# Vlakke bovenkant als printbasis. De voet overlapt de zijliggers 10 mm.
+# Draagvlak voor de bovenbak. De voet overlapt de zijliggers 10 mm.
 u = afgerond(buiten, -2.5, einde, 14) - afgerond(65, 27, einde+30, 8)
 model = u.extrude(5).translate((0, 0, hoogte-5))
+# De 150 mm brede voet loopt bij de afronding uit tot 152 mm.
+# Houd bij die breedte nog 1 mm vrij aan elke kant.
+geleiding = afgerond(81, 4, einde, 15) - afgerond(77, 8, einde+30, 11)
+model += (geleiding ^ u).extrude(3).translate((0, 0, hoogte))
+
+# De geschatte binnenrand begint op 10 + 9 mm. Bij 2 mm hoogte
+# loopt de schuine overgang tot 20,5 mm. Geef nog 1 mm speling.
+nok = afgerond(8, 21.5, 25.5, 1.5).extrude(2)
+for x in (-44, 44):
+    model += nok.translate((x, 0, hoogte))
+
 # Rechte achterbrug en buitengeleiding, onder de bovenplaat.
 model += blok(-81, 81, -2.5, 23, 0, 26)
 model += blok(-68, 68, -2.5, -.5, -6, 1)
@@ -55,9 +66,10 @@ zijde += zijvorm(36, 16, [(-7, 26), (-2, 26), (-2, 21), (-4.5, 20),
                           (-4.5, -lip-6), (-7, -lip-6)][::-1])
 model += zijde + zijde.mirror((1, 0, 0))
 assert model.status() == m.Error.NoError
-# Draai om de lengteas om het draagvlak op het bed te leggen.
+
+# Print met de opstaande rand op het bed.
 def exporteer(deel, naam):
-    printmodel = deel.rotate((0, 180, 0)).translate((0, 0, hoogte))
+    printmodel = deel.rotate((0, 180, 0)).translate((0, 0, hoogte+3))
     data = printmodel.to_mesh()
     mesh = trimesh.Trimesh(data.vert_properties[:, :3], data.tri_verts)
     bestand = mapje / naam
@@ -69,8 +81,8 @@ def exporteer(deel, naam):
     return bestand
 
 
-bestand = exporteer(model, 'stapelrand-v1.stl')
-exporteer(model ^ blok(30, 58, -10, 30, -20, 35), 'haakproef-v1.stl')
+bestand = exporteer(model, 'stapelrand-v2.stl')
+exporteer(model ^ blok(30, 58, -10, 30, -20, 35), 'haakproef-v2.stl')
 
 # Deel de exacte driehoeken met de zelfstandig te openen projectpagina.
 pagina = mapje / 'index.html'
