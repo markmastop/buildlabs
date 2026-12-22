@@ -4,6 +4,8 @@
 
 U-vormige tussenrand voor twee open SOCKERBIT-bakken van 19 × 26 × 15 cm (503.161.82). De voet van de bovenste bak staat 30 mm boven het rechte randvlak. De voorkant blijft open. De bak kan verticaal van de rand worden getild.
 
+**Print [klik-plaat-v2.stl](klik-plaat-v2.stl) één keer per beugel.** Beide zijframes en de achterbrug staan samen op de plaat. Print op 100% zonder supports.
+
 ## Maten en bronnen
 
 De eigenaar leverde foto's, de IKEA-maatschets en de volgende metingen in mm. De modelcode rekent deze om naar cm.
@@ -33,20 +35,18 @@ Tussen de achtergeleider en de nokjes is 13,5 mm vrij. Met de geschatte voetvorm
 
 - [Printplaat met alle drie de onderdelen](klik-plaat-v2.stl) · 149 × 216 × 33 mm. Print op 100% in de aangeleverde stand. De drie losse volumes blijven samen op één plaat. Bij een vraag van de slicer over de onderlinge positie kun je de indeling behouden.
 - Losse STL’s voor vervanging, gezien vanaf de open voorkant · [links](klik-links-v2.stl), [rechts](klik-rechts-v2.stl) en [achterbrug](klik-achterbrug-v2.stl). Deze drie zitten ook in de plaat. Print ze dus één keer.
-- [Proefhoek](klikproef-v2.stl) · twee korte uitsneden van de rechter verbinding, circa 14 g en 30 min extra. Hiermee test je de klikverbinding. De haak onder de bakrand zit op de volledige brug.
 - [CAD-bron voor de klikversie](klik-v2.py) · de zijframes liggen met de buitenkant op het bed en de achterbrug met de achterkant. De kleuren in de kijker onderscheiden de onderdelen. De slice gebruikt één kleur.
 
 ### Montage en controles
 
-1. Test de proefhoek. Knijp de lipjes iets samen en schuif het blok over beide lipjes. De schouders moeten aan de buitenkant terugspringen. Druk beide punten naar elkaar toe om te lossen. Stop bij scheurtjes of blijvende vervorming.
-2. Leg de brug met de nokjes omhoog en de haakjes naar achteren. Houd de armen naar voren en de brede draagvlakken naar binnen. Schuif de frames van buiten naar binnen op de lipjes. Controleer alle vier de borgschouders.
-3. Haak de brug op de bak. De afgeschuinde binnenlippen van de zijframes moeten binnen de opening vallen. Controleer de achterhaakjes en de vlakke oplegging. Test eerst twee lege bakken en daarna lichte inhoud op tafel. Controleer de naden, het schuiven en de kantelneiging, vooral bij belasting voorin.
+1. Leg de brug met de nokjes omhoog en de haakjes naar achteren. Houd de armen naar voren en de brede draagvlakken naar binnen. Schuif de frames van buiten naar binnen op de lipjes. Controleer alle vier de borgschouders.
+2. Haak de brug op de bak. De afgeschuinde binnenlippen van de zijframes moeten binnen de opening vallen. Controleer de achterhaakjes en de vlakke oplegging. Test eerst twee lege bakken en daarna lichte inhoud op tafel. Controleer de naden, het schuiven en de kantelneiging, vooral bij belasting voorin.
 
 De vensters zijn 13,6 × 5,6 mm. Bij de doorgang is 0,3 mm nominale speling per kant voorzien ten opzichte van de benodigde 13 × 5 mm. De schouders grijpen 1 mm voorbij de vensters. De CAD-controle toetst de eindstand en de inschuifweg met een benaderde rotatie van 2,3° per veer. Klikwerking, veerkracht, laaghechting en stabiliteit zijn nog niet fysiek getest.
 
 ### Vergelijking per complete beugel
 
-Bambu Studio 02.09.02.65, P2S met 0,4 mm nozzle, Generic PETG. De schattingen zijn inclusief eventuele supports en exclusief de aparte pasproeven. Standaard gebruikt 0,20 mm, vier wanden en 15% vulling. Zuiniger gebruikt 0,24 mm, drie wanden en 10% vulling.
+Bambu Studio 02.09.02.65, P2S met 0,4 mm nozzle, Generic PETG. De schattingen zijn inclusief eventuele supports. Standaard gebruikt 0,20 mm, vier wanden en 15% vulling. Zuiniger gebruikt 0,24 mm, drie wanden en 10% vulling.
 
 | Profiel | Uit één stuk | Drie klikdelen | Besparing |
 |---|---:|---:|---:|
@@ -59,13 +59,12 @@ De standaardplaat leverde met automatische supports aan en uit dezelfde tijd en 
 
 | Bestand | Doel | PETG | Tijd |
 |---|---|---:|---:|
-| [haakproef-v2.stl](haakproef-v2.stl) | Optioneel passtuk, 28 mm breed | 16 g | 58 min |
 | [stapelrand-v2.stl](stapelrand-v2.stl) | Complete U inclusief beide haakjes, 190 × 212 × 47 mm | 176 g | 7 u 53 min |
 
-Beide STL’s zijn als één gesloten volume gecontroleerd en lokaal gesliced in Bambu Studio voor de P2S. Schattingen inclusief ondersteuning bij Generic PETG, 0,4 mm nozzle, 0,20 mm Standard, vier wanden en automatische ondersteuning ook op het model. Print op 100% in de aangeleverde stand met de opstaande rand op het bed.
+De STL uit één stuk is als één gesloten volume gecontroleerd en lokaal gesliced in Bambu Studio voor de P2S. Schattingen inclusief ondersteuning bij Generic PETG, 0,4 mm nozzle, 0,20 mm Standard, vier wanden en automatische ondersteuning ook op het model. Print op 100% in de aangeleverde stand met de opstaande rand op het bed.
 
-1. Verwijder steunmateriaal, ook in de spleet achter de veertong. Probeer het passtuk op beide haakposities. Controleer of de schouder onder de lip valt. Trek de tong naar achteren om te lossen. Stop bij klemmen of wit uitslaan.
-2. Test ook de bovenkant van het passtuk onder de achterste voetrand. Controleer of de voet vlak tussen geleider en nok ligt. Pas de volledige beugel op de onderste bak. Controleer of beide liggers vlak rusten en beide haken sluiten.
+1. Verwijder steunmateriaal, ook in de spleet achter de veertong. Plaats de beugel op de onderste bak. Controleer of de schouder onder de lip valt. Trek de tong naar achteren om te lossen. Stop bij klemmen of wit uitslaan.
+2. Plaats de bovenbak en controleer of de voet vlak tussen geleider en nok ligt. Controleer of beide liggers vlak rusten en beide haken sluiten.
 3. Test twee lege bakken op tafel en daarna lichte inhoud. Controleer op schuiven, doorbuigen en loskomen. Passing, veerkracht en belastbaarheid zijn nog niet fysiek bevestigd.
 
 ## Printstanden voor de uitvoering uit één stuk
@@ -76,4 +75,4 @@ Een tweede slice in de aangeleverde stand met lagen van 0,24 mm, drie wanden en 
 
 ## Bron
 
-[stapelrand-v2.py](stapelrand-v2.py) genereert beide STL’s en verwerkt de volledige STL in [de kijker](index.html). Draai met Python 3.14, manifold3d 4.0.0, numpy 2.6.0rc1 en trimesh 5.2.5.
+[stapelrand-v2.py](stapelrand-v2.py) genereert de STL uit één stuk en verwerkt de volledige STL in [de kijker](index.html). Draai met Python 3.14, manifold3d 4.0.0, numpy 2.6.0rc1 en trimesh 5.2.5.

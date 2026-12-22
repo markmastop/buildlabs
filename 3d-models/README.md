@@ -27,5 +27,5 @@ Mappen die nog niet nodig zijn, mogen ontbreken.
 | [EnergyDeck 5-inch behuizing](energydeck-5-inch/index.html) | Printprototype · STL + STEP |
 | [Zes geometrische workshopmodellen](workshopmodellen/index.html) | 6 STL · Blender |
 | [Dubbele SSD-houder voor de Jonsbo N2](jonsbo-n2-ssd-houder/index.html) | Printprototype v2 · 23,2 mm hoog · [1 STL](jonsbo-n2-ssd-houder/houder-v2.stl) en Python-bron |
-| [Stapelrand voor SOCKERBIT](sockerbit-stapelrand/index.html) | Printprototype v2 · 30 mm verhoging · [drie klikdelen op één plaat](sockerbit-stapelrand/klik-plaat-v2.stl) of uit één stuk · twee aparte pasproeven |
+| [Stapelrand voor SOCKERBIT](sockerbit-stapelrand/index.html) | Printprototype v2 · 30 mm verhoging · [drie klikdelen op één plaat](sockerbit-stapelrand/klik-plaat-v2.stl) of uit één stuk |
 | [Truma Therme-montageplaat](truma-therme-montageplaat/index.html) | Printprototype v17 · STL |

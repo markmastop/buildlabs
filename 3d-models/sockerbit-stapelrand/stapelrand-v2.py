@@ -1,4 +1,4 @@
-"""Genereer de proefprint en dezelfde geometrie voor de kijker. Maten in mm."""
+"""Genereer de stapelrand uit één stuk en dezelfde geometrie voor de kijker. Maten in mm."""
 import base64
 import re
 from pathlib import Path
@@ -74,15 +74,14 @@ def exporteer(deel, naam):
     mesh = trimesh.Trimesh(data.vert_properties[:, :3], data.tri_verts)
     bestand = mapje / naam
     mesh.export(bestand)
-    proef = trimesh.load_mesh(bestand)
-    assert proef.is_volume and len(deel.decompose()) == 1
-    assert np.all(proef.extents < 250) and proef.bounds[0, 2] == 0
-    print(naam, proef.extents, 'mm', round(proef.volume / 1000, 1), 'cm³')
+    controle = trimesh.load_mesh(bestand)
+    assert controle.is_volume and len(deel.decompose()) == 1
+    assert np.all(controle.extents < 250) and controle.bounds[0, 2] == 0
+    print(naam, controle.extents, 'mm', round(controle.volume / 1000, 1), 'cm³')
     return bestand
 
 
 bestand = exporteer(model, 'stapelrand-v2.stl')
-exporteer(model ^ blok(30, 58, -10, 30, -20, 35), 'haakproef-v2.stl')
 
 # Deel de exacte driehoeken met de zelfstandig te openen projectpagina.
 pagina = mapje / 'index.html'

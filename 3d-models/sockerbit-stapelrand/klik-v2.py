@@ -105,20 +105,6 @@ samen = trimesh.util.concatenate(plaat)
 assert np.all(samen.extents < 245)
 samen.export(mapje / 'klik-plaat-v2.stl')
 
-# Een losse proefhoek uit de werkelijke onderdelen voor een goedkope pastest.
-proefhoek = []
-for deel, positie in [(rechts ^ blok(70,98,-12,14,-1,35),(0,0,88)),
-                      (brug ^ blok(54,99,-8,12,-2,34),(0,40,7))]:
-    assert len(deel.decompose()) == 1
-    data = deel.to_mesh()
-    test = trimesh.Trimesh(data.vert_properties[:,:3], data.tri_verts)
-    test.apply_transform(trimesh.transformations.euler_matrix(*np.radians(
-        (0,90,0) if not proefhoek else (90,0,0))).round(8))
-    test.apply_translation(-test.bounds[0]+np.array([0,positie[1],0]))
-    assert test.is_volume
-    proefhoek.append(test)
-trimesh.util.concatenate(proefhoek).export(mapje / 'klikproef-v2.stl')
-
 pagina = mapje / 'index.html'
 bron = pagina.read_text()
 bron, aantal = re.subn(r'const klikData = .*?;', 'const klikData = '+json.dumps(weergave)+';', bron)
