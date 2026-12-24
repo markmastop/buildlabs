@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<link rel="stylesheet" href="../model-zoom.css">
+<script src="../model-zoom.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De Gouden Strik · kerstbeker v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --ice: #edf2f5;
+  --sheet: #f8fafb;
+  --ink: #14212c;
+  --muted: #536472;
+  --rule: #d3dde4;
+  --hull: #b3261e;
+  --polar: #1f6f94;
+  --stage: #dfe8ee;
+  --display: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ice: #0d1720; --sheet: #142330; --ink: #e4ecf1; --muted: #93a6b4; --rule: #263a4a;
+  --hull: #e0574d; --polar: #6cb8d9; --stage: #0f1e2a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ice: #0d1720; --sheet: #142330; --ink: #e4ecf1; --muted: #93a6b4; --rule: #263a4a;
+  --hull: #e0574d; --polar: #6cb8d9; --stage: #0f1e2a; color-scheme: dark }
+
+body { background: var(--ice); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--polar); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 9vw, 76px); line-height: .9; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 span { color: var(--hull); }
+.lede { color: var(--muted); margin: 6px 0 0; }
+
+.viewer { background: var(--stage); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; position: relative; }
+#stage { width: 100%; display: block; touch-action: none; }
+.hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.controls button { font: 500 14px var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.controls button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.controls button[aria-pressed="true"] { border-color: var(--polar); }
+.controls button[aria-pressed="true"]::before { background: var(--polar); border-color: var(--polar); }
+.views [data-view]::before { display: none; }
+.controls button:disabled { opacity: .45; cursor: default; }
+[hidden] { display: none !important; }
+.controls button:focus-visible, input:focus-visible { outline: 2px solid var(--polar); outline-offset: 2px; }
+
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.spec { padding: 12px 12px 12px 0; display: grid; gap: 2px; }
+.spec dt { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.spec dd { margin: 0; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.spec dd small { font-family: var(--body); font-size: 13px; color: var(--muted); margin-left: 3px; }
+
+h2 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; margin: 0; }
+.note { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+.note strong { color: var(--ink); font-weight: 500; }
+
+</style>
+<style>body{margin:0}.wrap>*{min-width:0}.viewer{height:clamp(408px,70vw,570px)}#stage{height:100%}.controls{margin-top:12px}.specs{margin:0}section p{margin:8px 0 0}</style>
+<style>.bl-home{justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:8px;width:max-content;margin:0 0 4px;padding:7px 14px 7px 11px;border:1px solid rgba(127,140,150,.45);border-radius:999px;font:500 14px/1 "IBM Plex Sans",system-ui,sans-serif;color:inherit;text-decoration:none;background:transparent;transition:border-color .15s,background .15s}.bl-home:hover{border-color:currentColor;background:rgba(127,140,150,.12)}.bl-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}.bl-home svg{width:15px;height:15px;flex:none}</style>
+<link rel="stylesheet" href="../kaart.css">
+<script src="../kaart.js"></script>
+<style>.note a,section a{color:var(--polar)}.viewer img{width:100%;height:100%;object-fit:contain;display:block}.viewer img[hidden]{display:none}.note{overflow-wrap:anywhere}.hint{right:12px}.wrap{box-sizing:border-box}.downloads{display:flex;flex-wrap:wrap;gap:8px 18px}</style>
+<style>
+#stage { cursor: grab; }
+#stage:active { cursor: grabbing; }
+html:not(.kaart) #stage { position: absolute; top: 50px; height: calc(100% - 74px); }
+@media (min-width: 1020px) {
+  html:not(.kaart) #stage { top: 0; height: calc(100% - 22px); }
+}
+@media (max-width: 480px) { .specs { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="bl-home" href="../../index.html" aria-label="Terug naar het Build Labs-overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Build Labs</a>
+  <header>
+    <div class="eyebrow">Kerstbeker · Printprototype v1 · Schaal 1:1</div>
+    <h1>De Gouden <span>Strik</span></h1>
+    <p class="lede">De prijs voor de best geklede persoon aan het kerstdiner draagt zelf een smoking. Een rendiergewei vormt de oren van de beker. Draai hem om en je ziet een grote sneeuwster op de rug.</p>
+  </header>
+  <div class="note downloads">
+    <strong>Printbestanden v1</strong>
+    <a href="print/3mf/gouden-strik-v1.3mf" download>3MF voor Bambu Studio</a>
+    <a href="print/stl/gouden-strik-v1.stl" download>STL in millimeters</a>
+  </div>
+  <section aria-label="3D-model van de kerstbeker">
+    <div class="viewer">
+      <img src="gouden-strik-v1-kleur.webp" alt="Kerstbeker met gouden gewei, groene smoking en de tekst ‘Best gekleed’ en ‘Kerst’ op de voet">
+      <canvas id="stage" hidden aria-label="Draaibaar model van De Gouden Strik"></canvas>
+      <span class="hint">Voorbeeld van de beschilderde beker</span>
+    </div>
+    <div class="controls views" role="group" aria-label="Weergave" hidden>
+      <button data-view="start" aria-pressed="true">Schuin voor</button>
+      <button data-view="front" aria-pressed="false">Voorkant</button>
+      <button data-view="rear" aria-pressed="false">Achterkant</button>
+      <button data-view="top" aria-pressed="false">In de kelk</button>
+      <button id="paint" aria-pressed="true">Beschilderd</button>
+      <button id="spin" aria-pressed="false">Draaien</button>
+    </div>
+  </section>
+  <dl class="specs">
+    <div class="spec"><dt>Hoogte</dt><dd>20 <small>cm</small></dd></div>
+    <div class="spec"><dt>Breedte gewei</dt><dd>20,3 <small>cm</small></dd></div>
+    <div class="spec"><dt>Voet</dt><dd>11 × 8,4 <small>cm</small></dd></div>
+    <div class="spec"><dt>PLA geschat</dt><dd>210 <small>g</small></dd></div>
+  </dl>
+  <section>
+    <h2>In één stuk printen</h2>
+    <p>Open de 3MF of STL op 100% en laat de voet plat op de plaat staan. De strik, de knopen en de letters staan in reliëf. Je hebt één rol filament nodig en hoeft niets te lijmen.</p>
+    <p>De proefslice voor de Bambu Lab P2S gebruikt Generic PLA, een nozzle van 0,4 mm, het profiel 0,20 mm Standard, drie wanden en 10% vulling. Laat supports uit. Bambu Studio schat 6 uur en 33 minuten. De eerste fysieke print moet nog uitwijzen hoe scherp de letters en de punten van het gewei worden.</p>
+  </section>
+  <section>
+    <h2>Goud of een groene smoking</h2>
+    <p>De printbestanden zijn eenkleurig. Print in goud en laat de strik, het gewei en de letters bij het schilderen vrij. Schilder de jas donkergroen, het overhemd wit en het pochet rood. Op een donkere voet valt het gouden opschrift extra op.</p>
+    <p><a href="gouden-strik-v1-goud.webp">Voorbeeld in goud</a> · <a href="gouden-strik-v1-kleur.webp">Schildervoorbeeld</a> · <a href="cad/gouden-strik-v1.py" download>CAD-bron v1</a></p>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="gouden-strik-v1.js"></script>
+<script>
+function toonBeker() {
+  const canvas = document.querySelector('#stage');
+  const kaart = document.documentElement.classList.contains('kaart');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, kaart ? 1.5 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-12,12,12,-12,.1,120);
+
+  // De CAD-bron schrijft in honderdsten millimeter. De scène gebruikt cm.
+  const buffer = Uint8Array.from(atob(beker.data), c => c.charCodeAt(0)).buffer;
+  const vertices = new Int16Array(buffer,0,beker.count*3);
+  const indices = new Uint16Array(buffer,vertices.byteLength,beker.groups.reduce((a,b) => a+b));
+  const normals = new Int8Array(buffer,indices.byteOffset+indices.byteLength);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(vertices,v => v/1000),3));
+  geometry.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(normals,n => n/127),3));
+  geometry.setIndex(new THREE.BufferAttribute(indices,1));
+  let offset = 0;
+  beker.groups.forEach((count,i) => {
+    geometry.addGroup(offset,count,i);
+    offset += count;
+  });
+  const enamel = (hex, shine, light) => new THREE.MeshPhongMaterial({
+    color:new THREE.Color(hex).convertSRGBToLinear(), specular:new THREE.Color(light,light,light), shininess:shine
+  });
+  const gold = enamel(0xe4a53e,42,.53);
+  const palette = [gold,enamel(0x11523e,34,.09),enamel(0x187052,34,.1),
+                   enamel(0xfff3d9,24,.04),enamel(0xbc152a,40,.12),enamel(0x192726,32,.08)];
+  const model = new THREE.Mesh(geometry,palette);
+  model.rotation.x = -Math.PI/2;
+  model.position.y = -10;
+  scene.add(model);
+  scene.add(new THREE.HemisphereLight(0xfffaff,0x9393a3,.46));
+  const key = new THREE.DirectionalLight(0xfff4e3,1.02);
+  key.position.set(-16,25,16);
+  const rim = new THREE.DirectionalLight(0xfff6ea,.77);
+  rim.position.set(13,11,-15);
+  const fill = new THREE.DirectionalLight(0xe7f4ff,.36);
+  fill.position.set(16,6,9);
+  scene.add(key,rim,fill);
+  if (!kaart) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    model.castShadow = model.receiveShadow = key.castShadow = true;
+    key.shadow.mapSize.set(2048,2048);
+    key.shadow.normalBias = .008;
+    key.shadow.bias = -.00012;
+    Object.assign(key.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:60});
+    key.shadow.camera.updateProjectionMatrix();
+  }
+  const controls = new THREE.OrbitControls(camera,canvas);
+  controls.enablePan = false;
+  controls.minZoom = .65;
+  controls.maxZoom = 4;
+  controls.autoRotateSpeed = 1.5;
+  const views = {start:[5,5,30], front:[0,0,30], rear:[0,4,-30], top:[-7,30,12]};
+  const buttons = document.querySelectorAll('[data-view]');
+  const spin = document.querySelector('#spin');
+  const paint = document.querySelector('#paint');
+  const draw = () => renderer.render(scene,camera);
+  function rotate(on) {
+    controls.autoRotate = on;
+    spin.setAttribute('aria-pressed',String(on));
+    if (on) buttons.forEach(b => b.setAttribute('aria-pressed','false'));
+    renderer.setAnimationLoop(on ? () => controls.update() : null);
+  }
+  function view(name) {
+    rotate(false);
+    camera.position.set(...views[name]);
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    controls.update();
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
+    draw();
+  }
+  controls.addEventListener('change',draw);
+  controls.addEventListener('start',() => {
+    rotate(false);
+    buttons.forEach(b => b.setAttribute('aria-pressed','false'));
+  });
+  buttons.forEach(b => b.addEventListener('click',() => view(b.dataset.view)));
+  paint.addEventListener('click',() => {
+    const painted = model.material !== palette;
+    model.material = painted ? palette : gold;
+    paint.setAttribute('aria-pressed',String(painted));
+    draw();
+  });
+  spin.addEventListener('click',() => rotate(!controls.autoRotate));
+  if (kaart) {
+    controls.enableZoom = false;
+    startKaartrotatie(canvas,rotate);
+  } else {
+    voegModelzoomToe(controls,camera,canvas,() => view('start'));
+  }
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const half = Math.max(11.45,11.55*w/h);
+    Object.assign(camera,{left:-half,right:half,top:half*h/w,bottom:-half*h/w});
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);
+    draw();
+  }
+  view('start');
+  canvas.hidden = false;
+  document.querySelector('.viewer img').hidden = true;
+  document.querySelector('.views').hidden = kaart;
+  document.querySelector('.hint').textContent = 'Slepen = draaien · knijpen = zoomen';
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+}
+if (window.THREE && THREE.OrbitControls && typeof beker !== 'undefined') {
+  try { toonBeker(); }
+  catch (error) { console.warn('De 3D-weergave is niet beschikbaar.',error); }
+}
+</script>
+</body>
+</html>
